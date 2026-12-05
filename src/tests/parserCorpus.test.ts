@@ -19,6 +19,15 @@ const CASES: Array<[string, RegExp]> = [
   ['erkläre ralf alles', /Ralf|nicht hier|Telefon|Hörer/],
   ['öffne das päckchen', /Zeitschrift|Heimcomputer-Journal|ZEICHENTABELLE/i],
   ['ja', /Niemand hat dich gerade etwas gefragt/],
+  // Befunde des Persona-Playtests vom 05.12.2026 (docs/playtests): Namen mit Bindestrich oder Zahl
+  ['lies disketten-praxis', /DISKETTEN-PRAXIS/],
+  ['lies daten aus der box', /DATEN AUS DER BOX/],
+  ['lies box-artikel', /DATEN AUS DER BOX/],
+  ['lies datenartikel', /DATEN AUS DER BOX/],
+  ['lies download-artikel', /DATEN AUS DER BOX/],
+  ['lies mailbox-artikel', /DATEN AUS DER BOX/],
+  ['lies gebühren-listing', /GEBÜHREN-RECHNER/],
+  ['lies listing', /LISTING DES MONATS/],
   ['nein', /Niemand hat dich gerade etwas gefragt/],
 ];
 
@@ -39,5 +48,37 @@ describe('Parser-Korpus', () => {
     s.state = milestoneState('c64', step)!;
     s.a('zeige mir die dateien');
     expect(s.screen()).toContain('SPIEL.07');
+  });
+});
+
+describe('Fünferpack neuer Disketten: Namen und Rückfragen', () => {
+  const afterDrawer = () => {
+    const s = new Session(false);
+    s.state = milestoneState('disk', step)!;
+    s.a('öffne schublade');
+    return s;
+  };
+  const misses = (s: Session, from: number) =>
+    s.ui.slice(from).filter((u) => (u as { type: string }).type === 'parseMiss');
+
+  test.each(['lege neue diskette 1 ins laufwerk', 'lege die erste neue diskette ins laufwerk'])(
+    '»%s« meint die neue Diskette, nicht Ralfs Kopie',
+    (cmd) => {
+      const s = afterDrawer();
+      const ui = s.ui.length;
+      s.a(cmd);
+      expect(s.state.itemLocations.disk_new1).toBe('drive');
+      expect(s.state.itemLocations.disk_game).toBe('inventory');
+      expect(misses(s, ui)).toEqual([]);
+    },
+  );
+
+  test('Die Antwort »neue Diskette 1« auf eine Rückfrage des Spiels wird verstanden', () => {
+    const s = afterDrawer();
+    expect(s.a('nimm diskette')).toMatch(/Welche Diskette/);
+    const ui = s.ui.length;
+    s.a('neue diskette 1');
+    expect(s.state.itemLocations.disk_new1).toBe('inventory');
+    expect(misses(s, ui)).toEqual([]);
   });
 });

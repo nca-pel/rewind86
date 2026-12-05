@@ -69,7 +69,7 @@ function connect(ctx: Ctx, app: BtxState): number {
   };
   ctx.cue('modem');
   ctx.say(
-    'Das Postmodem wählt von allein und rauscht kurz. Dann baut sich auf dem Monitor eine bunte Seite auf – Zeile für Zeile, und auf 1200 Baud spürbar langsamer als alles, was du vom Textmodus kennst.',
+    'Das Postmodem wählt von allein und rauscht kurz. Dann baut sich auf dem Monitor eine bunte Seite auf – Zeile für Zeile. Bunt ist sie, aber so viele Zeichen und Farben wollen erst einmal durch die Leitung: Der Aufbau dauert einen Moment.',
   );
   app.screen = 'page';
   app.page = B.overviewPage;

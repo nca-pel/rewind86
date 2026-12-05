@@ -51,7 +51,9 @@ function score(o: WorldObject, words: string[]): number {
   if (matched === 0) return 0;
   // Ohne Substantiv reicht ein Adjektiv nur, wenn alle Wörter passen ("NIMM 1001").
   if (!noun && matched < words.length) return 0;
-  return matched * 10 - (words.length - matched);
+  // Ein Treffer nur über Adjektive (ohne Substantiv) verliert gegen einen Substantiv-Treffer gleicher Länge,
+  // z. B. »LISTING« meint das Listing des Monats, »GEBÜHREN-LISTING« das Gebühren-Listing.
+  return matched * 10 - (words.length - matched) - (noun ? 0 : 5);
 }
 
 export interface ResolveOptions {

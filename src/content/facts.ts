@@ -204,7 +204,7 @@ export const FACTS: FactDef[] = [
   {
     id: 'ralf_box',
     category: 'dinge',
-    text: 'Seidel hat sein Arbeitszimmer ausgemistet. Im Flur der Brinkmanns steht ein Karton für den Sperrmüll – mit alten Kassetten.',
+    text: 'Seidel hat sein Arbeitszimmer ausgemistet. Im Flur bei Ralf zu Hause steht ein Karton für den Sperrmüll – mit alten Kassetten.',
   },
   {
     id: 'ralf_telex',

@@ -18,14 +18,14 @@ Engine-Befehle: [2026-12-05-persona-c64-veteran.transcript.jsonl](2026-12-05-per
 
 ## Ergebnis
 
-| Kennzahl                     | Wert                                                  |
-| ---------------------------- | ----------------------------------------------------- |
-| Spielzeit im Spiel           | Fr 14.11. 16:00 bis Do 20.11. 21:55                   |
-| Werkzeugaufrufe / Befehle    | ca. 230 / ca. 350 (Mitschnitt: 640 Engine-Schritte)   |
-| Hilfen (DENKE NACH)          | 5 (Sa, So, Mi 2×, Do)                                 |
-| Parser-Fehlschläge (Engine)  | 4 (`unknownWord` ×3, `bare` ×1)                       |
-| Rätsel gelöst                | Prolog, LADER, Schlüsselteile 1–3, Entschlüsselung, Club, BTX-Leihset |
-| Note des Spielers            | 2 (gut)                                               |
+| Kennzahl                    | Wert                                                                  |
+| --------------------------- | --------------------------------------------------------------------- |
+| Spielzeit im Spiel          | Fr 14.11. 16:00 bis Do 20.11. 21:55                                   |
+| Werkzeugaufrufe / Befehle   | ca. 230 / ca. 350 (Mitschnitt: 640 Engine-Schritte)                   |
+| Hilfen (DENKE NACH)         | 5 (Sa, So, Mi 2×, Do)                                                 |
+| Parser-Fehlschläge (Engine) | 4 (`unknownWord` ×3, `bare` ×1)                                       |
+| Rätsel gelöst               | Prolog, LADER, Schlüsselteile 1–3, Entschlüsselung, Club, BTX-Leihset |
+| Note des Spielers           | 2 (gut)                                                               |
 
 Der Spieler hat das Spiel über seine Rätsel gut durchlaufen und fand die C64-Simulation und das Zeitkolorit besonders stark.
 Er würde weiterspielen und es C64-Bekannten empfehlen, Laien eher nicht.
@@ -41,7 +41,8 @@ Bewertung: **bestätigt** = im Code geprüft; **Eindruck** = nur Aussage des Spi
    dreimal genau dafür. _Eindruck, bestätigt durch frühere Befunde._
 2. **Parser bei nummerierten und gebindestrichten Namen.** _Bestätigt._ »neue diskette 1« wird als Antwort auf die Rückfrage
    des Spiels selbst nicht verstanden (`bare`). `lies box-artikel` und `lies datenartikel` scheitern (`unknownWord`).
-   `untersuche kassettenhalter` scheitert, obwohl er in der Bildbeschreibung steht. Das Spiel schlägt Namen vor, die es dann
+   `untersuche kassettenhalter` scheitert, aber das Wort stammt aus der Bildbeschreibung meines Treibers; das Spiel nennt den
+   Gegenstand »Kassettenrekorder«. **Messartefakt, kein Spielfehler.** Das Spiel schlägt Namen vor, die es dann
    nicht akzeptiert (»neue Diskette 1«): schlechteste Art von Parserfehler.
 3. **Der Weg ins MODUL K ist bei jedem Besuch gleich lang** (LADER, RUN, RETURN, ←, RETURN, J), und der Ersatzschlüssel geht
    nach Neustart verloren, obwohl das Spiel `modkKey` speichert. _Eindruck._ Authentisch, aber ab dem fünften Besuch zäh.
@@ -87,3 +88,12 @@ Bewertung: **bestätigt** = im Code geprüft; **Eindruck** = nur Aussage des Spi
 3. Hinweis am Mittwoch/Donnerstag stärken: Ziel nach dem Entschlüsseln (Club, GHOST) deutlicher ansprechen.
 4. Den Versuch mit **Persona-Spielern ohne C64-Wissen** und einem Lauf **bis zum Spielende** wiederholen. Dieser Lauf zeigt nur
    die Sicht eines C64-Kenners bis Donnerstag.
+
+## Nachtrag: umgesetzte Korrekturen (05.12.2026)
+
+- Parser: Ralfs Diskette trug fälschlich die Adjektive `neue`/`erste`/`1` und stand damit gleichauf mit der neuen Diskette 1
+  (dadurch `bare`-Fehlschlag bei der Antwort und falsche Diskette bei »lege neue diskette 1 ins laufwerk«, weil Ralfs Kopie
+  im Inventar bevorzugt wurde). `neue` entfernt. Artikelnamen mit Bindestrich ergänzt (`disketten`, `box`, `daten`,
+  `datenartikel`, `boxartikel`, `downloadartikel`); ein Treffer nur über Adjektive verliert gegen einen Substantivtreffer
+  (`resolve.ts`), dadurch lösen sich »LISTING« und »GEBÜHREN-LISTING« sauber auf. Neue Fälle in `parserCorpus.test.ts`.
+- Texte: »Im Flur der Brinkmanns« → »Im Flur bei Ralf zu Hause«; BTX-Seitenaufbau ohne falschen Vergleich mit dem Textmodus.
