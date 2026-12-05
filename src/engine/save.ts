@@ -226,6 +226,7 @@ export const gameStateSchema = z.object({
     pending: z
       .object({ intent: z.string().max(5000), segIndex: z.number().int(), candidates: z.array(z.string()) })
       .nullable(),
+    choice: z.string().nullable().optional(),
   }),
   rngSeed: z.number(),
   commandCount: z.number().int(),

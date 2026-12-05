@@ -56,3 +56,17 @@ ohne Vorwarnung, und das Finale kommt ohne Ankündigung am Freitagnachmittag.
   ein zweiter Besuch Ralfs am Mittwochabend.
 - Die Sonntagsrunde ist als erzählte Runde gebaut. Ein eigenes Bild (Ralf neben Jan) fehlt.
 - Seidels Anruf am Freitag bleibt leicht zu verpassen (siehe `PLAYTEST_REPORT.md`).
+
+## Umbau der Mitte (05.12.2026, nach Playtest 3)
+
+Befund der Playtests: Sa–Di fühlten sich wie Warten an, der Freitagnachmittag ohne Vorbereitung. Gegenmaßnahmen: pro
+Tag mindestens eine Entscheidung mit Preis (`content/choices.ts`), ein spürbarer Auslöser und ein Zeitraffer.
+
+| Tag       | Neu                                                                                                                                      | Wirkung                                                                   |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Sa 15:20  | **Tobias** will eine Kopie tauschen (`tobias_trade`: TAUSCHEN oder ABWIMMELN)                                                            | +8 DM, +Ansehen im Netz, aber mehr Verdacht (Gerüchte)                    |
+| So 15:45  | Besuch interaktiv: WARTE spielt eine Runde, Ralfs Angebot ist die Entscheidung `ralf_plan` (GUCKEN / FRAGEN / LASSEN)                    | GUCKEN: wenig Verdacht; FRAGEN: viel Verdacht, aber das Alibi als Beweis  |
+| Mo 19:00  | **Ralfs Meldung** (`ev_ralf_report`): bei GUCKEN der abgeschlossene Schrank (`ralf_schrank`), bei FRAGEN das Kino-Alibi (`seidel_alibi`) | Montagabend hat ein Ereignis, die Entscheidung vom Sonntag zahlt sich aus |
+| Di 16:20  | **Seidel hat angerufen** (`seidel_asks`, nur wenn Ralf zu Besuch war): Mutter fragt, ob Ralf da war (WAHRHEIT / NICHT DA)                | Verdacht +8 bzw. +3 (Lüge, Flag `lieToSeidel`), Ralfs Vertrauen           |
+| Fr 15:45  | **Ralfs Anruf** (`ev_fri_ralf_call`, Entscheidung `ralf_friday`: BEOBACHTEN / BLEIBEN)                                                   | Fakt `ralf_friday_watch`, Verdacht; der Freitagnachmittag bekommt Druck   |
+| jederzeit | `WARTE BIS 18 UHR / ZUM ABEND / MORGEN / ZUM NÄCHSTEN EREIGNIS`; Hinweis nach drei leeren Wartezügen                                     | Zeitraffer ohne verpasste Termine (Erinnerungen unterbrechen das Warten)  |

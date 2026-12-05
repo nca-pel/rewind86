@@ -13,12 +13,12 @@ import type { GameEffect } from './types';
 import type { Intent, Segment } from '../parser/adventure';
 import { normalize } from '../parser/normalize';
 import { c64Key, c64Line, powerOff, powerOn } from '../sim/c64';
-import { addMinutes, formatClock, formatDm } from './clock';
+import { addMinutes, formatClock, formatDm, toMinutes } from './clock';
 import { evalCondition } from './conditions';
 import type { Ctx } from './context';
 import { applyEffects, discoverFact } from './effects';
 import { describe, inventoryText, itemsAt, listNames, lookAround } from './describe';
-import { dial, dropCarrier, handsetIntoCoupler, hangUp, pickUp, talkAbout } from './phone';
+import { dial, dropCarrier, handsetIntoCoupler, hangUp, pickUp, talkAbout, visitIdleTurn } from './phone';
 import { capitalize, isReachable, resolveObject, resolveTopic, type ResolveOptions } from './resolve';
 import { openDoorScene } from './household';
 import { canSleepNow, leaveClub, requestAbsence, sleep } from './routine';
@@ -34,7 +34,7 @@ const HELP_TEXT = `So spielst du (Beispiele – Groß-/Kleinschreibung und Umlau
 • Gespräche: FRAGE RALF NACH DEM SPIEL · REDE MIT RALF ÜBER DAS TRAINING · THEMEN
 • C64: Mit Alt+C (oder Klick auf das Zeichen > bzw. C64> vor der Eingabezeile) schaltest du zwischen Adventure und C64 um; im C64-Modus schickt ein ! vor der Zeile den Text ans Adventure. Beispiel: LOAD"$",8 zeigt das Diskettenverzeichnis. Vom Adventure aus: TIPPE LOAD"$",8 · DRÜCKE LEERTASTE · Alle C64-Befehle: HILFE C64
 • Notizen: NOTIZEN · NOTIERE <Text> · VERKNÜPFE <A> MIT <B> · DENKE NACH (Hilfe in 3 Stufen)
-• Zeit & Spiel: ZEIT · WARTE (15 Min.) · WARTE 30 · SCHLAFE (ab 21 Uhr) · INVENTAR · SPEICHERN 1 · LADEN 1 · SPIELSTÄNDE`;
+• Zeit & Spiel: ZEIT · WARTE (15 Min.) · WARTE 30 · WARTE BIS 18 UHR · WARTE BIS MORGEN · WARTE BIS ZUM NÄCHSTEN EREIGNIS · SCHLAFE (ab 21 Uhr) · INVENTAR · SPEICHERN 1 · LADEN 1 · SPIELSTÄNDE`;
 
 /** Ausführliche C64-Hilfe (HILFE C64). Im Schwierigkeitsgrad »Schwer« ohne Speicheradressen. */
 function c64HelpText(hard: boolean): string {
@@ -728,7 +728,13 @@ function meta(ctx: Ctx, intent: Extract<Intent, { kind: 'meta' }>): number {
       return 0;
     }
     case 'wait': {
-      const elapsed = advanceTime(ctx, intent.minutes ?? 15, true);
+      if (s.flags.ralfVisit) return visitIdleTurn(ctx);
+      const logBefore = ctx.log.length;
+      const wanted = intent.arg ? minutesUntil(s.gameClock, intent.arg) : (intent.minutes ?? 15);
+      const minutes = capAtMilestone(s.gameClock, wanted);
+      const elapsed = advanceTime(ctx, minutes, true);
+      if (minutes < wanted && !ctx.interrupted)
+        ctx.say('(Du hörst auf zu warten: Gleich wird es ernst. Du solltest wach sein.)', 'system');
       const h = Math.floor(elapsed / 60);
       const m = elapsed % 60;
       ctx.say(
@@ -737,9 +743,19 @@ function meta(ctx: Ctx, intent: Extract<Intent, { kind: 'meta' }>): number {
           : `(${h} Stunden${m ? ` und ${m} Minuten` : ''} vergehen. Es ist jetzt ${formatClock(s.gameClock)}.)`,
         'system',
       );
+      // Mehrmals hintereinander ohne jedes Ereignis gewartet: auf den Zeitraffer hinweisen (einmal)
+      s.flags.waitStreak = ctx.log.length === logBefore + 1 ? Number(s.flags.waitStreak ?? 0) + 1 : 0;
+      if (Number(s.flags.waitStreak) >= 3 && !s.flags.waitTipShown) {
+        s.flags.waitTipShown = true;
+        ctx.say(
+          '(Tipp: WARTE BIS 18 UHR, WARTE BIS MORGEN oder WARTE BIS ZUM NÄCHSTEN EREIGNIS spart dir Eingaben. Wichtiges unterbricht das Warten.)',
+          'system',
+        );
+      }
       return 0;
     }
     case 'sleep': {
+      if (s.flags.ralfVisit) return visitIdleTurn(ctx);
       if (!canSleepNow(s.gameClock)) {
         ctx.say(
           `Schlafen? Um diese Uhrzeit? Mit dieser Diskette auf dem Tisch? Niemals. (Ab ${GAME_CONFIG.calendar.sleepFrom} Uhr.)`,
@@ -758,6 +774,41 @@ function meta(ctx: Ctx, intent: Extract<Intent, { kind: 'meta' }>): number {
       ctx.ui.push({ type: 'focus', target: 'c64' });
       return 0;
   }
+}
+
+/** Zeitpunkte, an denen Warten oder Zeitraffer anhalten, damit man sie nicht verschläft (Clubabend, Finale) */
+function milestones(): string[] {
+  const c = GAME_CONFIG;
+  return [
+    `${c.club.eveningDate}T${c.club.leaveFrom}`,
+    c.ghost.actTwoEndsAt,
+    c.finale.seidelCallAt,
+    c.finale.closesAt,
+  ];
+}
+
+function capAtMilestone(clock: string, minutes: number): number {
+  const now = toMinutes(clock);
+  let m = minutes;
+  for (const p of milestones()) {
+    const d = toMinutes(p) - now;
+    if (d > 0 && d < m) m = d;
+  }
+  return m;
+}
+
+/** Minuten bis zu einem Wartziel: 'HH:MM' (nächstes Vorkommen), 'abend' (19:00), 'morgen' (8:00 des nächsten Tages) oder 'ereignis' (bis zu 12 Stunden, Ereignisse unterbrechen). */
+function minutesUntil(clock: string, target: string): number {
+  const now = Number(clock.slice(11, 13)) * 60 + Number(clock.slice(14, 16));
+  const goal = (min: number): number => {
+    const d = min - now;
+    return d > 0 ? d : d + 24 * 60;
+  };
+  if (target === 'ereignis') return 3 * 60;
+  if (target === 'abend') return goal(19 * 60);
+  if (target === 'morgen') return goal(8 * 60);
+  const [h, m] = target.split(':').map(Number);
+  return goal(h * 60 + m);
 }
 
 /** Clubabend: Anfahrt als Zeitblock, dann ein Gespräch mit Herrn Brandt (siehe talkAbout, leaveClub). */

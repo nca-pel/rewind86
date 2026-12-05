@@ -35,7 +35,9 @@ const SCHOOL_BACK =
   'Kurz nach halb zwei bist du wieder zu Hause. Nach dem Mittagessen sitzt du endlich wieder an deinem Schreibtisch.';
 
 /** Ralf ruft an (späteres Telefonat); der Grund bestimmt die Begrüßung beim Abheben. */
-function ralfRings(reason: 'saturday' | 'callback' | 'match' | 'sunday' | 'tuesday'): GameEffect[] {
+function ralfRings(
+  reason: 'saturday' | 'callback' | 'match' | 'sunday' | 'tuesday' | 'report_look' | 'report_ask' | 'friday',
+): GameEffect[] {
   return [
     { type: 'setFlag', id: 'ralfCallReason', value: reason },
     { type: 'telecom', op: 'ring', who: 'ralf' },
@@ -678,7 +680,7 @@ export const EVENTS: EventDef[] = [
     id: 'ev_ralf_ring_end',
     repeatable: true,
     variants: [
-      ...(['match', 'sunday', 'tuesday'] as const).map((reason) => ({
+      ...(['match', 'sunday', 'tuesday', 'report_look', 'report_ask', 'friday'] as const).map((reason) => ({
         when: { all: [{ ringing: true as const }, { flag: 'ralfCallReason', eq: reason }] },
         effects: [
           { type: 'telecom', op: 'stopRinging' } as GameEffect,
@@ -1122,7 +1124,7 @@ export const EVENTS: EventDef[] = [
           {
             type: 'say',
             kind: 'system',
-            text: '(Ralf ist bei dir. FRAGE RALF NACH … – z. B. DEM SPIEL, SEIDEL, DER DISKETTE, FRÜHER oder DEM MODUL. THEMEN zeigt mehr. VERABSCHIEDE DICH beendet den Besuch.)',
+            text: '(Ralf ist bei dir. FRAGE RALF NACH … – z. B. DEM SPIEL, SEIDEL, DER DISKETTE, FRÜHER oder DEM MODUL. THEMEN zeigt mehr. WARTE spielt eine weitere Runde. VERABSCHIEDE DICH beendet den Besuch.)',
           },
         ],
       },
@@ -1131,6 +1133,101 @@ export const EVENTS: EventDef[] = [
   {
     id: 'ev_sun_ralf_end',
     variants: [{ when: { flag: 'ralfVisit' }, effects: [{ type: 'endRalfVisit' }] }, { effects: [] }],
+  },
+  {
+    // Ralf meldet sich mit dem Ergebnis seines Sonntagsversprechens (Entscheidung ralf_plan)
+    id: 'ev_ralf_report',
+    repeatable: true,
+    interrupts: true,
+    variants: [
+      { when: { not: { flag: 'ralfPlan' } }, effects: [] },
+      { when: { any: [{ flag: 'ralfPlan', eq: 'leave' }, { flag: 'finaleOpen' }] }, effects: [] },
+      {
+        when: { any: [{ lineBusy: true }, { ringing: true }, { flag: 'away' }] },
+        effects: [{ type: 'scheduleEvent', id: 'ev_ralf_report', inMinutes: 20 }],
+      },
+      { when: { flag: 'ralfPlan', eq: 'look' }, effects: [...ralfRings('report_look')] },
+      { effects: [...ralfRings('report_ask')] },
+    ],
+  },
+  {
+    // Freitagnachmittag: Ralf sieht, wie Seidel sich vorbereitet; Jan entscheidet, ob er ihn beobachten lässt
+    id: 'ev_fri_ralf_call',
+    at: '1986-11-21T15:45',
+    repeatable: true,
+    interrupts: true,
+    variants: [
+      { when: { any: [{ not: { flag: 'ralfDelivered' } }, { timeAfter: '1986-11-21T16:20' }] }, effects: [] },
+      {
+        when: { any: [{ lineBusy: true }, { ringing: true }, { flag: 'away' }] },
+        effects: [{ type: 'scheduleEvent', id: 'ev_fri_ralf_call', inMinutes: 10 }],
+      },
+      { effects: [...ralfRings('friday')] },
+    ],
+  },
+  {
+    // Samstagnachmittag: Tobias aus der Parallelklasse will eine Kopie tauschen (Entscheidung tobias_trade)
+    id: 'ev_sat_tobias',
+    at: '1986-11-15T15:20',
+    repeatable: true,
+    interrupts: true,
+    variants: [
+      { when: { any: [{ flag: 'tobiasTraded' }, { timeAfter: '1986-11-15T18:00' }] }, effects: [] },
+      {
+        when: { any: [{ ringing: true }, { flag: 'away' }, { online: true }] },
+        effects: [{ type: 'scheduleEvent', id: 'ev_sat_tobias', inMinutes: 15 }],
+      },
+      {
+        effects: [
+          { type: 'audio', cue: 'doorbell' },
+          { type: 'say', kind: 'caption', text: '[Es klingelt an der Haustür.]' },
+          {
+            type: 'say',
+            text: 'Tobias aus der Parallelklasse steht mit dem Fahrrad vor der Tür, die Diskettenbox unter dem Arm. Deine Mutter lässt ihn herein, und kurz darauf lehnt er in deiner Zimmertür.',
+          },
+          {
+            type: 'say',
+            kind: 'dialog',
+            speaker: 'TOBIAS',
+            text: '»Du, ich hab gehört, du hast von jemandem ein unveröffentlichtes Spiel.« Er senkt die Stimme. »Ich tausche eine Kopie gegen acht Mark und zwei Demos aus der FLUX-Szene. Ich frag nicht, woher.«',
+          },
+          { type: 'choice', id: 'tobias_trade' },
+        ],
+      },
+    ],
+  },
+  {
+    // Dienstagnachmittag: Seidel hat bei den Kellers angerufen; die Mutter fragt Jan (Entscheidung seidel_asks)
+    id: 'ev_tue_seidel_asks',
+    at: '1986-11-18T16:20',
+    repeatable: true,
+    interrupts: true,
+    variants: [
+      {
+        when: {
+          any: [
+            { not: { flag: 'ralfVisited' } },
+            { timeAfter: '1986-11-18T19:30' },
+          ],
+        },
+        effects: [],
+      },
+      {
+        when: { any: [{ ringing: true }, { flag: 'away' }, { online: true }] },
+        effects: [{ type: 'scheduleEvent', id: 'ev_tue_seidel_asks', inMinutes: 20 }],
+      },
+      {
+        effects: [
+          {
+            type: 'say',
+            kind: 'dialog',
+            speaker: 'MUTTER',
+            text: '(von der Treppe) »Jan? Eben hat ein Herr Seidel angerufen, Ralfs Stiefvater. Er wollte wissen, ob Ralf am Sonntag bei dir war, er sei nach dem Besuch so still gewesen. Was soll ich ihm sagen?«',
+          },
+          { type: 'choice', id: 'seidel_asks' },
+        ],
+      },
+    ],
   },
   {
     id: 'ev_tue_ralf_call',

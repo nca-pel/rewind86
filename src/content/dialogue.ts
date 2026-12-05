@@ -214,6 +214,7 @@ const RALF_LATER: DialogueEntry[] = [
     effects: [
       { type: 'setFlag', id: 'ralfKnowsModule', value: true },
       { type: 'discoverFact', id: 'ralf_knows_module' },
+      { type: 'choice', id: 'ralf_plan' },
       { type: 'changeRelationship', id: 'ralfTrust', delta: 5 },
       // Ralf ist neugierig und kein guter Lügner – das Risiko, dass Seidel etwas merkt, steigt.
       { type: 'changeRelationship', id: 'seidelSuspicion', delta: 8 },

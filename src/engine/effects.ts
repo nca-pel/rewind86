@@ -4,6 +4,7 @@ import { addMinutes } from './clock';
 import type { Ctx } from './context';
 import { omaMaybeRing } from './household';
 import { changeRelationship, lockAccount } from './pressure';
+import { CHOICE_BY_ID } from '../content/choices';
 import { endRalfVisit, meterReading, nextOccurrence, pocketMoney, requestAbsence, sleep } from './routine';
 import type { GameEffect, PuzzleStatus } from './types';
 
@@ -117,6 +118,14 @@ export function applyEffect(ctx: Ctx, e: GameEffect): void {
     case 'sleep':
       sleep(ctx, e.forced);
       break;
+    case 'choice': {
+      const c = CHOICE_BY_ID[e.id];
+      if (c) {
+        s.parser.choice = e.id;
+        ctx.say(c.prompt, 'system');
+      }
+      break;
+    }
     case 'endRalfVisit':
       if (s.flags.ralfVisit) {
         endRalfVisit(ctx);

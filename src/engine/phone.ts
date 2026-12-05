@@ -201,13 +201,25 @@ function answerRalfLater(ctx: Ctx): number {
 }
 
 /** Neuigkeiten aus Ralfs Wochenplan (Anrufe am Samstagabend, Sonntag, Dienstagabend) */
-const RALF_NEWS: Record<string, { line: string; fact?: string }> = {
+const RALF_NEWS: Record<string, { line: string; fact?: string; choice?: string }> = {
   match: {
     line: '»Wir haben 2:1 gewonnen! Das zweite Tor war von mir – na ja, ein Abstauber.« Er lacht, dann wird er leiser. »Mein Alter war nicht da, nicht mal zum Zugucken. Er musste ins Büro, hat er gesagt. Samstags! Das macht er sonst nie.«',
     fact: 'seidel_saturday_office',
   },
   sunday: {
     line: '»Pst! Ich bin bei meiner Oma im Flur, hier gibt’s Kaffee, Kuchen und Politik. Ich hau gleich ab und sag, ich lern Mathe bei dir. Gegen Viertel vor vier bin ich da. Mach schon mal den Computer an – ich will sehen, was das für ein Spiel ist!«',
+  },
+  report_look: {
+    line: '»Ich war drin, als er unter der Dusche war!« Ralf flüstert. »Das Arbeitszimmer ist voll mit Kram, aber der Schrank mit den Disketten ist abgeschlossen. Den Schlüssel hat er am Bund, den nimmt er nie ab. Eine Diskette 2 hab ich nicht gesehen – aber da liegt bestimmt was drin. Wenn ich was Neues weiß, melde ich mich.«',
+    fact: 'ralf_schrank',
+  },
+  report_ask: {
+    line: '»Ich hab ihn gefragt, ganz harmlos.« Ralf klingt, als hätte er gerade einen Marathon hinter sich. »Er hat mich ewig angestarrt. Dann hat er gesagt, Freitag sei er mit Kollegen in der Spätvorstellung, ›Der Name der Rose‹, und ob ich noch was wissen will. Mein Alter im Kino! Der war seit Jahren in keinem. Jan, irgendwas stimmt da nicht. Und er hat gefragt, ob wir ›wieder was am Computer machen‹.«',
+    fact: 'seidel_alibi',
+  },
+  friday: {
+    line: '»Jan! Pst, hör zu.« Ralf spricht leise. »Mein Alter hat gerade seine Sporttasche gepackt und sein Büro-Telefonbuch eingesteckt. Er tut so, als wär nichts, aber er schaut ständig auf die Uhr. Ich muss gleich zum Training – soll ich ihn heute Abend im Auge behalten, oder lieber nichts tun?«',
+    choice: 'ralf_friday',
   },
   tuesday: {
     line: '»Mathe war die Hölle, frag nicht.« Er seufzt. »Du, mein Alter hat heute sein Arbeitszimmer ausgemistet. Im Flur steht ein Karton für den Sperrmüll, voll mit altem Kram – Kassetten und so. Ich schau morgen mal rein, wenn ich Zeit hab. Vielleicht ist was vom Spiel dabei.«',
@@ -219,6 +231,7 @@ function ralfNews(ctx: Ctx, reason: string): void {
   const n = RALF_NEWS[reason];
   ctx.say(n.line, 'dialog', 'RALF');
   if (n.fact) discoverFact(ctx, n.fact);
+  if (n.choice) applyEffects(ctx, [{ type: 'choice', id: n.choice }]);
 }
 
 function startRalfTalk(ctx: Ctx): void {
@@ -443,6 +456,28 @@ const isAgreement = (raw: string): boolean => {
   const w = raw.toLowerCase().split(/\s+/).filter(Boolean);
   return w.length > 0 && w.length <= 5 && w.every((x) => AGREE_WORDS.has(x));
 };
+
+const VISIT_IDLE_LINES = [
+  'Ihr startet eine neue Runde FERNHANDEL. Ralf kauft Stahl in Köln, schimpft über den Kurs und verkauft in Hamburg doch mit Verlust.',
+  'Ralf rutscht auf dem Stuhl hin und her und stochert im Marmorkuchen. »Los, du bist dran. Aber nicht schummeln!«',
+  'Ihr hängt eine Weile vor dem Bildschirm. Ralf erzählt vom Fußballtraining und davon, wie sein Trainer ›Taktik‹ ausspricht.',
+  'Ihr spielt weiter. Ralf wird immer ruhiger, und seine Blicke wandern öfter zur Tür als zum Bildschirm.',
+];
+
+/** Ralf ist zu Besuch und Jan wartet nur: Die Runde geht weiter, Ralf verbraucht dabei einen Gesprächszug. */
+export function visitIdleTurn(ctx: Ctx): number {
+  const s = ctx.state;
+  const turn = s.conversation?.turns ?? 0;
+  ctx.say(VISIT_IDLE_LINES[turn % VISIT_IDLE_LINES.length]);
+  if (s.conversation) s.conversation.turns++;
+  const late = s.gameClock.slice(11, 16) >= '18:00';
+  if ((s.conversation?.turns ?? 0) >= VISIT_MAX_TURNS || late) {
+    applyEffects(ctx, [{ type: 'endRalfVisit' }]);
+    return 1;
+  }
+  ctx.say('(Ralf sitzt noch bei dir: FRAGE RALF NACH … oder VERABSCHIEDE DICH.)', 'system');
+  return VISIT_TURN_MINUTES;
+}
 
 export function talkAbout(ctx: Ctx, npc: string, topic: string | null, rawTopic: string): number {
   const s = ctx.state;

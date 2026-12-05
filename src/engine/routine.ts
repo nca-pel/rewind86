@@ -94,6 +94,7 @@ export function endRalfVisit(ctx: Ctx): void {
   st.conversation = null;
   st.mode = 'desk';
   st.flags.ralfVisit = false;
+  st.flags.ralfVisited = true;
   st.flags.ralfPresent = false;
   delete st.flags.away;
   ctx.cue('door');

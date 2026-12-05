@@ -45,6 +45,29 @@ function rawRest(raw: string): string {
   return i < 0 ? '' : t.slice(i + 1).trim();
 }
 
+/**
+ * WARTE BIS 18 UHR / 18:30 / ZUM ABEND / MORGEN / ZUM NÄCHSTEN EREIGNIS → 'HH:MM' | 'abend' | 'morgen' | 'ereignis'.
+ * Ohne »bis« null (normales Warten in Minuten).
+ */
+function parseWaitUntil(tokens: string[]): string | null {
+  const i = tokens.indexOf('bis');
+  if (i < 0) return null;
+  const rest = tokens
+    .slice(i + 1)
+    .filter((w) => !['zum', 'zur', 'auf', 'um', 'dem', 'den', 'der', 'es'].includes(w));
+  if (rest.length === 0) return 'ereignis';
+  const h = parseNumberWord(rest[0]);
+  if (h !== null && h >= 0 && h <= 24) {
+    const m = rest[1] && rest[1] !== 'uhr' ? parseNumberWord(rest[1]) : 0;
+    return `${String(h % 24).padStart(2, '0')}:${String(m !== null && m < 60 ? m : 0).padStart(2, '0')}`;
+  }
+  if (/^morgen|^morgens|^naechsten?morgen/.test(rest[0]) || (rest[0] === 'naechsten' && rest[1] === 'morgen'))
+    return 'morgen';
+  if (/^abend/.test(rest[0])) return 'abend';
+  if (rest[0] === 'mittag') return '12:00';
+  return 'ereignis';
+}
+
 function parseWait(tokens: string[]): number {
   let minutes = 15;
   for (let i = 1; i < tokens.length; i++) {
@@ -148,8 +171,12 @@ function parseMeta(tokens: string[], raw: string): Intent | null {
     if (r.length === 0 || /^(\d|auto|autosave)/.test(r[0])) return { kind: 'meta', meta: 'load', arg: r[0] };
     return { kind: 'meta', meta: 'c64hint', arg: rawRest(raw) };
   }
-  if (['warte', 'warten', 'wart', 'z'].includes(w0))
-    return { kind: 'meta', meta: 'wait', minutes: parseWait(tokens) };
+  if (['warte', 'warten', 'wart', 'z'].includes(w0)) {
+    const until = parseWaitUntil(tokens);
+    return until
+      ? { kind: 'meta', meta: 'wait', arg: until }
+      : { kind: 'meta', meta: 'wait', minutes: parseWait(tokens) };
+  }
   if (['umsehen', 'umschauen', 'l', 'look', 'umgucken'].includes(w0)) return { kind: 'meta', meta: 'look' };
   if (['schau', 'schaue', 'sieh', 'siehe', 'guck', 'gucke'].includes(w0) && tokens.includes('um'))
     return { kind: 'meta', meta: 'look' };

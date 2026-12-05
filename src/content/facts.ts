@@ -227,6 +227,16 @@ export const FACTS: FactDef[] = [
     text: 'SYSTEM im KNOTEN WEST: Alle Testzugänge werden am Freitag um 20:00 gesperrt, der Anschluss bleibt bis 23:30 offen.',
   },
   {
+    id: 'ralf_friday_watch',
+    category: 'personen',
+    text: 'Ralf behält am Freitagabend Seidel im Auge und schreibt auf, wann er losfährt und wohin.',
+  },
+  {
+    id: 'ralf_schrank',
+    category: 'personen',
+    text: 'Seidels Schrank im Arbeitszimmer ist abgeschlossen. Ralf hat den Schlüssel am Bund seines Stiefvaters gesehen – Diskette 2 liegt wohl dort.',
+  },
+  {
     id: 'seidel_called',
     category: 'personen',
     text: 'Seidel hat am Freitagabend bei euch angerufen und nach dir gefragt.',

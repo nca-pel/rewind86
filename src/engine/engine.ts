@@ -2,7 +2,10 @@
  * Öffentliche Engine-Schnittstelle: step(state, command) → neuer Zustand + Ausgaben.
  * Rein und deterministisch: kein Date.now(), kein Math.random(), keine DOM-Zugriffe.
  */
+import { CHOICE_BY_ID } from '../content/choices';
+import { normalize } from '../parser/normalize';
 import { applyDifficulty, isHard } from './difficulty';
+import { applyEffects } from './effects';
 import { parseAdventure, splitCommands, type Intent } from '../parser/adventure';
 import { c64Key, c64Line, c64Tick } from '../sim/c64';
 import { giveHint, runIntent } from './actions';
@@ -40,6 +43,47 @@ function applyPending(ctx: Ctx, intent: Intent): Intent {
 
 const AFTER_END_META = new Set(['load', 'saves', 'help', 'notes', 'time']);
 
+/**
+ * Offene Entscheidung (content/choices.ts) mit der Eingabe beantworten. Gibt die verbrauchte Zeit zurück oder null,
+ * wenn die Eingabe keine Antwort ist (dann läuft sie ganz normal). Nur Gesprächs- und Freitext-Eingaben zählen.
+ */
+function answerChoice(ctx: Ctx, raw: string, intent: Intent): number | null {
+  const s = ctx.state;
+  const id = s.parser.choice;
+  if (!id) return null;
+  const def = CHOICE_BY_ID[id];
+  const over = !def || Boolean(def.expires && s.gameClock >= def.expires);
+  if (over || (def.npc && s.conversation?.npc !== def.npc)) {
+    // Gelegenheit vorbei (Zeit abgelaufen): ohne Antwort bleibt alles beim Alten. Spricht Jan gerade nicht mit der
+    // Person, bleibt die Frage offen, bis das Gespräch wieder läuft.
+    if (over) s.parser.choice = null;
+    return null;
+  }
+  if (intent.kind !== 'bare' && intent.kind !== 'verb' && intent.kind !== 'unknownVerb') return null;
+  if (!def.npc && normalize(raw).split(' ').length > 4) return null;
+  const norm = ` ${normalize(raw)} `;
+  const NEG = ['nein', 'nicht', 'kein', 'keine', 'lieber'];
+  let best: { score: number; i: number } | null = null;
+  def.options.forEach((o, i) => {
+    let score = 0;
+    for (const w of o.words) if (norm.includes(` ${w} `)) score += NEG.includes(w) ? 5 : 1;
+    if (score > 0 && (!best || score > best.score)) best = { score, i };
+  });
+  if (!best) {
+    // Antwort nicht erkannt: im offenen Gespräch an die Frage erinnern, statt ins Leere zu laufen
+    if (def.npc && intent.kind === 'bare') {
+      ctx.say(def.prompt, 'system');
+      return 0;
+    }
+    return null;
+  }
+  const option = def.options[(best as { i: number }).i];
+  s.parser.choice = null;
+  ctx.say(option.text, 'dialog', def.speaker ?? def.npc?.toUpperCase() ?? '');
+  applyEffects(ctx, option.effects);
+  return option.minutes ?? 1;
+}
+
 function handleAdventure(ctx: Ctx, raw: string): void {
   ctx.input = raw.trim();
   let intent = parseAdventure(raw);
@@ -48,6 +92,11 @@ function handleAdventure(ctx: Ctx, raw: string): void {
     return;
   }
   intent = applyPending(ctx, intent);
+  const answered = answerChoice(ctx, raw, intent);
+  if (answered !== null) {
+    if (answered > 0) advanceTime(ctx, answered);
+    return;
+  }
   const minutes = runIntent(ctx, intent);
   if (minutes > 0) advanceTime(ctx, minutes);
 }

@@ -279,6 +279,15 @@ Die verdeckten Werte `seidelSuspicion`, `ralfTrust`, `networkCredibility` (0–1
   Änderung samt Grund und Stufenwechsel steht im Debug-Log.
 - **Ankündigung vor dem Ende** (GDD §10.3): `GAME_CONFIG.terminal` deckelt einen Wert unter seiner Endschwelle, bis
   das Warn-Flag gesetzt ist. Zwischen Warnung und Spielende liegt also immer mindestens eine weitere Handlung.
+- **Entscheidungen** (`content/choices.ts`): Ein Ereignis oder eine Gesprächsantwort stellt eine Frage mit dem Effekt
+  `{ type: 'choice', id }`; `parser.choice` merkt sie sich. `engine.ts` (`answerChoice`) beantwortet sie mit der nächsten
+  kurzen Eingabe, die ein Stichwort einer Option enthält (Verneinungen zählen mehr). Alles andere läuft normal weiter;
+  die Frage verfällt zu `expires` oder wenn das Gespräch (`npc`) endet. Jede Option hat Wirkung und Preis.
+  Genutzt von: `ralf_plan` (Sonntag), `tobias_trade` (Samstag), `seidel_asks` (Dienstag), `ralf_friday` (Freitag).
+- **Zeitraffer:** `WARTE BIS <Uhrzeit | ZUM ABEND | MORGEN | ZUM NÄCHSTEN EREIGNIS>`; unterbrechende Ereignisse halten das
+  Warten an. Nach drei leeren WARTE-Eingaben weist das Spiel einmal darauf hin.
+- **Sonntagsbesuch:** Ralf ist als Gespräch anwesend (Themen, Entscheidung `ralf_plan`); WARTE spielt eine weitere
+  Runde (`visitIdleTurn`) und zählt als Gesprächszug, der Besuch läuft nicht mehr stillschweigend ab.
 - **Symptome** sind normale Trigger-Ereignisse in `content/events.ts` und Nachrichten mit `when` in
   `content/networks.ts`:
 
@@ -434,7 +443,7 @@ Versteckter Befehl (nirgends erklärt): `HEBE DAS MAGAZIN HOCH` (auch `…AN`, `
 | `e2e/parserlog.spec.ts`           | Nicht verstandene Eingaben im Dev-Tab „Parser“, Leeren, Abschalten im Menü                                                                                                                                                        |
 | `e2e/gameover.spec.ts`            | Spielende-Fenster, gesperrte Eingabe, „Letzten Schritt zurücknehmen“ lädt den Stand davor                                                                                                                                         |
 | `e2e/dev.spec.ts`                 | Konsole nur mit `?dev=1`, Befehle, Meilenstein laden, Graph/Ereignisse, Abschalten mit `?dev=0`                                                                                                                                   |
-| `e2e/prolog.spec.ts`              | Kompletter Prolog über die echte UI bis zum Ende des ersten Abends; Demo (Desktop Chrome + Pixel 7)                                                                                                                                      |
+| `e2e/prolog.spec.ts`              | Kompletter Prolog über die echte UI bis zum Ende des ersten Abends; Demo (Desktop Chrome + Pixel 7)                                                                                                                               |
 | `e2e/save.spec.ts`                | Reload/Fortsetzen, Slot-Speichern, Export/Import, Fehlerfall, LADEN per Parser; Eingabetrennung, kein horizontales Scrollen                                                                                                       |
 
 ## Inhalte erweitern

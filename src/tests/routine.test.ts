@@ -146,6 +146,7 @@ describe('Tagesablauf im Spiel (Ausbauplan Punkt 5)', () => {
     zeit(s, '1986-11-16T18:00');
     s.state.phoneCostsDm = s.state.telecom.costsAtLastReading + 12;
     s.state.moneyDm = 5;
+    s.a('warte 60'); // Ralf ist noch zu Besuch: Die Runde endet, dann geht er heim
     s.a('warte 60');
     expect(text(s)).toMatch(/Das ist kein Spaß mehr/);
     expect(s.state.moneyDm).toBe(0);

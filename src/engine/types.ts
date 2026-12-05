@@ -205,6 +205,8 @@ export interface ParserContext {
   lastObjectId: string | null;
   /** Offene Mehrdeutigkeitsrückfrage. */
   pending: { intent: string; segIndex: number; candidates: string[] } | null;
+  /** Offene Entscheidung (siehe content/choices.ts): die nächste passende Eingabe beantwortet sie */
+  choice?: string | null;
 }
 
 export interface GameState {
@@ -301,6 +303,8 @@ export type GameEffect =
   | { type: 'omaRing' }
   /** Sonntagsbesuch bei Jan beenden (Ralf geht) */
   | { type: 'endRalfVisit' }
+  /** Entscheidung stellen: Jan antwortet mit einem der Stichwörter aus content/choices.ts */
+  | { type: 'choice'; id: string }
   | { type: 'meterReading' }
   /** Endgültiges Spielende (nur nach vorheriger Warnung einsetzen, GDD §10.3) */
   | { type: 'gameOver'; ending: string };
