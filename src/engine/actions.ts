@@ -567,6 +567,15 @@ function talk(ctx: Ctx, intent: Verb): number {
     (w) => (!npc || NPC_WORDS[w] !== npc) && !(npc === 'brandt' && ['herr', 'herrn'].includes(w)),
   );
   if (!npc) npc = ctx.state.conversation?.npc ?? null;
+  if (!npc && ctx.state.scheduledEvents.some((e) => e.id === 'ev_finale_police' && e.status === 'pending')) {
+    // Der Notruf läuft: Jan erzählt, der Beamte hört zu (das Ende folgt von selbst, sobald die Streife da ist).
+    ctx.say(
+      '»Ja, weiter. Ich schreibe mit.« Der Beamte bleibt ruhig. »Bleiben Sie bitte am Apparat. Eine Streife ist unterwegs.«',
+      'dialog',
+      'POLIZEI',
+    );
+    return 1;
+  }
   if (!npc) {
     ctx.say('Mit wem möchtest du sprechen? Gerade ist niemand bei dir.');
     return 0;

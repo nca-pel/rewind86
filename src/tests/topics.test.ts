@@ -1,3 +1,5 @@
+import { milestoneState } from '../engine/dev';
+import { step } from '../engine/engine';
 import { FH_CITIES, FH_TELEX } from '../content/fernhandel';
 import { MAILBOXES } from '../content/networks';
 import { GAME_CONFIG } from '../content/config';
@@ -114,5 +116,21 @@ describe('Clubtermin und Warten', () => {
     const out = s.a('warte 120');
     expect(out).toMatch(/Computerclub/);
     expect(s.state.gameClock.slice(11, 16)).toBe(GAME_CONFIG.club.leaveFrom);
+  });
+});
+
+describe('Notruf im Finale', () => {
+  test('Ein freier Satz während des Notrufs wird vom Beamten beantwortet; das Ende folgt', () => {
+    const s = new Session(false);
+    s.state = milestoneState('end', step)!;
+    s.state.flags.finaleOpen = true;
+    s.state.knownFacts.push(...GAME_CONFIG.finale.evidence);
+    s.a('nimm hörer');
+    s.a('wähle 110');
+    const out = s.a('sage der polizei, dass ich beweise habe');
+    expect(out).toMatch(/Streife ist unterwegs/);
+    expect(out).not.toMatch(/Mit wem möchtest du sprechen/);
+    s.a('warte 10');
+    expect(s.state.flags.gameOver).toBeTruthy();
   });
 });
