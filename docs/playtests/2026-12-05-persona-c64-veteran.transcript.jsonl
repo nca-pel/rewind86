@@ -1,0 +1,640 @@
+{"clock":"1986-11-14T16:00","cmd":{"type":"start","difficulty":"normal"},"log":["Freitag, 14.11.1986, 16:00 Uhr. Rheda-Wiedenbrück.\n\nHerbst 1986. Seit Mittag nieselt es, dieses feine, zähe Novemberwetter, das nicht richtig regnet und nicht richtig aufhört. Drinnen ist es warm. Auf deinem Schreibtisch stehen der Commodore 64 mit Monitor, die 1541, das Telefon mit dem Akustikkoppler und dein Radio, und daneben liegt das neue »Heimcomputer-Journal«, heute mit der Post gekommen. Aus dem Wohnzimmer dringen gedämpfte Fernsehstimmen. Irgendwo im Gebälk knackt es, wie immer, wenn der Wind dreht.\n\nDu bist Jan Keller, 16 – und das Wochenende fängt gerade erst an. Was soll schon passieren?","(Tippe HILFE für Beispielbefehle. Klick auf Gegenstände am Schreibtisch, um sie dir anzusehen.)","[Das Telefon klingelt.]","Das Telefon auf deinem Schreibtisch klingelt."],"ui":[]}
+{"clock":"1986-11-14T16:01","cmd":{"type":"adventure","text":"nimm hörer"},"log":["> nimm hörer","Du nimmst den Hörer ab.","»Jan? Ich bin’s, Ralf. Ich hab was, das musst du sehen. Ein Spiel, das es noch gar nicht zu kaufen gibt! Ich bring dir die Diskette gleich vorbei – aber nur kurz, ich muss danach sofort weiter.«","✎ Notiert: Ralf ist unter 47112 zu erreichen – wenn er nicht gerade beim Fußball ist.","(Du kannst Ralf etwas fragen, z. B. FRAGE RALF NACH DEM SPIEL – THEMEN zeigt mögliche Themen. LEGE AUF beendet das Gespräch.)"],"ui":[]}
+{"clock":"1986-11-14T16:01","cmd":{"type":"adventure","text":"themen"},"log":["> themen","Themen für das Gespräch mit Ralf: das Spiel, die Diskette, das Training, zusammen spielen. (Andere Themen kannst du trotzdem ansprechen.)"],"ui":[]}
+{"clock":"1986-11-14T16:02","cmd":{"type":"adventure","text":"frage ralf nach dem spiel"},"log":["> frage ralf nach dem spiel","»Mein Stiefvater hatte eine Arbeitsdiskette im Arbeitszimmer liegen. Irgendein neues Spiel, das es noch nirgends gibt. Ich hab mir schnell eine Kopie gezogen, als er weg war. Läuft sogar – glaub ich.«","✎ Notiert: Ralf hat heimlich ein unveröffentlichtes Spiel von einer Arbeitsdiskette seines Stiefvaters kopiert."],"ui":[]}
+{"clock":"1986-11-14T16:03","cmd":{"type":"adventure","text":"frage ralf nach der diskette"},"log":["> frage ralf nach der diskette","»Ich bring sie dir gleich vorbei, liegt eh auf dem Weg. Aber nur kurz!«"],"ui":[]}
+{"clock":"1986-11-14T16:04","cmd":{"type":"adventure","text":"frage ralf nach dem training"},"log":["> frage ralf nach dem training","»Freitags ist Training, das weißt du doch. Wenn ich zu spät komme, lässt der Trainer mich Runden laufen.«","✎ Notiert: Ralf hat freitags Fußballtraining."],"ui":[]}
+{"clock":"1986-11-14T16:05","cmd":{"type":"adventure","text":"frage ralf nach zusammen spielen"},"log":["> frage ralf nach zusammen spielen","»Heute geht nicht, Training. Probier du’s aus – morgen erzählst du mir, was drauf ist.«"],"ui":[]}
+{"clock":"1986-11-14T16:05","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","»Okay, bis gleich! Ich bin in zehn Minuten da.«","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-14T16:06","cmd":{"type":"adventure","text":"schalte den computer ein"},"log":["> schalte den computer ein","Du knipst die Steckerleiste an. Der Monitor brummt, das vertraute Blau erscheint, und die 1541 rattert einmal kurz. READY.","(Die Eingabezeile gehört jetzt dem C64 – erkennbar an C64>. Mit ! vor einer Zeile oder einem Klick auf C64> sprichst du wieder mit dem Adventure.)"],"ui":[{"type":"focus","target":"c64"}]}
+{"clock":"1986-11-14T16:06","cmd":{"type":"c64line","text":"POKE 53280,0:POKE 53281,0"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:07","cmd":{"type":"c64line","text":"LOAD\"$\",8"},"log":["Die 1541 rattert, dann blinkt ihre rote LED: Es liegt keine Diskette im Laufwerk."],"ui":[]}
+{"clock":"1986-11-14T16:08","cmd":{"type":"adventure","text":"schau dich um"},"log":["> schau dich um","Der Schreibtisch ist älter als du: Pressspan, eine Furnierkante, die sich an einer Ecke löst. Brandlöcher von der Lötkolbenzeit (deine Mutter erwähnt sie noch immer), ein klebriger Colaring, der nie ganz abgehen will. Und mittendrin alles, was zählt: C64 und Monitor, die 1541, das Telefon mit dem Akustikkoppler, das Radio, der Kassettenrekorder, dein Notizblock. Rechts die Schublade. Sie klemmt. Auf dem Tisch liegt außerdem das Heimcomputer-Journal. Auf dem Monitor der C64-Bildschirm. Zuletzt: SEARCHING FOR $ / ?FILE NOT FOUND  ERROR / READY."],"ui":[]}
+{"clock":"1986-11-14T16:09","cmd":{"type":"adventure","text":"lies zeitschrift"},"log":["> lies zeitschrift","Die neue Ausgabe des »Heimcomputer-Journals« (fiktive Zeitschrift), heute mit der Post gekommen. Sie riecht noch nach Druckerschwärze. Auf dem Umschlag steht, was drin ist: das LISTING DES MONATS zum Abtippen, das kleine GEBÜHREN-Listing, eine ZEICHENTABELLE, ein ARTIKEL über Akustikkoppler, die DISKETTEN-PRAXIS, DATEN AUS DER BOX, die LESERTIPPS und die KLEINANZEIGEN. Es lohnt sich, die einzelnen Artikel zu lesen. (z. B. LIES LISTING, LIES TABELLE, LIES ARTIKEL, LIES KLEINANZEIGEN)"],"ui":[]}
+{"clock":"1986-11-14T16:12","cmd":{"type":"adventure","text":"lies artikel"},"log":["> lies artikel","»DFÜ für Einsteiger«: Mit dem Akustikkoppler wählst du die Nummer ganz normal am Telefon. Sobald der hohe Pfeifton des fremden Modems kommt, drückst du den Hörer fest in die Gummimuffen. Leuchtet die Träger-LED, kann das Terminalprogramm loslegen. Wichtig: Solange du online bist, ist die Leitung für den Rest der Familie besetzt – und der Gebührenzähler läuft!","✎ Notiert: Akustikkoppler: Nummer am Telefon wählen, auf den Pfeifton warten, Hörer in den Koppler drücken."],"ui":[]}
+{"clock":"1986-11-14T16:14","cmd":{"type":"adventure","text":"lies kleinanzeigen"},"log":["> lies kleinanzeigen","KLEINANZEIGEN: »Suche Tauschpartner für C64-Software, Raum Bielefeld.« – »Verkaufe 1541, kaum benutzt.« – »Neue Mailbox im Kreis Gütersloh: BIT-SCHUPPEN GT, 300 Baud, täglich 18–24 Uhr, Tel. 23586. Gäste willkommen!«","✎ Notiert: Kleinanzeige: Mailbox »BIT-SCHUPPEN GT«, Tel. 23586, täglich 18:00–24:00 Uhr. Gäste willkommen."],"ui":[]}
+{"clock":"1986-11-14T16:15","cmd":{"type":"adventure","text":"lies listing"},"log":["> lies listing","»LISTING DES MONATS – CODE-KNACKER für alle Rechner mit BASIC V2«. Der C64 denkt sich einen Code aus vier Ziffern von 1 bis 6 aus. Du tippst deinen Tipp ein, er antwortet mit »RICHTIG« (richtige Ziffer an der richtigen Stelle) und »ZIFFERN DABEI« (alle Ziffern, die im Code vorkommen, auch an falscher Stelle). Je weniger Versuche, desto besser.\n\n10 PRINT CHR$(147);\"CODE-KNACKER\":DIM C(4),A(6),B(6)\n20 FOR I=1 TO 4:C(I)=INT(RND(1)*6)+1:A(C(I))=A(C(I))+1:NEXT I\n30 INPUT \"TIP\";T$:IF LEN(T$)<>4 THEN 30\n35 N=N+1\n40 S=0:M=0:FOR I=1 TO 6:B(I)=0:NEXT I\n50 FOR I=1 TO 4:G=VAL(MID$(T$,I,1)):IF G=C(I) THEN S=S+1\n60 IF G>0 AND G<7 THEN B(G)=B(G)+1\n70 NEXT I\n80 FOR I=1 TO 6:M=M+A(I):IF B(I)<A(I) THEN M=M-A(I)+B(I)\n90 NEXT I\n100 PRINT \"RICHTIG:\";S;\" ZIFFERN DABEI:\";M\n110 IF S<4 THEN 30\n120 PRINT \"CODE GEKNACKT IN\";N;\"VERSUCHEN\"\n\nTipp der Redaktion: Zeile für Zeile eintippen (jede mit RETURN), dann RUN. Fehlermeldung? Mit LIST nachsehen, wo ein Tippfehler steckt. Neues Spiel: RUN.","✎ Notiert: Das Heimcomputer-Journal druckt als Listing des Monats den CODE-KNACKER ab: ein Ratespiel mit vier Ziffern, das man Zeile für Zeile am C64 eintippt."],"ui":[]}
+{"clock":"1986-11-14T16:17","cmd":{"type":"adventure","text":"lies tabelle"},"log":["> lies tabelle","ZEICHENTABELLE (Auszug, CHR$-Codes des C64):\n 32 = Leerzeichen\n 48 = 0   49 = 1   50 = 2   51 = 3   52 = 4\n 53 = 5   54 = 6   55 = 7   56 = 8   57 = 9\n 65 = A   66 = B   67 = C … 90 = Z\nTipp der Redaktion: PRINT CHR$(65) schreibt ein A. Mit READ holt ein Programm Zahlen aus seinen DATA-Zeilen.","✎ Notiert: Zeichentabelle im Heimcomputer-Journal: Die Codes 48 bis 57 stehen für die Ziffern 0 bis 9.","[Es klingelt an der Haustür.]","Es klingelt an der Haustür. Schritte poltern die Treppe hoch – dann steht Ralf im Türrahmen, Sporttasche über der Schulter, Trainingsjacke halb offen, außer Atem.","»Hier. Und kein Wort zu meinem Alten, versprochen?«","Er drückt dir eine Diskette in die Hand.","»Ich muss sofort weiter zum Training, sonst killt mich der Trainer. Probier’s aus – erzähl mir morgen alles!«","Bevor du überhaupt etwas sagen kannst, ist er schon wieder die Treppe hinunter. Die Haustür fällt ins Schloss. Du bist allein mit der Diskette."],"ui":[{"type":"autosave","reason":"Diskette erhalten"}]}
+{"clock":"1986-11-14T16:18","cmd":{"type":"adventure","text":"untersuche diskette"},"log":["> untersuche diskette","✎ Notiert: Ralfs Kopie trägt das Etikett »WT-07 ARBEITSKOPIE – DISK 1«. Disk 1 – also gibt es eine zweite?","Eine 5,25-Zoll-Diskette, offensichtlich eine Kopie. Auf dem Etikett Ralfs krakelige Schrift: »WT-07 ARBEITSKOPIE – DISK 1«. Darunter, ebenfalls von Hand: »NICHT WEITERGEBEN!« – zwei Wörter, dreimal unterstrichen. Die Schreibschutzkerbe ist zugeklebt."],"ui":[]}
+{"clock":"1986-11-14T16:19","cmd":{"type":"adventure","text":"lege diskette ins laufwerk"},"log":["> lege diskette ins laufwerk","Du schiebst Ralfs Diskette in die 1541 und legst den Verriegelungshebel um. *Klack.*"],"ui":[]}
+{"clock":"1986-11-14T16:20","cmd":{"type":"c64line","text":"LOAD\"$\",8"},"log":["✎ Notiert: Auf der Kopie: ein BASIC-Lader, das eigentliche Programm SPIEL.07 und eine Datei DATEN.07."],"ui":[]}
+{"clock":"1986-11-14T16:20","cmd":{"type":"c64line","text":"LIST"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:22","cmd":{"type":"c64line","text":"LOAD\"LADER\",8"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:22","cmd":{"type":"c64line","text":"LIST"},"log":["Da steht ja doch etwas in Zeile 70! Blau auf Blau geschrieben – auf Seidels schwarzem Hintergrund wäre es ihm nie aufgefallen. Ein Schlüsselteil.","✎ Notiert: Schlüsselteil 1/3: 7302 (unsichtbar im LADER, Zeile 70).","Am Ende des Laders stehen seltsame Zeilen: eine »Ersatzwahl«-Bemerkung und DATA mit lauter Zahlen um die 50.","✎ Notiert: Im LADER stehen am Ende DATA-Zeilen mit Zahlen zwischen 48 und 57. Zeichencodes?"],"ui":[]}
+{"clock":"1986-11-14T16:26","cmd":{"type":"c64line","text":"RUN"},"log":["Der Bildschirm wird schwarz, dann baut sich ein Logo auf. Du rutschst näher an den Monitor. Ein Spiel, das noch niemand kennt – und du siehst es als Erster!"],"ui":[{"type":"autosave","reason":"Rätsel P01 gelöst"}]}
+{"clock":"1986-11-14T16:26","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:26","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:26","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:26","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:26","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:26","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:26","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:26","cmd":{"type":"c64key","key":"RETURN"},"log":["In den Credits steht als Programmierer nur ein Kürzel: »M.S.«","✎ Notiert: In den Credits des Intros steht als Programmierer nur »M.S.«.","Moment – während die Credits laufen, zuckt der Bildschirmrand, und ganz oben links blitzt für einen Augenblick ein kleiner Pfeil auf: »←«. Ein Grafikfehler? Oder Absicht?","✎ Notiert: Während der Credits flackert der Rahmen, und oben links blitzt ein »←« auf."],"ui":[]}
+{"clock":"1986-11-14T16:26","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:26","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:28","cmd":{"type":"c64key","key":"ARROW_LEFT"},"log":["Du drückst die ←-Taste. Der Bildschirm flackert, das Intro bricht ab – und statt des Spiels erscheint eine nüchterne Textseite. Das gehört ganz sicher nicht zu einem Spiel.","✎ Notiert: Die Taste »←« während der Credits öffnet ein verstecktes Programm: »MODUL K«."],"ui":[{"type":"autosave","reason":"Rätsel P03 gelöst"},{"type":"autosave","reason":"Geheimer Modus"}]}
+{"clock":"1986-11-14T16:28","cmd":{"type":"c64key","key":"RETURN"},"log":["Diskette 2? Ralf hat dir nur eine gegeben. Auf dem Etikett stand ja »DISK 1« …","✎ Notiert: MODUL K verlangt eine Schlüsseldiskette (Diskette 2). Die hast du nicht."],"ui":[]}
+{"clock":"1986-11-14T16:28","cmd":{"type":"c64key","key":"J"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:28","cmd":{"type":"c64key","key":"2"},"log":["✎ Notiert: Das Modul arbeitet mit einer eingebauten Kennung K-17 – Typ »Testzugang«, nur Lesen."],"ui":[]}
+{"clock":"1986-11-14T16:28","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:28","cmd":{"type":"c64key","key":"1"},"log":["✎ Notiert: Das Modul verweist für die »Ersatzwahl« auf den LADER."],"ui":[]}
+{"clock":"1986-11-14T16:29","cmd":{"type":"adventure","text":"wähle 41973"},"log":["> wähle 41973","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 4 1 9 7 3.","[Ein hoher, gleichbleibender Pfeifton.]","Es tutet zweimal, dann knackt es – und aus dem Hörer kommt ein schriller, gleichbleibender Pfeifton. Kein Mensch: ein Modem!","✎ Notiert: Die Ersatzwahl-Nummer aus dem LADER lautet 41973. Dort antwortet ein Modem."],"ui":[{"type":"autosave","reason":"Rätsel P04 gelöst"}]}
+{"clock":"1986-11-14T16:30","cmd":{"type":"adventure","text":"lege hörer in den koppler"},"log":["> lege hörer in den koppler","Du drückst den Hörer fest in die Gummimuffen. Die Träger-LED am Koppler leuchtet auf. Jetzt muss der Computer übernehmen."],"ui":[]}
+{"clock":"1986-11-14T16:31","cmd":{"type":"c64key","key":"RETURN"},"log":["[Modemton – dann Stille. Zeichen für Zeichen tröpfeln über den Bildschirm.]","Du bist drin. Dein Herz klopft bis zum Hals – mit 300 Baud in einem fremden System.","✎ Notiert: Hinter der Nummer steckt eine geheime Mailbox (»KNOTEN WEST«). K-17 kommt hinein – eingeschränkt."],"ui":[{"type":"autosave","reason":"Rätsel P05 gelöst"}]}
+{"clock":"1986-11-14T16:32","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:33","cmd":{"type":"c64key","key":"2"},"log":["✎ Notiert: Eine Systemmeldung erwähnt die Arbeitskopie WT-07. Das Netz hängt mit dem Spiel aus Seidels Umfeld zusammen!","»WT-07« – das steht auf Ralfs Diskette! Dieses Netz und das Spiel von Ralfs Stiefvater gehören zusammen."],"ui":[]}
+{"clock":"1986-11-14T16:33","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:34","cmd":{"type":"c64key","key":"1"},"log":["✎ Notiert: Rundnachricht von K-01 an »ALLE« – komplett verschlüsselt, Fünfergruppen. Ohne Schlüssel unlesbar.","Lauter Buchstabensalat in Fünfergruppen. Ohne Schlüssel keine Chance.","[Durch die Leitung kreischt kurz das Modem.]","Plötzlich zischt es im Koppler, auf dem Monitor tauchen ein paar wirre Zeichen auf. Von unten ruft deine Mutter:","»Jan! Was ist denn das für ein Gepfeife in der Leitung? Ich wollte Tante Gisela anrufen!«","Sie legt unten wieder auf. Die Verbindung hält – gerade so."],"ui":[]}
+{"clock":"1986-11-14T16:34","cmd":{"type":"c64key","key":"S"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:34","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:34","cmd":{"type":"c64key","key":"3"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:34","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:35","cmd":{"type":"c64key","key":"3"},"log":["✎ Notiert: K-17 war laut System vorher noch nie angemeldet. Fällt das jemandem auf?"],"ui":[]}
+{"clock":"1986-11-14T16:35","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:36","cmd":{"type":"c64key","key":"4"},"log":["Die Gegenstelle legt auf. Aus dem Koppler tutet nur noch das Besetztzeichen – du solltest auflegen."],"ui":[{"type":"autosave","reason":"Rätsel P06 gelöst"}]}
+{"clock":"1986-11-14T16:36","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","Du legst den Hörer auf die Gabel.","Du sitzt eine ganze Weile still vor dem Monitor. Ein Spiel aus dem Büro von Ralfs Stiefvater, ein verstecktes Modul, eine Mailbox, in der jemand verschlüsselte Rundschreiben an »ALLE« schickt – und deine Diskette, die dort namentlich erwähnt wird. Wer sind »ALLE«? Und was steht auf Diskette 2?","— Ende des Prologs. Fortsetzung folgt … —\nDie nächsten Tage laufen weiter: Schule, Ralf, Mailboxen, BASIC. Behalte das Netz im Auge – vorsichtig. Was auf Diskette 2 steht, findet sich vielleicht auch auf anderem Weg."],"ui":[{"type":"sliceEnd"},{"type":"autosave","reason":"Ende des Ausschnitts"}]}
+{"clock":"1986-11-14T16:36","cmd":{"type":"note","op":"add","text":"K-01 Chiffre: HQXCM UJFWX QVERP GSJYQ SRZXL ZIPEG GMKMP TAAFT FRYIK BUZVS XCMUJ FOIPT BQGGO GGMVI KZODL VFWCA XSRDR HIPFG YMWXB ANDEP HNCUI LTDZW ORYFJ QXITK EDNYF RXCRK ZLVOG VYBYW TBGTK H"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:36","cmd":{"type":"c64key","key":"3"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:36","cmd":{"type":"c64key","key":"RUNSTOP"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:36","cmd":{"type":"c64key","key":"4"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:36","cmd":{"type":"c64line","text":"10 OPEN 2,8,2,\"DATEN.07,S,R\""},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:36","cmd":{"type":"c64line","text":"20 GET#2,A$:PRINT A$;:IF ST=0 THEN 20"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:36","cmd":{"type":"c64line","text":"30 CLOSE 2"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:40","cmd":{"type":"c64line","text":"RUN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:40","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:40","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:40","cmd":{"type":"c64key","key":"RUNSTOP"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:40","cmd":{"type":"c64line","text":"NEW"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:40","cmd":{"type":"c64line","text":"10 OPEN 2,8,2,\"DATEN.07,S,R\""},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:40","cmd":{"type":"c64line","text":"20 GET#2,A$:PRINT A$;:IF ST=0 THEN 20"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:40","cmd":{"type":"c64line","text":"30 CLOSE 2"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:40","cmd":{"type":"c64line","text":"RUN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:41","cmd":{"type":"adventure","text":"öffne schublade"},"log":["> öffne schublade","Du ziehst die klemmende Schublade auf. Darin: die Diskette »1001«, deine Archivdiskette, die erste neue Diskette, die zweite neue Diskette, die dritte neue Diskette, die vierte neue Diskette und die fünfte neue Diskette."],"ui":[]}
+{"clock":"1986-11-14T16:42","cmd":{"type":"adventure","text":"untersuche diskette 1001"},"log":["> untersuche diskette 1001","Eine abgegriffene Diskette, auf dem Etikett nur mit Edding: »1001«. Darauf ist INTRUDER by 1001 FIGHTERS, deine Lieblingsdemo. Du hast sie bestimmt vierzigmal gesehen, und bei der Musik läuft dir trotzdem jedes Mal etwas den Rücken runter."],"ui":[]}
+{"clock":"1986-11-14T16:43","cmd":{"type":"adventure","text":"untersuche archivdiskette"},"log":["> untersuche archivdiskette","Deine Archivdiskette, Etikett »JANS ARCHIV«. Darauf das Programm, das du dir selbst zusammengebaut hast, an drei Wochenenden und einem halben Dutzend Nächten: Personen, Nummern, Mailboxen, Notizen."],"ui":[]}
+{"clock":"1986-11-14T16:44","cmd":{"type":"adventure","text":"nimm diskette aus dem laufwerk"},"log":["> nimm diskette aus dem laufwerk","Du klappst den Hebel hoch und ziehst Ralfs Diskette aus der 1541."],"ui":[]}
+{"clock":"1986-11-14T16:45","cmd":{"type":"adventure","text":"lege archivdiskette ins laufwerk"},"log":["> lege archivdiskette ins laufwerk","Du schiebst deine Archivdiskette in die 1541 und legst den Verriegelungshebel um. *Klack.*"],"ui":[]}
+{"clock":"1986-11-14T16:46","cmd":{"type":"c64line","text":"LOAD\"$\",8"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:46","cmd":{"type":"c64line","text":"LIST"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:48","cmd":{"type":"c64line","text":"LOAD\"ARCHIV\",8"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:49","cmd":{"type":"c64line","text":"RUN"},"log":["Dein Archivprogramm. Selbst geschrieben, zwei Wochenenden Arbeit – und du bist immer noch stolz darauf."],"ui":[]}
+{"clock":"1986-11-14T16:49","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:49","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:49","cmd":{"type":"c64key","key":"2"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:49","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:49","cmd":{"type":"c64key","key":"3"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:49","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:49","cmd":{"type":"c64key","key":"7"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:49","cmd":{"type":"c64key","key":"3"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:49","cmd":{"type":"c64line","text":"KNOTEN WEST"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:50","cmd":{"type":"c64line","text":"41973 GEHEIM, KENNUNG K-17, KEY TEIL1 7302"},"log":["Die 1541 rattert kurz: Eintrag gespeichert."],"ui":[]}
+{"clock":"1986-11-14T16:50","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:50","cmd":{"type":"c64key","key":"0"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:52","cmd":{"type":"c64line","text":"LOAD\"HALLO\",8"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:52","cmd":{"type":"c64line","text":"LIST"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:54","cmd":{"type":"c64line","text":"LOAD\"TERMINAL\",8"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:54","cmd":{"type":"c64line","text":"LIST"},"log":[],"ui":[]}
+{"clock":"1986-11-14T16:54","cmd":{"type":"adventure","text":"lies disketten-praxis"},"log":["> lies disketten-praxis","Welche Diskette meinst du: Ralfs Spielediskette, die Diskette »1001«, die Archivdiskette, neue Diskette 1, neue Diskette 2, neue Diskette 3, neue Diskette 4, neue Diskette 5 oder Diskettenartikel?"],"ui":[]}
+{"clock":"1986-11-14T16:55","cmd":{"type":"adventure","text":"lies diskettenartikel"},"log":["> lies diskettenartikel","»DISKETTEN-PRAXIS: Erst formatieren, dann speichern«. Eine fabrikneue Diskette kennt die 1541 nicht: Sie hat keine Spuren, kein Directory, keine Block-Verfolgung. Beim LOAD\"$\",8 blinkt nur die rote LED. Abhilfe schafft ein Befehl über den Kommandokanal:\n\n  OPEN 15,8,15,\"N0:MEINE DISK,01\":CLOSE 15\n\nName bis zu 16 Zeichen, nach dem Komma eine zweistellige Kennung. Das dauert fast eine Minute, die 1541 knattert dabei kräftig. ACHTUNG: Formatieren löscht alles auf der Diskette! Also keine Diskette mit Inhalt nehmen. Ein Fünferpack Noname-Disketten hat jeder Heimcomputerfreund in der Schublade. Schreibschutzaufkleber bitte nur auf Disketten, die man nie wieder beschreiben will.","✎ Notiert: Neue Disketten sind unformatiert: OPEN 15,8,15,\"N0:NAME,01\":CLOSE 15 legt Spuren und Directory an (löscht alles darauf!)."],"ui":[]}
+{"clock":"1986-11-14T16:56","cmd":{"type":"adventure","text":"lies daten aus der box"},"log":["> lies daten aus der box","Deine Archivdiskette, Etikett »JANS ARCHIV«. Darauf das Programm, das du dir selbst zusammengebaut hast, an drei Wochenenden und einem halben Dutzend Nächten: Personen, Nummern, Mailboxen, Notizen."],"ui":[]}
+{"clock":"1986-11-14T16:56","cmd":{"type":"adventure","text":"lies box-artikel"},"log":["> lies box-artikel","Das Wort »box« kenne ich hier nicht. (HILFE zeigt Beispiele.)"],"ui":[{"type":"parseMiss","input":"lies box-artikel","reason":"unknownWord","detail":"box"}]}
+{"clock":"1986-11-14T16:56","cmd":{"type":"adventure","text":"hilfe"},"log":["> hilfe","So spielst du (Beispiele – Groß-/Kleinschreibung und Umlaute egal):\n• Umsehen: SCHAU DICH UM · UNTERSUCHE DISKETTE · SIEH AUF DEN MONITOR · ZEIGE NAMEN (beschriftet die Gegenstände am Schreibtisch) · BLENDE NAMEN AUS\n• Gegenstände: NIMM … · LEGE DISKETTE INS LAUFWERK · ÖFFNE SCHUBLADE · NIMM DISKETTE AUS DEM LAUFWERK\n• Geräte: SCHALTE COMPUTER EIN · SCHALTE RADIO EIN · STELLE RADIO AUF BFBS\n• Telefon: NIMM HÖRER · WÄHLE 12345 · RUFE RALF AN · LEGE HÖRER IN DEN KOPPLER · LEGE AUF\n• Gespräche: FRAGE RALF NACH DEM SPIEL · REDE MIT RALF ÜBER DAS TRAINING · THEMEN\n• C64: Mit Alt+C (oder Klick auf das Zeichen > bzw. C64> vor der Eingabezeile) schaltest du zwischen Adventure und C64 um; im C64-Modus schickt ein ! vor der Zeile den Text ans Adventure. Beispiel: LOAD\"$\",8 zeigt das Diskettenverzeichnis. Vom Adventure aus: TIPPE LOAD\"$\",8 · DRÜCKE LEERTASTE · Alle C64-Befehle: HILFE C64\n• Notizen: NOTIZEN · NOTIERE <Text> · VERKNÜPFE <A> MIT <B> · DENKE NACH (Hilfe in 3 Stufen)\n• Zeit & Spiel: ZEIT · WARTE (15 Min.) · WARTE 30 · SCHLAFE (ab 21 Uhr) · INVENTAR · SPEICHERN 1 · LADEN 1 · SPIELSTÄNDE"],"ui":[]}
+{"clock":"1986-11-14T16:56","cmd":{"type":"adventure","text":"speichern 1"},"log":["> speichern 1"],"ui":[{"type":"save","slot":"1"}]}
+{"clock":"1986-11-14T16:57","cmd":{"type":"adventure","text":"lies lesertipps"},"log":["> lies lesertipps","»TIPPS & TRICKS – Unsichtbare Zeilen«: Ein Leser fragt, warum in einem gekauften Programm eine REM-Zeile leer aussieht. Antwort der Redaktion: In REM-Zeilen lassen sich Farb-Steuerzeichen ablegen. Beim LIST wechselt der C64 dann die Schriftfarbe – ist sie gleich der Hintergrundfarbe, sieht man den Rest der Zeile nicht. Er ist aber noch da. Wer neugierig ist, ändert einfach die Hintergrundfarbe (Speicherstelle 53281) und listet noch einmal.","✎ Notiert: Lesertipp: Farbcodes in REM-Zeilen können Text beim LIST unsichtbar machen (Schrift = Hintergrundfarbe). Hintergrund ändern: POKE 53281,<Farbe>."],"ui":[]}
+{"clock":"1986-11-14T16:57","cmd":{"type":"adventure","text":"lies gebühren-listing"},"log":["> lies gebühren-listing","Welche Listing meinst du: Listing des Monats oder Gebühren-Listing?"],"ui":[]}
+{"clock":"1986-11-14T16:58","cmd":{"type":"adventure","text":"lies gebührenlisting"},"log":["> lies gebührenlisting","»KLEINES PROGRAMM: GEBÜHREN-RECHNER«. Für alle, die ihre Telefonrechnung im Voraus kennen wollen: Der Rechner nimmt die Online-Minuten und berechnet die Einheiten im 8-Minuten-Takt zu 23 Pfennig.\n\n10 PRINT CHR$(147);\"GEBUEHREN-RECHNER\"\n20 INPUT \"MINUTEN ONLINE\";M\n30 E=INT((M+7)/8)\n40 PRINT E;\"EINHEITEN =\";E*23/100;\"DM\"\n50 INPUT \"NOCH EINMAL (J/N)\";A$\n60 IF A$=\"J\" THEN 20\n\nTipp: mit SAVE\"GEBUEHREN\",8 auf eine Diskette sichern – aber nur auf eine, die schon formatiert ist!","✎ Notiert: Im Journal: GEBÜHREN-RECHNER (6 Zeilen). Rechnet Online-Minuten im 8-Minuten-Takt zu 23 Pfennig."],"ui":[]}
+{"clock":"1986-11-14T17:01","cmd":{"type":"adventure","text":"lies mailbox-artikel"},"log":["> lies mailbox-artikel","»DFÜ für Einsteiger«: Mit dem Akustikkoppler wählst du die Nummer ganz normal am Telefon. Sobald der hohe Pfeifton des fremden Modems kommt, drückst du den Hörer fest in die Gummimuffen. Leuchtet die Träger-LED, kann das Terminalprogramm loslegen. Wichtig: Solange du online bist, ist die Leitung für den Rest der Familie besetzt – und der Gebührenzähler läuft!"],"ui":[]}
+{"clock":"1986-11-14T17:01","cmd":{"type":"adventure","text":"lies datenartikel"},"log":["> lies datenartikel","Das Wort »datenartikel« kenne ich hier nicht. (HILFE zeigt Beispiele.)"],"ui":[{"type":"parseMiss","input":"lies datenartikel","reason":"unknownWord","detail":"datenartikel"}]}
+{"clock":"1986-11-14T17:02","cmd":{"type":"adventure","text":"lege ralfs diskette in die schublade"},"log":["> lege ralfs diskette in die schublade","Du legst Ralfs Diskette in die Schublade."],"ui":[]}
+{"clock":"1986-11-14T17:03","cmd":{"type":"adventure","text":"nimm diskette aus dem laufwerk"},"log":["> nimm diskette aus dem laufwerk","Du klappst den Hebel hoch und ziehst deine Archivdiskette aus der 1541."],"ui":[]}
+{"clock":"1986-11-14T17:03","cmd":{"type":"adventure","text":"lege neue diskette 1 ins laufwerk"},"log":["> lege neue diskette 1 ins laufwerk","Welche Diskette meinst du: Ralfs Spielediskette oder neue Diskette 1?"],"ui":[]}
+{"clock":"1986-11-14T17:04","cmd":{"type":"adventure","text":"lege archivdiskette in die schublade"},"log":["> lege archivdiskette in die schublade","Du legst deine Archivdiskette in die Schublade."],"ui":[]}
+{"clock":"1986-11-14T17:04","cmd":{"type":"adventure","text":"lege die erste neue diskette ins laufwerk"},"log":["> lege die erste neue diskette ins laufwerk","Welche Diskette meinst du: Ralfs Spielediskette oder neue Diskette 1?"],"ui":[]}
+{"clock":"1986-11-14T17:04","cmd":{"type":"adventure","text":"nimm neue diskette 1"},"log":["> nimm neue diskette 1","Welche Diskette meinst du: Ralfs Spielediskette oder neue Diskette 1?"],"ui":[]}
+{"clock":"1986-11-14T17:04","cmd":{"type":"adventure","text":"neue diskette 1"},"log":["> neue diskette 1","Ich verstehe »neue diskette 1« nicht. Beginne mit einem Verb, z. B. UNTERSUCHE DISKETTE oder NIMM HÖRER. (HILFE zeigt Beispiele.)"],"ui":[{"type":"parseMiss","input":"neue diskette 1","reason":"bare","detail":"neue diskette 1"}]}
+{"clock":"1986-11-14T17:04","cmd":{"type":"adventure","text":"nimm leere diskette"},"log":["> nimm leere diskette","Welche Diskette meinst du: neue Diskette 1, neue Diskette 2, neue Diskette 3, neue Diskette 4 oder neue Diskette 5?"],"ui":[]}
+{"clock":"1986-11-14T17:05","cmd":{"type":"adventure","text":"nimm leere diskette 1"},"log":["> nimm leere diskette 1","Du nimmst die erste neue Diskette aus der Schublade."],"ui":[]}
+{"clock":"1986-11-14T17:06","cmd":{"type":"adventure","text":"lege diskette ins laufwerk"},"log":["> lege diskette ins laufwerk","Du schiebst die erste neue Diskette in die 1541 und legst den Verriegelungshebel um. *Klack.*"],"ui":[]}
+{"clock":"1986-11-14T17:08","cmd":{"type":"c64line","text":"OPEN 15,8,15,\"N0:JANS DATEN,JK\":CLOSE 15"},"log":["Die 1541 knattert, rattert, knattert – fast zwei Minuten lang. Dann ist die Diskette formatiert: Spuren, Directory, alles leer."],"ui":[]}
+{"clock":"1986-11-14T17:09","cmd":{"type":"adventure","text":"nimm diskette aus dem laufwerk"},"log":["> nimm diskette aus dem laufwerk","Du klappst den Hebel hoch und ziehst die erste neue Diskette aus der 1541."],"ui":[]}
+{"clock":"1986-11-14T17:10","cmd":{"type":"adventure","text":"nimm ralfs diskette"},"log":["> nimm ralfs diskette","Du nimmst Ralfs Diskette aus der Schublade."],"ui":[]}
+{"clock":"1986-11-14T17:11","cmd":{"type":"adventure","text":"lege ralfs diskette ins laufwerk"},"log":["> lege ralfs diskette ins laufwerk","Du schiebst Ralfs Diskette in die 1541 und legst den Verriegelungshebel um. *Klack.*"],"ui":[]}
+{"clock":"1986-11-14T17:13","cmd":{"type":"c64line","text":"LOAD\"LADER\",8"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:17","cmd":{"type":"c64line","text":"RUN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:17","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:17","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:17","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:17","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:17","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:17","cmd":{"type":"c64key","key":"ARROW_LEFT"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:17","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:17","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:17","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:17","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:17","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:19","cmd":{"type":"c64key","key":"ARROW_LEFT"},"log":["Du drückst die ←-Taste. Der Bildschirm flackert, das Intro bricht ab – und statt des Spiels erscheint eine nüchterne Textseite. Das gehört ganz sicher nicht zu einem Spiel."],"ui":[{"type":"autosave","reason":"Geheimer Modus"}]}
+{"clock":"1986-11-14T17:19","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:19","cmd":{"type":"c64key","key":"J"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:20","cmd":{"type":"adventure","text":"nimm diskette aus dem laufwerk"},"log":["> nimm diskette aus dem laufwerk","Du klappst den Hebel hoch und ziehst Ralfs Diskette aus der 1541."],"ui":[]}
+{"clock":"1986-11-14T17:21","cmd":{"type":"adventure","text":"lege leere diskette 1 ins laufwerk"},"log":["> lege leere diskette 1 ins laufwerk","Du schiebst die erste neue Diskette in die 1541 und legst den Verriegelungshebel um. *Klack.*"],"ui":[]}
+{"clock":"1986-11-14T17:21","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:22","cmd":{"type":"adventure","text":"wähle 41973"},"log":["> wähle 41973","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 4 1 9 7 3.","[Ein hoher, gleichbleibender Pfeifton.]","Es tutet zweimal, dann knackt es – und aus dem Hörer kommt ein schriller, gleichbleibender Pfeifton. Kein Mensch: ein Modem!"],"ui":[]}
+{"clock":"1986-11-14T17:23","cmd":{"type":"adventure","text":"lege hörer in den koppler"},"log":["> lege hörer in den koppler","Du drückst den Hörer fest in die Gummimuffen. Die Träger-LED am Koppler leuchtet auf. Jetzt muss der Computer übernehmen."],"ui":[]}
+{"clock":"1986-11-14T17:24","cmd":{"type":"c64key","key":"RETURN"},"log":["[Modemton – dann Stille. Zeichen für Zeichen tröpfeln über den Bildschirm.]"],"ui":[]}
+{"clock":"1986-11-14T17:25","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:26","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:27","cmd":{"type":"c64key","key":"S"},"log":["Die Rohdaten liegen jetzt als Datei K01.ROH auf der Diskette. Ein eigenes BASIC-Programm könnte sie mit OPEN und INPUT# lesen – und rechnen."],"ui":[]}
+{"clock":"1986-11-14T17:27","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:27","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:28","cmd":{"type":"c64key","key":"4"},"log":["Die Gegenstelle legt auf. Aus dem Koppler tutet nur noch das Besetztzeichen – du solltest auflegen."],"ui":[]}
+{"clock":"1986-11-14T17:28","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-14T17:28","cmd":{"type":"c64key","key":"4"},"log":[],"ui":[]}
+{"clock":"1986-11-14T17:29","cmd":{"type":"adventure","text":"schalte radio ein"},"log":["> schalte radio ein","Du drehst das Radio an.","[Radio, UKW 1 – Popwelle] Ein Synthesizer-Popsong läuft, danach plaudert der Moderator über das Wochenende: »Nieselregen in ganz Ostwestfalen – aber bei uns bleibt’s sonnig!«"],"ui":[]}
+{"clock":"1986-11-14T17:30","cmd":{"type":"adventure","text":"untersuche radio"},"log":["> untersuche radio","Ein kleines UKW-Radio mit Drehknopf und drei Stationstasten. An einer Seite ist der Lack abgeplatzt, seit es dir einmal vom Regal gefallen ist. Es hat’s überlebt, wie fast alles in diesem Zimmer. Es läuft: UKW 1 – Popwelle."],"ui":[]}
+{"clock":"1986-11-14T17:31","cmd":{"type":"adventure","text":"stelle radio auf bfbs"},"log":["> stelle radio auf bfbs","Du stellst UKW 3 – BFBS ein.","[Radio, UKW 3 – BFBS] Der Soldatensender der britischen Streitkräfte. Ein Moderator mit schnellem Englisch kündigt Musikwünsche für Einheiten in Westfalen an – Bands, von denen du noch nie gehört hast. Du verstehst die Hälfte – aber das Englisch-Training ist umsonst."],"ui":[]}
+{"clock":"1986-11-14T17:32","cmd":{"type":"adventure","text":"stelle radio auf ukw 2"},"log":["> stelle radio auf ukw 2","Du stellst UKW 2 – Information ein.","[Radio, UKW 2 – Information] Nachrichten: In Washington räumt Präsident Reagan ein, Waffenlieferungen an den Iran gebilligt zu haben – nur »kleine Mengen«, sagt er. In Bonn äußern Sachverständige im Rechtsausschuss verfassungsrechtliche Bedenken gegen die geplante Kronzeugenregelung. Und am Rhein dauern die Aufräumarbeiten nach dem Chemieunfall bei Basel an."],"ui":[]}
+{"clock":"1986-11-14T17:32","cmd":{"type":"adventure","text":"untersuche kassettenhalter"},"log":["> untersuche kassettenhalter","Das Wort »kassettenhalter« kenne ich hier nicht. (HILFE zeigt Beispiele.)"],"ui":[{"type":"parseMiss","input":"untersuche kassettenhalter","reason":"unknownWord","detail":"kassettenhalter"}]}
+{"clock":"1986-11-14T17:33","cmd":{"type":"adventure","text":"untersuche kassettenrekorder"},"log":["> untersuche kassettenrekorder","Ein Mono-Kassettenrekorder für Musik und Radiomitschnitte – kein Datengerät. Auf den Tasten haben deine Finger die Beschriftung längst weggeschliffen. Gerade liegt keine Kassette drin; das Fach steht offen wie ein Mund, der gleich etwas sagen will."],"ui":[]}
+{"clock":"1986-11-14T17:34","cmd":{"type":"adventure","text":"untersuche tür"},"log":["> untersuche tür","Deine Zimmertür. Auf Augenhöhe klebt ein Aufkleber: »Computer-Zone – Eltern bitte klopfen«. Sie klopfen. Meistens. Von unten dringt gedämpft der Fernseher herauf, irgendein Mann mit tiefer Stimme erklärt der Welt, wie es um sie steht."],"ui":[]}
+{"clock":"1986-11-14T18:04","cmd":{"type":"adventure","text":"warte 30"},"log":["> warte 30","Unten fällt die Haustür ins Schloss. Dein Vater ist von der Arbeit zurück; du hörst ihn in der Küche mit deiner Mutter reden.","(30 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-14T18:05","cmd":{"type":"adventure","text":"lege ralfs diskette in die schublade"},"log":["> lege ralfs diskette in die schublade","Du legst Ralfs Diskette in die Schublade."],"ui":[]}
+{"clock":"1986-11-14T18:06","cmd":{"type":"adventure","text":"nimm diskette aus dem laufwerk"},"log":["> nimm diskette aus dem laufwerk","Du klappst den Hebel hoch und ziehst die erste neue Diskette aus der 1541."],"ui":[]}
+{"clock":"1986-11-14T18:07","cmd":{"type":"adventure","text":"nimm archivdiskette"},"log":["> nimm archivdiskette","Du nimmst deine Archivdiskette aus der Schublade."],"ui":[]}
+{"clock":"1986-11-14T18:08","cmd":{"type":"adventure","text":"lege archivdiskette ins laufwerk"},"log":["> lege archivdiskette ins laufwerk","Du schiebst deine Archivdiskette in die 1541 und legst den Verriegelungshebel um. *Klack.*"],"ui":[]}
+{"clock":"1986-11-14T18:10","cmd":{"type":"c64line","text":"LOAD\"TERMINAL\",8"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:11","cmd":{"type":"c64line","text":"RUN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:12","cmd":{"type":"adventure","text":"wähle 23586"},"log":["> wähle 23586","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 2 3 5 8 6.","[Ein hoher, gleichbleibender Pfeifton.]","Es tutet zweimal, dann knackt es – und aus dem Hörer kommt ein schriller, gleichbleibender Pfeifton. Kein Mensch: ein Modem!"],"ui":[]}
+{"clock":"1986-11-14T18:13","cmd":{"type":"adventure","text":"lege hörer in den koppler"},"log":["> lege hörer in den koppler","Du drückst den Hörer fest in die Gummimuffen. Die Träger-LED am Koppler leuchtet auf. Jetzt muss der Computer übernehmen."],"ui":[]}
+{"clock":"1986-11-14T18:14","cmd":{"type":"c64key","key":"RETURN"},"log":["[Modemton – dann baut sich zeilenweise die Begrüßung von BIT-SCHUPPEN GT auf.]"],"ui":[]}
+{"clock":"1986-11-14T18:14","cmd":{"type":"c64line","text":"JAN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:15","cmd":{"type":"c64key","key":"J"},"log":["Du bist jetzt »JAN« im BIT-SCHUPPEN GT. Bis der Sysop dich freischaltet, darfst du nur lesen."],"ui":[]}
+{"clock":"1986-11-14T18:15","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:15","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:16","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:16","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:17","cmd":{"type":"c64key","key":"2"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:17","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:17","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:17","cmd":{"type":"c64key","key":"2"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:18","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:18","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:19","cmd":{"type":"c64key","key":"2"},"log":["✎ Notiert: Cracker-Mailbox »FLUX-HQ«, Tel. 58331 – News und Demos, ab 17:00 Uhr."],"ui":[]}
+{"clock":"1986-11-14T18:19","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:20","cmd":{"type":"c64key","key":"3"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:20","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:20","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:20","cmd":{"type":"c64key","key":"3"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:21","cmd":{"type":"c64key","key":"1"},"log":["✎ Notiert: Im Brett CLUB des BIT-SCHUPPEN schreibt ein »GHOST«: freundlich, väterlich, und er scheint die Szene gut zu kennen.","✎ Notiert: GHOST beendet seine Beiträge mit »FUERWAHR« und »WEITER SO.« – ein altmodischer Tonfall für eine Mailbox."],"ui":[]}
+{"clock":"1986-11-14T18:21","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:21","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:21","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:21","cmd":{"type":"c64key","key":"3"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:21","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:21","cmd":{"type":"c64key","key":"4"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:21","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:22","cmd":{"type":"c64key","key":"5"},"log":["BIT-SCHUPPEN GT verabschiedet sich und legt auf. Aus dem Koppler tutet es – Zeit aufzulegen."],"ui":[]}
+{"clock":"1986-11-14T18:22","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-14T18:23","cmd":{"type":"adventure","text":"wähle 58331"},"log":["> wähle 58331","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 5 8 3 3 1.","[Ein hoher, gleichbleibender Pfeifton.]","Es tutet zweimal, dann knackt es – und aus dem Hörer kommt ein schriller, gleichbleibender Pfeifton. Kein Mensch: ein Modem!"],"ui":[]}
+{"clock":"1986-11-14T18:24","cmd":{"type":"adventure","text":"lege hörer in den koppler"},"log":["> lege hörer in den koppler","Du drückst den Hörer fest in die Gummimuffen. Die Träger-LED am Koppler leuchtet auf. Jetzt muss der Computer übernehmen."],"ui":[]}
+{"clock":"1986-11-14T18:25","cmd":{"type":"c64key","key":"RETURN"},"log":["[Modemton – dann baut sich zeilenweise die Begrüßung von FLUX-HQ auf.]"],"ui":[]}
+{"clock":"1986-11-14T18:26","cmd":{"type":"c64line","text":"GAST"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:26","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:26","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:27","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:27","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:28","cmd":{"type":"c64key","key":"2"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:28","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:29","cmd":{"type":"c64key","key":"3"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:29","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:30","cmd":{"type":"c64key","key":"4"},"log":["✎ Notiert: Mailbox »STARDUST BBS«, Tel. 61877 – dort sitzt der Cracker RASTAR im Chat (19:00–01:00 Uhr).","Es klopft. Dein Vater steckt den Kopf zur Tür herein.","»Jan, hängst du schon wieder an der Leitung? Ich wollte Oma anrufen und hör nur Getute. Denk an die Telefonrechnung, ja?«","Er schließt die Tür wieder. Das Telefon unten und deins teilen sich eben dieselbe Leitung."],"ui":[]}
+{"clock":"1986-11-14T18:30","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:30","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:30","cmd":{"type":"c64key","key":"2"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:31","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:31","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:32","cmd":{"type":"c64key","key":"2"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:32","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:32","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:32","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:32","cmd":{"type":"c64key","key":"3"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:32","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:33","cmd":{"type":"c64key","key":"5"},"log":["FLUX-HQ verabschiedet sich und legt auf. Aus dem Koppler tutet es – Zeit aufzulegen."],"ui":[]}
+{"clock":"1986-11-14T18:33","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-14T18:33","cmd":{"type":"c64key","key":"RUNSTOP"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:34","cmd":{"type":"adventure","text":"nimm diskette aus dem laufwerk"},"log":["> nimm diskette aus dem laufwerk","Du klappst den Hebel hoch und ziehst deine Archivdiskette aus der 1541."],"ui":[]}
+{"clock":"1986-11-14T18:35","cmd":{"type":"adventure","text":"lege leere diskette 1 ins laufwerk"},"log":["> lege leere diskette 1 ins laufwerk","Du schiebst die erste neue Diskette in die 1541 und legst den Verriegelungshebel um. *Klack.*"],"ui":[]}
+{"clock":"1986-11-14T18:35","cmd":{"type":"c64line","text":"NEW"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:35","cmd":{"type":"c64line","text":"10 OPEN 2,8,2,\"K01.ROH,S,R\""},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:35","cmd":{"type":"c64line","text":"20 GET#2,A$:PRINT A$;:IF ST=0 THEN 20"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:35","cmd":{"type":"c64line","text":"30 CLOSE 2"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:35","cmd":{"type":"c64line","text":"RUN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:35","cmd":{"type":"c64line","text":"NEW"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:35","cmd":{"type":"c64line","text":"10 INPUT \"SCHLUESSEL\";K$"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:35","cmd":{"type":"c64line","text":"20 OPEN 2,8,2,\"K01.ROH,S,R\":J=0"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:35","cmd":{"type":"c64line","text":"30 GET#2,A$:IF A$=\"\" THEN 80"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:35","cmd":{"type":"c64line","text":"40 C=ASC(A$):IF C<65 OR C>90 THEN 80"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:35","cmd":{"type":"c64line","text":"50 D=VAL(MID$(K$,J+1,1)):J=J+1:IF J=12 THEN J=0"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:35","cmd":{"type":"c64line","text":"60 C=C-D:IF C<65 THEN C=C+26"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:35","cmd":{"type":"c64line","text":"70 PRINT CHR$(C);"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:35","cmd":{"type":"c64line","text":"80 IF ST=0 THEN 30"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:35","cmd":{"type":"c64line","text":"90 CLOSE 2"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:36","cmd":{"type":"c64line","text":"SAVE\"ENTSCHLUESSLER\",8"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:36","cmd":{"type":"c64line","text":"RUN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:36","cmd":{"type":"c64line","text":"730219500000"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:36","cmd":{"type":"c64line","text":"RUN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:36","cmd":{"type":"c64line","text":"730219584426"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:36","cmd":{"type":"note","op":"add","text":"Klartext K-01: AN ALLE STOP OPERATION REWIND BEGINNT FREITAG STOP ALLE KENNUNGEN BEREITHALTEN STOP KEINE TESTZUGAENGE MEHR STOP WEITERE ANWEISUNG FOLGT. Schluessel 7302 1958 4426 (selbst errechnet)"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:37","cmd":{"type":"adventure","text":"lege archivdiskette in die schublade"},"log":["> lege archivdiskette in die schublade","Du legst deine Archivdiskette in die Schublade."],"ui":[]}
+{"clock":"1986-11-14T18:38","cmd":{"type":"adventure","text":"nimm diskette aus dem laufwerk"},"log":["> nimm diskette aus dem laufwerk","Du klappst den Hebel hoch und ziehst die erste neue Diskette aus der 1541."],"ui":[]}
+{"clock":"1986-11-14T18:39","cmd":{"type":"adventure","text":"nimm ralfs diskette"},"log":["> nimm ralfs diskette","Du nimmst Ralfs Diskette aus der Schublade."],"ui":[]}
+{"clock":"1986-11-14T18:40","cmd":{"type":"adventure","text":"lege ralfs diskette ins laufwerk"},"log":["> lege ralfs diskette ins laufwerk","Du schiebst Ralfs Diskette in die 1541 und legst den Verriegelungshebel um. *Klack.*"],"ui":[]}
+{"clock":"1986-11-14T18:42","cmd":{"type":"c64line","text":"LOAD\"LADER\",8"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:46","cmd":{"type":"c64line","text":"RUN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:46","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:46","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:46","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:46","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:46","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:46","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:46","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:48","cmd":{"type":"c64key","key":"ARROW_LEFT"},"log":["Du drückst die ←-Taste. Der Bildschirm flackert, das Intro bricht ab – und statt des Spiels erscheint eine nüchterne Textseite. Das gehört ganz sicher nicht zu einem Spiel."],"ui":[{"type":"autosave","reason":"Geheimer Modus"}]}
+{"clock":"1986-11-14T18:48","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:48","cmd":{"type":"c64key","key":"J"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:48","cmd":{"type":"c64key","key":"3"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:48","cmd":{"type":"c64key","key":"7"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:48","cmd":{"type":"c64key","key":"3"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:48","cmd":{"type":"c64key","key":"0"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:48","cmd":{"type":"c64key","key":"2"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:48","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:48","cmd":{"type":"c64key","key":"9"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:48","cmd":{"type":"c64key","key":"5"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:48","cmd":{"type":"c64key","key":"8"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:48","cmd":{"type":"c64key","key":"4"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:48","cmd":{"type":"c64key","key":"4"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:48","cmd":{"type":"c64key","key":"2"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:48","cmd":{"type":"c64key","key":"6"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:48","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:48","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T18:49","cmd":{"type":"adventure","text":"wähle 41973"},"log":["> wähle 41973","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 4 1 9 7 3.","[Ein hoher, gleichbleibender Pfeifton.]","Es tutet zweimal, dann knackt es – und aus dem Hörer kommt ein schriller, gleichbleibender Pfeifton. Kein Mensch: ein Modem!"],"ui":[]}
+{"clock":"1986-11-14T19:15","cmd":{"type":"adventure","text":"lege hörer in den koppler"},"log":["> lege hörer in den koppler","Du drückst den Hörer fest in die Gummimuffen. Die Träger-LED am Koppler leuchtet auf. Jetzt muss der Computer übernehmen.","Du legst den Hörer auf.","Deine Mutter ruft zum Abendbrot. Unten gibt es Schnittchen und Tee, im Fernsehen laufen die Nachrichten, und dein Vater kommentiert den Wetterbericht.","Satt und ein bisschen ungeduldig gehst du wieder nach oben an deinen Schreibtisch."],"ui":[]}
+{"clock":"1986-11-14T19:15","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T19:16","cmd":{"type":"adventure","text":"wähle 41973"},"log":["> wähle 41973","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 4 1 9 7 3.","[Ein hoher, gleichbleibender Pfeifton.]","Es tutet zweimal, dann knackt es – und aus dem Hörer kommt ein schriller, gleichbleibender Pfeifton. Kein Mensch: ein Modem!"],"ui":[]}
+{"clock":"1986-11-14T19:17","cmd":{"type":"adventure","text":"lege hörer in den koppler"},"log":["> lege hörer in den koppler","Du drückst den Hörer fest in die Gummimuffen. Die Träger-LED am Koppler leuchtet auf. Jetzt muss der Computer übernehmen."],"ui":[]}
+{"clock":"1986-11-14T19:18","cmd":{"type":"c64key","key":"RETURN"},"log":["[Modemton – dann Stille. Zeichen für Zeichen tröpfeln über den Bildschirm.]"],"ui":[]}
+{"clock":"1986-11-14T19:19","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T19:20","cmd":{"type":"c64key","key":"1"},"log":["Die Buchstaben ordnen sich. Zwischen den X stehen Wörter – echte Wörter. »OPERATION REWIND BEGINNT FREITAG.« Freitag, das ist in ein paar Tagen. REWIND, zurückspulen. Klingt nach ›Zurück in die Zukunft‹, nur dass hier keiner lacht.","✎ Notiert: Klartext des Rundschreibens von K-01: »Operation REWIND beginnt Freitag.« Alle Kennungen sollen sich bereithalten, Testzugänge werden abgeschaltet.","✎ Notiert: Das Verfahren ist simpel: Jede Schlüsselziffer verschiebt den Buchstaben an ihrer Stelle im Alphabet, »X« trennt die Wörter."],"ui":[{"type":"autosave","reason":"Rätsel P09 gelöst"}]}
+{"clock":"1986-11-14T19:20","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T19:20","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T19:21","cmd":{"type":"c64key","key":"4"},"log":["Die Gegenstelle legt auf. Aus dem Koppler tutet nur noch das Besetztzeichen – du solltest auflegen."],"ui":[]}
+{"clock":"1986-11-14T19:21","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-14T19:21","cmd":{"type":"c64key","key":"4"},"log":[],"ui":[]}
+{"clock":"1986-11-14T19:22","cmd":{"type":"adventure","text":"nimm diskette aus dem laufwerk"},"log":["> nimm diskette aus dem laufwerk","Du klappst den Hebel hoch und ziehst Ralfs Diskette aus der 1541."],"ui":[]}
+{"clock":"1986-11-14T19:23","cmd":{"type":"adventure","text":"lege ralfs diskette in die schublade"},"log":["> lege ralfs diskette in die schublade","Du legst Ralfs Diskette in die Schublade."],"ui":[]}
+{"clock":"1986-11-14T19:24","cmd":{"type":"adventure","text":"nimm archivdiskette"},"log":["> nimm archivdiskette","Du nimmst deine Archivdiskette aus der Schublade."],"ui":[]}
+{"clock":"1986-11-14T19:25","cmd":{"type":"adventure","text":"lege archivdiskette ins laufwerk"},"log":["> lege archivdiskette ins laufwerk","Du schiebst deine Archivdiskette in die 1541 und legst den Verriegelungshebel um. *Klack.*"],"ui":[]}
+{"clock":"1986-11-14T19:27","cmd":{"type":"c64line","text":"LOAD\"TERMINAL\",8"},"log":[],"ui":[]}
+{"clock":"1986-11-14T19:28","cmd":{"type":"c64line","text":"RUN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T19:29","cmd":{"type":"adventure","text":"wähle 61877"},"log":["> wähle 61877","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 6 1 8 7 7.","[Ein hoher, gleichbleibender Pfeifton.]","Es tutet zweimal, dann knackt es – und aus dem Hörer kommt ein schriller, gleichbleibender Pfeifton. Kein Mensch: ein Modem!"],"ui":[]}
+{"clock":"1986-11-14T19:30","cmd":{"type":"adventure","text":"lege hörer in den koppler"},"log":["> lege hörer in den koppler","Du drückst den Hörer fest in die Gummimuffen. Die Träger-LED am Koppler leuchtet auf. Jetzt muss der Computer übernehmen."],"ui":[]}
+{"clock":"1986-11-14T19:31","cmd":{"type":"c64key","key":"RETURN"},"log":["[Modemton – dann baut sich zeilenweise die Begrüßung von STARDUST BBS auf.]"],"ui":[]}
+{"clock":"1986-11-14T19:32","cmd":{"type":"c64line","text":"GAST"},"log":[],"ui":[]}
+{"clock":"1986-11-14T19:33","cmd":{"type":"c64key","key":"6"},"log":["✎ Notiert: RASTAR (Rico, 17, Elektroniker-Azubi) von der Gruppe STARDUST – quatscht gern über Demos und Effekte. Hat mit dem Rest nichts zu tun."],"ui":[]}
+{"clock":"1986-11-14T19:34","cmd":{"type":"c64line","text":"HI RASTAR, GRUESSE VON FLUX. WIE MACHT MAN TEXT IM RAHMEN?"},"log":["✎ Notiert: Effekt FARBBALKEN: Rahmen und Hintergrund wechseln jedes Bild (POKE 53280/53281, WAIT 53265,128)."],"ui":[]}
+{"clock":"1986-11-14T19:35","cmd":{"type":"c64line","text":"KENNST DU KNOTEN WEST ODER EINEN PROGRAMMIERER M.S.?"},"log":[],"ui":[]}
+{"clock":"1986-11-14T19:35","cmd":{"type":"c64key","key":"RUNSTOP"},"log":[],"ui":[]}
+{"clock":"1986-11-14T19:36","cmd":{"type":"c64key","key":"5"},"log":["STARDUST BBS verabschiedet sich und legt auf. Aus dem Koppler tutet es – Zeit aufzulegen."],"ui":[]}
+{"clock":"1986-11-14T19:36","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-14T19:36","cmd":{"type":"c64key","key":"RUNSTOP"},"log":[],"ui":[]}
+{"clock":"1986-11-14T19:37","cmd":{"type":"adventure","text":"rufe ralf an"},"log":["> rufe ralf an","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 4 7 1 1 2.","»Seidel.« Eine ruhige Männerstimme – Ralfs Stiefvater. »Ralf? Einen Moment.« Du hörst, wie er den Hörer hinlegt und nach oben ruft.","»Jan! Was gibt’s?«"],"ui":[]}
+{"clock":"1986-11-14T19:37","cmd":{"type":"adventure","text":"themen"},"log":["> themen","Themen für das Gespräch mit Ralf: das Spiel, die Diskette, das Training, zusammen spielen, Seidel (Ralfs Stiefvater), Seidels Arbeit, den versteckten Modus. (Andere Themen kannst du trotzdem ansprechen.)"],"ui":[]}
+{"clock":"1986-11-14T19:38","cmd":{"type":"adventure","text":"frage ralf nach seidel"},"log":["> frage ralf nach seidel","»Wie immer. Redet nicht, guckt Nachrichten, sitzt im Arbeitszimmer. Hauptsache, er merkt nichts von der Kopie.«"],"ui":[]}
+{"clock":"1986-11-14T19:39","cmd":{"type":"adventure","text":"frage ralf nach seidels arbeit"},"log":["> frage ralf nach seidels arbeit","»Software, drüben in Gütersloh. Irgendwas bei Ariolasoft oder drumherum, keine Ahnung. Er redet nie darüber. Bei uns zu Hause redet er sowieso nicht viel.«","✎ Notiert: Seidel entwickelt Software in Gütersloh, irgendwo im Ariolasoft-Umfeld. Er redet nie darüber."],"ui":[]}
+{"clock":"1986-11-14T19:40","cmd":{"type":"adventure","text":"frage ralf nach dem versteckten modus"},"log":["> frage ralf nach dem versteckten modus","»Ein versteckter Modus? In dem Spiel von meinem Alten? Echt jetzt?« Er wird leiser. »Der hat in letzter Zeit dauernd so komische Disketten rumliegen … Soll ich mal gucken, ob da eine zweite ist? Oder ihn ganz unauffällig fragen?«","✎ Notiert: Ralf weiß jetzt vom versteckten Modus. Hoffentlich hält er dicht."],"ui":[]}
+{"clock":"1986-11-14T19:41","cmd":{"type":"adventure","text":"sage ralf, er soll nichts fragen"},"log":["> sage ralf, er soll nichts fragen","»Hä? Keine Ahnung, wovon du redest. Ich muss gleich los!«"],"ui":[]}
+{"clock":"1986-11-14T19:41","cmd":{"type":"adventure","text":"themen"},"log":["> themen","Themen für das Gespräch mit Ralf: das Spiel, die Diskette, das Training, zusammen spielen, Seidel (Ralfs Stiefvater), Seidels Arbeit, den versteckten Modus. (Andere Themen kannst du trotzdem ansprechen.)"],"ui":[]}
+{"clock":"1986-11-14T19:42","cmd":{"type":"adventure","text":"frage ralf nach der zweiten diskette"},"log":["> frage ralf nach der zweiten diskette","»Pass bloß drauf auf. Wenn mein Alter rauskriegt, dass ich an seinem Kram war, hab ich Hausarrest bis Weihnachten.«"],"ui":[]}
+{"clock":"1986-11-14T19:42","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","»Alles klar. Bis dann!«","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-14T20:42","cmd":{"type":"adventure","text":"warte 60"},"log":["> warte 60","Von unten dringt die Titelmelodie der Tagesschau herauf. Dein Vater kommentiert die Nachrichten laut für niemanden Bestimmtes – irgendwas mit Bonn und der Kronzeugenregelung.","Bald neun. Die Mutter wird gleich fragen, ob du nicht langsam ins Bett willst. Aber ein Rätsel will gelöst sein – oder schläft man besser darüber?","(60 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-14T20:44","cmd":{"type":"c64line","text":"LOAD\"TERMINAL\",8"},"log":[],"ui":[]}
+{"clock":"1986-11-14T20:45","cmd":{"type":"c64line","text":"RUN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T20:46","cmd":{"type":"adventure","text":"wähle 23586"},"log":["> wähle 23586","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 2 3 5 8 6.","[Ein hoher, gleichbleibender Pfeifton.]","Es tutet zweimal, dann knackt es – und aus dem Hörer kommt ein schriller, gleichbleibender Pfeifton. Kein Mensch: ein Modem!"],"ui":[]}
+{"clock":"1986-11-14T20:47","cmd":{"type":"adventure","text":"lege hörer in den koppler"},"log":["> lege hörer in den koppler","Du drückst den Hörer fest in die Gummimuffen. Die Träger-LED am Koppler leuchtet auf. Jetzt muss der Computer übernehmen."],"ui":[]}
+{"clock":"1986-11-14T20:48","cmd":{"type":"c64key","key":"RETURN"},"log":["[Modemton – dann baut sich zeilenweise die Begrüßung von BIT-SCHUPPEN GT auf.]"],"ui":[]}
+{"clock":"1986-11-14T20:49","cmd":{"type":"c64line","text":"JAN"},"log":["✎ Notiert: Im BIT-SCHUPPEN GT bist du jetzt freigeschaltet: schreiben, private Post, Downloads.","Freigeschaltet! Im Postfach wartet eine Nachricht vom Sysop."],"ui":[]}
+{"clock":"1986-11-14T20:49","cmd":{"type":"c64key","key":"2"},"log":[],"ui":[]}
+{"clock":"1986-11-14T20:50","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T20:50","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T20:50","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T20:50","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T20:50","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T20:51","cmd":{"type":"c64key","key":"3"},"log":["✎ Notiert: Mailbox »DATENKELLER«, Tel. 38104 – nur nachts (22:00–06:00 Uhr)."],"ui":[]}
+{"clock":"1986-11-14T20:51","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T20:51","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T20:51","cmd":{"type":"c64key","key":"4"},"log":[],"ui":[]}
+{"clock":"1986-11-14T20:52","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T20:52","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T20:52","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T20:52","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T20:53","cmd":{"type":"c64key","key":"5"},"log":["BIT-SCHUPPEN GT verabschiedet sich und legt auf. Aus dem Koppler tutet es – Zeit aufzulegen."],"ui":[]}
+{"clock":"1986-11-14T20:53","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-14T21:53","cmd":{"type":"adventure","text":"warte 60"},"log":["> warte 60","(60 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-14T22:03","cmd":{"type":"adventure","text":"warte 10"},"log":["> warte 10","(10 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-14T22:04","cmd":{"type":"adventure","text":"wähle 38104"},"log":["> wähle 38104","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 3 8 1 0 4.","[Ein hoher, gleichbleibender Pfeifton.]","Es tutet zweimal, dann knackt es – und aus dem Hörer kommt ein schriller, gleichbleibender Pfeifton. Kein Mensch: ein Modem!"],"ui":[]}
+{"clock":"1986-11-14T22:05","cmd":{"type":"adventure","text":"lege hörer in den koppler"},"log":["> lege hörer in den koppler","Du drückst den Hörer fest in die Gummimuffen. Die Träger-LED am Koppler leuchtet auf. Jetzt muss der Computer übernehmen."],"ui":[]}
+{"clock":"1986-11-14T22:06","cmd":{"type":"c64key","key":"RETURN"},"log":["[Modemton – dann baut sich zeilenweise die Begrüßung von DATENKELLER auf.]"],"ui":[]}
+{"clock":"1986-11-14T22:07","cmd":{"type":"c64line","text":"GAST"},"log":[],"ui":[]}
+{"clock":"1986-11-14T22:07","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T22:07","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T22:08","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-14T22:08","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T22:09","cmd":{"type":"c64key","key":"2"},"log":["✎ Notiert: Im DATENKELLER heißt es: Im BIT-SCHUPPEN schreibt einer, der angeblich nur zuhört – und wirklich alles mitbekommt."],"ui":[]}
+{"clock":"1986-11-14T22:09","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-14T22:09","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T22:09","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T22:09","cmd":{"type":"c64key","key":"3"},"log":[],"ui":[]}
+{"clock":"1986-11-14T22:09","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-14T22:10","cmd":{"type":"c64key","key":"5"},"log":["DATENKELLER verabschiedet sich und legt auf. Aus dem Koppler tutet es – Zeit aufzulegen."],"ui":[]}
+{"clock":"1986-11-14T22:10","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-14T22:10","cmd":{"type":"adventure","text":"spielstände"},"log":["> spielstände"],"ui":[{"type":"listSaves"}]}
+{"clock":"1986-11-15T06:45","cmd":{"type":"adventure","text":"schlafe"},"log":["> schlafe","Du schaltest das Licht aus und kriechst unter die Decke. Die Gedanken kreisen noch eine Weile, dann schläfst du ein.","Samstag, 15.11.1986, 06:45 Uhr.\nDer Wecker rasselt. Von unten ruft deine Mutter: »Jan! Aufstehen, Schule!« Für einen schnellen Blick auf den Schreibtisch bleibt gerade noch Zeit."],"ui":[]}
+{"clock":"1986-11-15T06:46","cmd":{"type":"adventure","text":"schau dich um"},"log":["> schau dich um","Der Schreibtisch ist älter als du: Pressspan, eine Furnierkante, die sich an einer Ecke löst. Brandlöcher von der Lötkolbenzeit (deine Mutter erwähnt sie noch immer), ein klebriger Colaring, der nie ganz abgehen will. Und mittendrin alles, was zählt: C64 und Monitor, die 1541, das Telefon mit dem Akustikkoppler, das Radio, der Kassettenrekorder, dein Notizblock. Rechts die Schublade. Sie klemmt. Auf dem Tisch liegt außerdem das Heimcomputer-Journal. In der 1541 steckt deine Archivdiskette. Die Schublade ist offen. Darin: Ralfs Diskette, die Diskette »1001«, die zweite neue Diskette, die dritte neue Diskette, die vierte neue Diskette und die fünfte neue Diskette. Auf dem Monitor der C64-Bildschirm. Zuletzt: LOADING / READY. / RUN"],"ui":[]}
+{"clock":"1986-11-15T06:46","cmd":{"type":"adventure","text":"gehe zur schule"},"log":["> gehe zur schule","Du bleibst an deinem Schreibtisch. Die Welt kommt zu dir – per Telefon, Post und Modem."],"ui":[]}
+{"clock":"1986-11-15T07:01","cmd":{"type":"adventure","text":"warte"},"log":["> warte","(15 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-15T12:00","cmd":{"type":"adventure","text":"warte 60"},"log":["> warte 60","✎ Notiert: Samstag: Schule bis 12 Uhr, 12:30 Taschengeld. In der Schublade liegen fünf neue Disketten – formatieren (siehe Journal), dann abends die Boxen (FLUX-HQ ab 17, STARDUST ab 19 Uhr).","Samstag – und trotzdem Schule. Vier Stunden: Physik bei Herrn Wiegand (Stromkreise, du hättest sie im Schlaf zeichnen können), Deutsch, Erdkunde, zuletzt Kunst. In der großen Pause steht Tobias an der Fahrradständerreihe und erzählt, dass er sich am Wochenende Demos aus den Boxen zieht. »Dafür brauchst du formatierte Disketten«, sagt er. »Neue sind erst mal leer und unformatiert, sonst frisst die 1541 gar nichts.« Du nickst. Zu Hause liegt noch ein Fünferpack in der Schublade, und das Heimcomputer-Journal hat eine Diskettenseite.","(Währenddessen legt deine Mutter einen Brief auf deinen Schreibtisch.)","Kurz nach zwölf bist du wieder zu Hause, die Tasche fliegt in die Ecke. Endlich Wochenende – zumindest der Rest davon. Der Plan für heute steht: eine der neuen Disketten aus der Schublade formatieren, dann abends die Boxen.","(299 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-15T12:01","cmd":{"type":"adventure","text":"lies brief"},"log":["> lies brief","Ein hektografierter Rundbrief, blaue Schrift auf saugfähigem Papier: »COMPUTERCLUB – Clubabend am Donnerstag, 20.11., 19 Uhr im Jugendzentrum. Bringt eure Disketten mit! Mitglieder können am Clubabend das BTX-Leihset der Post ausprobieren – unsere Clubtafel steht auf *123770#. Neu: Unsere Club-Mailbox BIT-SCHUPPEN GT ist jeden Abend ab 18:00 Uhr unter 23586 erreichbar.«","✎ Notiert: Rundbrief vom Computerclub: Clubabend am Donnerstag, 20.11., 19 Uhr im Jugendzentrum. Die Club-Mailbox ist der BIT-SCHUPPEN GT (Tel. 23586).","✎ Notiert: Der Computerclub hat ein BTX-Leihset der Post (Decoder-Modul + Postmodem) und gibt es am Clubabend an Mitglieder aus. Clubtafel im BTX: *123770#."],"ui":[]}
+{"clock":"1986-11-15T12:31","cmd":{"type":"adventure","text":"warte 30"},"log":["> warte 30","Deine Mutter drückt dir dein Taschengeld in die Hand: 10,00 DM. »Nicht alles für Disketten ausgeben!«","(30 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-15T12:32","cmd":{"type":"adventure","text":"rufe ralf an"},"log":["> rufe ralf an","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 4 7 1 1 2.","»Bei Seidel?« – Ralfs Mutter. »Ach, der Jan. Ich hol ihn.«","»Jan! Was gibt’s?«"],"ui":[]}
+{"clock":"1986-11-15T12:32","cmd":{"type":"adventure","text":"themen"},"log":["> themen","Themen für das Gespräch mit Ralf: das Spiel, die Diskette, das Training, zusammen spielen, Seidel (Ralfs Stiefvater), Seidels Arbeit, den versteckten Modus. (Andere Themen kannst du trotzdem ansprechen.)"],"ui":[]}
+{"clock":"1986-11-15T12:33","cmd":{"type":"adventure","text":"frage ralf nach operation rewind"},"log":["> frage ralf nach operation rewind","»GHOST? Was ist das denn für ein Name?« Ralf lacht unsicher. »Ich hab keine Ahnung, wovon du redest.«"],"ui":[]}
+{"clock":"1986-11-15T12:34","cmd":{"type":"adventure","text":"frage ralf nach dem versteckten modus"},"log":["> frage ralf nach dem versteckten modus","»Keine Sorge, ich hab nix gesagt. Aber sein Schrank im Arbeitszimmer ist neuerdings abgeschlossen. Keine Chance.«"],"ui":[]}
+{"clock":"1986-11-15T12:35","cmd":{"type":"adventure","text":"frage ralf nach dem computerclub"},"log":["> frage ralf nach dem computerclub","»Dein Computerclub? Da sitzen doch nur Leute, die über Disketten reden. Nix für mich. Früher, als wir noch nebeneinander gewohnt haben, hast du mich da auch nie hingekriegt.«"],"ui":[]}
+{"clock":"1986-11-15T12:35","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","»Alles klar. Bis dann!«","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-15T12:35","cmd":{"type":"c64key","key":"RUNSTOP"},"log":[],"ui":[]}
+{"clock":"1986-11-15T12:36","cmd":{"type":"adventure","text":"nimm diskette aus dem laufwerk"},"log":["> nimm diskette aus dem laufwerk","Du klappst den Hebel hoch und ziehst deine Archivdiskette aus der 1541."],"ui":[]}
+{"clock":"1986-11-15T12:37","cmd":{"type":"adventure","text":"nimm ralfs diskette"},"log":["> nimm ralfs diskette","Du nimmst Ralfs Diskette aus der Schublade."],"ui":[]}
+{"clock":"1986-11-15T12:38","cmd":{"type":"adventure","text":"lege ralfs diskette ins laufwerk"},"log":["> lege ralfs diskette ins laufwerk","Du schiebst Ralfs Diskette in die 1541 und legst den Verriegelungshebel um. *Klack.*"],"ui":[]}
+{"clock":"1986-11-15T12:40","cmd":{"type":"c64line","text":"LOAD\"LADER\",8"},"log":[],"ui":[]}
+{"clock":"1986-11-15T12:44","cmd":{"type":"c64line","text":"RUN"},"log":[],"ui":[]}
+{"clock":"1986-11-15T12:44","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-15T12:44","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-15T12:44","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-15T12:44","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-15T12:44","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-15T12:44","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-15T12:44","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-15T12:46","cmd":{"type":"c64key","key":"ARROW_LEFT"},"log":["Du drückst die ←-Taste. Der Bildschirm flackert, das Intro bricht ab – und statt des Spiels erscheint eine nüchterne Textseite. Das gehört ganz sicher nicht zu einem Spiel."],"ui":[{"type":"autosave","reason":"Geheimer Modus"}]}
+{"clock":"1986-11-15T12:46","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-15T12:46","cmd":{"type":"c64key","key":"J"},"log":[],"ui":[]}
+{"clock":"1986-11-15T12:46","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-15T12:47","cmd":{"type":"adventure","text":"wähle 41973"},"log":["> wähle 41973","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 4 1 9 7 3.","[Ein hoher, gleichbleibender Pfeifton.]","Es tutet zweimal, dann knackt es – und aus dem Hörer kommt ein schriller, gleichbleibender Pfeifton. Kein Mensch: ein Modem!"],"ui":[]}
+{"clock":"1986-11-15T12:48","cmd":{"type":"adventure","text":"lege hörer in den koppler"},"log":["> lege hörer in den koppler","Du drückst den Hörer fest in die Gummimuffen. Die Träger-LED am Koppler leuchtet auf. Jetzt muss der Computer übernehmen."],"ui":[]}
+{"clock":"1986-11-15T12:49","cmd":{"type":"c64key","key":"RETURN"},"log":["[Modemton – dann Stille. Zeichen für Zeichen tröpfeln über den Bildschirm.]"],"ui":[]}
+{"clock":"1986-11-15T12:50","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-15T12:50","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-15T12:51","cmd":{"type":"c64key","key":"2"},"log":[],"ui":[]}
+{"clock":"1986-11-15T12:51","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-15T12:52","cmd":{"type":"c64key","key":"4"},"log":["Die Gegenstelle legt auf. Aus dem Koppler tutet nur noch das Besetztzeichen – du solltest auflegen."],"ui":[]}
+{"clock":"1986-11-15T12:52","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-15T12:52","cmd":{"type":"adventure","text":"denke nach"},"log":["> denke nach","Denkanstoß (1/3): Diskette 2 hast du nicht. Aber vielleicht verrät das Netz mit der Zeit mehr darüber.","(Noch einmal DENKE NACH für eine deutlichere Hilfe.)"],"ui":[]}
+{"clock":"1986-11-15T16:52","cmd":{"type":"adventure","text":"warte 240"},"log":["> warte 240","(240 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-15T16:52","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-15T16:53","cmd":{"type":"adventure","text":"wähle 41973"},"log":["> wähle 41973","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 4 1 9 7 3.","[Ein hoher, gleichbleibender Pfeifton.]","Es tutet zweimal, dann knackt es – und aus dem Hörer kommt ein schriller, gleichbleibender Pfeifton. Kein Mensch: ein Modem!"],"ui":[]}
+{"clock":"1986-11-15T16:54","cmd":{"type":"adventure","text":"lege hörer in den koppler"},"log":["> lege hörer in den koppler","Du drückst den Hörer fest in die Gummimuffen. Die Träger-LED am Koppler leuchtet auf. Jetzt muss der Computer übernehmen."],"ui":[]}
+{"clock":"1986-11-15T16:55","cmd":{"type":"c64key","key":"RETURN"},"log":["[Modemton – dann Stille. Zeichen für Zeichen tröpfeln über den Bildschirm.]"],"ui":[]}
+{"clock":"1986-11-15T16:56","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-15T16:56","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-15T16:57","cmd":{"type":"c64key","key":"4"},"log":["Die Gegenstelle legt auf. Aus dem Koppler tutet nur noch das Besetztzeichen – du solltest auflegen."],"ui":[]}
+{"clock":"1986-11-15T16:57","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-15T16:58","cmd":{"type":"adventure","text":"lies zeitschrift"},"log":["> lies zeitschrift","Die neue Ausgabe des »Heimcomputer-Journals« (fiktive Zeitschrift), heute mit der Post gekommen. Sie riecht noch nach Druckerschwärze. Auf dem Umschlag steht, was drin ist: das LISTING DES MONATS zum Abtippen, das kleine GEBÜHREN-Listing, eine ZEICHENTABELLE, ein ARTIKEL über Akustikkoppler, die DISKETTEN-PRAXIS, DATEN AUS DER BOX, die LESERTIPPS und die KLEINANZEIGEN. Es lohnt sich, die einzelnen Artikel zu lesen. (z. B. LIES LISTING, LIES TABELLE, LIES ARTIKEL, LIES KLEINANZEIGEN)"],"ui":[]}
+{"clock":"1986-11-15T16:58","cmd":{"type":"adventure","text":"lies download-artikel"},"log":["> lies download-artikel","Welche Artikel meinst du: Artikel oder Mailbox-Artikel?"],"ui":[]}
+{"clock":"1986-11-15T16:58","cmd":{"type":"c64key","key":"4"},"log":[],"ui":[]}
+{"clock":"1986-11-15T16:59","cmd":{"type":"adventure","text":"nimm diskette aus dem laufwerk"},"log":["> nimm diskette aus dem laufwerk","Du klappst den Hebel hoch und ziehst Ralfs Diskette aus der 1541."],"ui":[]}
+{"clock":"1986-11-15T17:00","cmd":{"type":"adventure","text":"lege archivdiskette ins laufwerk"},"log":["> lege archivdiskette ins laufwerk","Du schiebst deine Archivdiskette in die 1541 und legst den Verriegelungshebel um. *Klack.*"],"ui":[]}
+{"clock":"1986-11-15T17:01","cmd":{"type":"adventure","text":"lege ralfs diskette in die schublade"},"log":["> lege ralfs diskette in die schublade","Du legst Ralfs Diskette in die Schublade."],"ui":[]}
+{"clock":"1986-11-15T17:45","cmd":{"type":"adventure","text":"warte 60"},"log":["> warte 60","[Das Telefon klingelt.]","Das Telefon auf deinem Schreibtisch klingelt.","(44 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-15T17:46","cmd":{"type":"adventure","text":"nimm hörer"},"log":["> nimm hörer","Du nimmst den Hörer ab.","»Wir haben 2:1 gewonnen! Das zweite Tor war von mir – na ja, ein Abstauber.« Er lacht, dann wird er leiser. »Mein Alter war nicht da, nicht mal zum Zugucken. Er musste ins Büro, hat er gesagt. Samstags! Das macht er sonst nie.«","✎ Notiert: Ralf zufolge ist Seidel am Samstag ins Büro gefahren – das macht er sonst nie."],"ui":[]}
+{"clock":"1986-11-15T17:46","cmd":{"type":"adventure","text":"themen"},"log":["> themen","Themen für das Gespräch mit Ralf: das Spiel, die Diskette, das Training, zusammen spielen, Seidel (Ralfs Stiefvater), Seidels Arbeit, den versteckten Modus, GHOST und den Freitag, den Computerclub. (Andere Themen kannst du trotzdem ansprechen.)"],"ui":[]}
+{"clock":"1986-11-15T17:47","cmd":{"type":"adventure","text":"frage ralf nach seidels arbeit"},"log":["> frage ralf nach seidels arbeit","»Software, drüben in Gütersloh. Irgendwas bei Ariolasoft oder drumherum, keine Ahnung. Er redet nie darüber. Bei uns zu Hause redet er sowieso nicht viel.«"],"ui":[]}
+{"clock":"1986-11-15T17:47","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","»Alles klar. Bis dann!«","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-15T18:02","cmd":{"type":"adventure","text":"warte 15"},"log":["> warte 15","(15 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-15T18:04","cmd":{"type":"c64line","text":"LOAD\"TERMINAL\",8"},"log":[],"ui":[]}
+{"clock":"1986-11-15T18:05","cmd":{"type":"c64line","text":"RUN"},"log":[],"ui":[]}
+{"clock":"1986-11-15T18:06","cmd":{"type":"adventure","text":"wähle 23586"},"log":["> wähle 23586","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 2 3 5 8 6.","[Ein hoher, gleichbleibender Pfeifton.]","Es tutet zweimal, dann knackt es – und aus dem Hörer kommt ein schriller, gleichbleibender Pfeifton. Kein Mensch: ein Modem!"],"ui":[]}
+{"clock":"1986-11-15T18:07","cmd":{"type":"adventure","text":"lege hörer in den koppler"},"log":["> lege hörer in den koppler","Du drückst den Hörer fest in die Gummimuffen. Die Träger-LED am Koppler leuchtet auf. Jetzt muss der Computer übernehmen."],"ui":[]}
+{"clock":"1986-11-15T18:08","cmd":{"type":"c64key","key":"RETURN"},"log":["[Modemton – dann baut sich zeilenweise die Begrüßung von BIT-SCHUPPEN GT auf.]"],"ui":[]}
+{"clock":"1986-11-15T18:09","cmd":{"type":"c64line","text":"JAN"},"log":[],"ui":[]}
+{"clock":"1986-11-15T18:09","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-15T18:09","cmd":{"type":"c64key","key":"3"},"log":[],"ui":[]}
+{"clock":"1986-11-15T18:09","cmd":{"type":"c64key","key":"S"},"log":[],"ui":[]}
+{"clock":"1986-11-15T18:09","cmd":{"type":"c64line","text":"HALLO VOM NEUEN"},"log":[],"ui":[]}
+{"clock":"1986-11-15T18:09","cmd":{"type":"c64line","text":"HALLO ZUSAMMEN, BIN JAN AUS RHEDA."},"log":[],"ui":[]}
+{"clock":"1986-11-15T18:09","cmd":{"type":"c64line","text":"KOMME AM DONNERSTAG ZUM CLUBABEND."},"log":[],"ui":[]}
+{"clock":"1986-11-15T18:11","cmd":{"type":"c64line","text":""},"log":[],"ui":[]}
+{"clock":"1986-11-15T18:11","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-15T18:11","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-15T18:11","cmd":{"type":"c64key","key":"3"},"log":[],"ui":[]}
+{"clock":"1986-11-15T18:11","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-15T18:12","cmd":{"type":"c64key","key":"5"},"log":["BIT-SCHUPPEN GT verabschiedet sich und legt auf. Aus dem Koppler tutet es – Zeit aufzulegen."],"ui":[]}
+{"clock":"1986-11-15T18:12","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-15T19:15","cmd":{"type":"adventure","text":"warte 180"},"log":["> warte 180","Deine Mutter ruft zum Abendbrot. Samstags gibt es Bratkartoffeln mit Spiegelei. Dein Vater liest dabei die Wochenendzeitung von hinten nach vorn und liest dir die Meldung vor, dass die Volkszählung im nächsten Jahr wohl doch kommt. »Die wollen alles wissen«, brummt er. »Sogar, wie viele Zimmer man hat.«","Satt und ein bisschen ungeduldig gehst du wieder nach oben an deinen Schreibtisch.","(63 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-15T21:15","cmd":{"type":"adventure","text":"warte 120"},"log":["> warte 120","(120 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-16T09:30","cmd":{"type":"adventure","text":"schlafe"},"log":["> schlafe","Du schaltest das Licht aus und kriechst unter die Decke. Die Gedanken kreisen noch eine Weile, dann schläfst du ein.","Sonntag, 16.11.1986, 09:30 Uhr.\nDu wachst ohne Wecker auf. Kein Unterricht heute – der Tag gehört dir."],"ui":[]}
+{"clock":"1986-11-16T11:30","cmd":{"type":"adventure","text":"warte 120"},"log":["> warte 120","(120 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-16T11:30","cmd":{"type":"c64key","key":"RUNSTOP"},"log":[],"ui":[]}
+{"clock":"1986-11-16T11:31","cmd":{"type":"adventure","text":"nimm diskette aus dem laufwerk"},"log":["> nimm diskette aus dem laufwerk","Du klappst den Hebel hoch und ziehst deine Archivdiskette aus der 1541."],"ui":[]}
+{"clock":"1986-11-16T11:32","cmd":{"type":"adventure","text":"nimm ralfs diskette"},"log":["> nimm ralfs diskette","Du nimmst Ralfs Diskette aus der Schublade."],"ui":[]}
+{"clock":"1986-11-16T11:33","cmd":{"type":"adventure","text":"lege ralfs diskette ins laufwerk"},"log":["> lege ralfs diskette ins laufwerk","Du schiebst Ralfs Diskette in die 1541 und legst den Verriegelungshebel um. *Klack.*"],"ui":[]}
+{"clock":"1986-11-16T11:35","cmd":{"type":"c64line","text":"LOAD\"LADER\",8"},"log":[],"ui":[]}
+{"clock":"1986-11-16T11:39","cmd":{"type":"c64line","text":"RUN"},"log":[],"ui":[]}
+{"clock":"1986-11-16T11:39","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-16T11:39","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-16T11:39","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-16T11:39","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-16T11:39","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-16T11:39","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-16T11:39","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-16T11:41","cmd":{"type":"c64key","key":"ARROW_LEFT"},"log":["Du drückst die ←-Taste. Der Bildschirm flackert, das Intro bricht ab – und statt des Spiels erscheint eine nüchterne Textseite. Das gehört ganz sicher nicht zu einem Spiel."],"ui":[{"type":"autosave","reason":"Geheimer Modus"}]}
+{"clock":"1986-11-16T11:41","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-16T11:41","cmd":{"type":"c64key","key":"J"},"log":[],"ui":[]}
+{"clock":"1986-11-16T11:41","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-16T11:42","cmd":{"type":"adventure","text":"wähle 41973"},"log":["> wähle 41973","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 4 1 9 7 3.","[Ein hoher, gleichbleibender Pfeifton.]","Es tutet zweimal, dann knackt es – und aus dem Hörer kommt ein schriller, gleichbleibender Pfeifton. Kein Mensch: ein Modem!"],"ui":[]}
+{"clock":"1986-11-16T11:43","cmd":{"type":"adventure","text":"lege hörer in den koppler"},"log":["> lege hörer in den koppler","Du drückst den Hörer fest in die Gummimuffen. Die Träger-LED am Koppler leuchtet auf. Jetzt muss der Computer übernehmen."],"ui":[]}
+{"clock":"1986-11-16T11:44","cmd":{"type":"c64key","key":"RETURN"},"log":["[Modemton – dann Stille. Zeichen für Zeichen tröpfeln über den Bildschirm.]","Hat die Verbindung eben kurz gestockt? Für einen Moment stand der Cursor still, als würde am anderen Ende jemand mitlesen."],"ui":[]}
+{"clock":"1986-11-16T11:45","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-16T11:46","cmd":{"type":"c64key","key":"3"},"log":["✎ Notiert: Neue Systemmeldung im Netz: Zugriffe auf Testzugänge werden jetzt protokolliert. Jemand schaut genauer hin."],"ui":[]}
+{"clock":"1986-11-16T11:46","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-16T11:46","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-16T11:47","cmd":{"type":"c64key","key":"4"},"log":["Die Gegenstelle legt auf. Aus dem Koppler tutet nur noch das Besetztzeichen – du solltest auflegen."],"ui":[]}
+{"clock":"1986-11-16T11:47","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-16T11:47","cmd":{"type":"c64key","key":"4"},"log":[],"ui":[]}
+{"clock":"1986-11-16T11:47","cmd":{"type":"adventure","text":"denke nach"},"log":["> denke nach","Konkreter Hinweis (2/3): Das Netz lebt: Neue Meldungen erscheinen erst nach und nach. Schau in ein paar Tagen wieder hinein – vorsichtig, jede Anmeldung fällt auf.","(Noch einmal DENKE NACH für eine deutlichere Hilfe.)"],"ui":[]}
+{"clock":"1986-11-16T13:45","cmd":{"type":"adventure","text":"warte 240"},"log":["> warte 240","Sonntagsbraten. Heute ist Volkstrauertag, im Radio läuft die Feierstunde aus Bonn, und dein Vater hört mit gesenktem Kopf zu. Beim Nachtisch erzählt er von deinem Großvater, der nie viel über den Krieg gesprochen hat – nur dass er jedes Jahr an diesem Tag still zum Friedhof ging. Deine Mutter schiebt dir den Rotkohl zu: »Iss. Und danach gehst du an die frische Luft, nicht wieder an den Computer.« Du sagst, vielleicht kommt ja Besuch.","Satt und etwas nachdenklich gehst du wieder nach oben an deinen Schreibtisch.","(118 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-16T14:30","cmd":{"type":"adventure","text":"warte 240"},"log":["> warte 240","[Das Telefon klingelt.]","Das Telefon auf deinem Schreibtisch klingelt.","(45 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-16T14:31","cmd":{"type":"adventure","text":"nimm hörer"},"log":["> nimm hörer","Du nimmst den Hörer ab.","»Pst! Ich bin bei meiner Oma im Flur, hier gibt’s Kaffee, Kuchen und Politik. Ich hau gleich ab und sag, ich lern Mathe bei dir. Gegen Viertel vor vier bin ich da. Mach schon mal den Computer an – ich will sehen, was das für ein Spiel ist!«"],"ui":[]}
+{"clock":"1986-11-16T14:31","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","»Alles klar. Bis dann!«","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-16T15:45","cmd":{"type":"adventure","text":"warte 75"},"log":["> warte 75","[Es klingelt an der Haustür.]","Unten klappt die Tür, dann hörst du Stimmen, Geschirrklappern und deine Mutter, die »Marmorkuchen!« ruft. Kurz darauf poltert Ralf die Treppe hoch: Fahrradhelm unter dem Arm, ein Mathebuch obenauf in der Sporttasche. Hinter ihm balanciert deine Mutter ein Tablett mit zwei Tassen und einem Teller Kuchen.","»Mathe, ja? Mit dem Computer?« Sie stellt das Tablett ab und mustert die beiden. »Soso. Ich komm in zwei Stunden mit der Wäsche vorbei.«","»Handel ist angewandte Mathematik, Frau Keller.« Er grinst, bis sie weg ist. Dann lässt er sich auf deinen Stuhl fallen. »Los, starten wir das Ding!«","Ihr startet FERNHANDEL und handelt abwechselnd: Kaffee aus Hamburg, Stahl aus Köln, einen Kredit, den ihr beide zu spät abbezahlt. Ralf ist ehrgeizig und flucht bei jedem Preissturz. Zwischendurch wird er stiller, und man merkt, dass er noch etwas sagen will.","(Ralf ist bei dir. FRAGE RALF NACH … – z. B. DEM SPIEL, SEIDEL, DER DISKETTE, FRÜHER oder DEM MODUL. THEMEN zeigt mehr. VERABSCHIEDE DICH beendet den Besuch.)","(74 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-16T16:00","cmd":{"type":"adventure","text":"frage ralf nach seidel"},"log":["> frage ralf nach seidel","Ralf wird still. Er dreht die Tasse in den Händen. »Gestern Nacht musste ich aufs Klo. Mein Alter hat im Arbeitszimmer telefoniert, mitten in der Nacht. Er hat Zahlen vorgelesen. Immer fünf auf einmal, dann eine Pause, dann wieder fünf.« Er zuckt mit den Schultern. »Wie im Radio, wenn die ihre Gewinnzahlen ansagen. Bestimmt was von der Arbeit. Vergiss es.« Er sieht dich nicht an.","✎ Notiert: Seidel liest nachts am Telefon Zahlen vor, immer fünf auf einmal, dann eine Pause. Ralf hat es durch die Tür gehört."],"ui":[]}
+{"clock":"1986-11-16T16:15","cmd":{"type":"adventure","text":"frage ralf nach dem modul"},"log":["> frage ralf nach dem modul","»Keine Sorge, ich hab nix gesagt. Aber sein Schrank im Arbeitszimmer ist neuerdings abgeschlossen. Keine Chance.«"],"ui":[]}
+{"clock":"1986-11-16T16:30","cmd":{"type":"adventure","text":"frage ralf nach früher"},"log":["> frage ralf nach früher","»Weißt du noch das Baumhaus hinter eurem Garten? Dein Vater hat uns erwischt, wie wir Schrauben aus seiner Werkbank geklaut haben.« Ralf lacht, diesmal echt. »Ich hab damals gedacht, wir bleiben für immer Nachbarn. Und dann bin ich mit meiner Mutter weggezogen.« Er wird leiser. »Ist schön, dass du noch da bist.«"],"ui":[]}
+{"clock":"1986-11-16T16:30","cmd":{"type":"adventure","text":"themen"},"log":["> themen","Themen für das Gespräch mit Ralf: das Spiel, die Diskette, das Training, zusammen spielen, Seidel (Ralfs Stiefvater), Seidels Arbeit, den versteckten Modus, GHOST und den Freitag, den Computerclub, früher (alte Nachbarschaft). (Andere Themen kannst du trotzdem ansprechen.)"],"ui":[]}
+{"clock":"1986-11-16T16:45","cmd":{"type":"adventure","text":"frage ralf nach ghost und dem freitag"},"log":["> frage ralf nach ghost und dem freitag","»GHOST? Was ist das denn für ein Name?« Ralf lacht unsicher. »Ich hab keine Ahnung, wovon du redest.«"],"ui":[]}
+{"clock":"1986-11-16T16:46","cmd":{"type":"adventure","text":"verabschiede dich"},"log":["> verabschiede dich","»Schon? Na gut – ich muss eh zurück, bevor sie mich suchen.«","Unten klingelt das Telefon. Kurz darauf ruft deine Mutter die Treppe hinauf: »Jan! Ralfs Mutter ist dran. Er soll heimkommen, es gibt gleich Abendbrot!«","»Mist. Immer, wenn es lustig wird.« Ralf klappt sein Mathebuch zu, das er keine Minute aufgeschlagen hat. »Kassenstand? 31.040 zu 28.775. Ich. Natürlich ich.« Er grinst. »Handel ist angewandte Mathematik, hab ich doch gesagt.« An der Tür bleibt er kurz stehen. »Danke, Jan. Echt. Und – kein Wort zu meinem Alten, ja?«","Seine Schritte poltern die Treppe hinunter, dann fällt die Haustür ins Schloss. Auf dem Bildschirm blinkt noch der Kassenstand.","✎ Notiert: Sonntag: Mit Ralf zu zweit FERNHANDEL gespielt (Ralf gewann). Bei Seidels Namen wurde er jedes Mal still."],"ui":[]}
+{"clock":"1986-11-16T19:15","cmd":{"type":"adventure","text":"warte 300"},"log":["> warte 300","Zum Abendbrot kommt die Familie zusammen: kalter Braten vom Mittag, dazu Brot und saure Gurken. Deine Mutter erzählt von Tante Gisela und ihrem Rücken, dein Vater schaut auf die Uhr, weil die Tagesschau gleich anfängt, und fragt nebenbei, ob du die Woche etwas Vernünftiges vorhast.","Dein Vater liest den Gebührenzähler ab und rechnet nach. »3,91 DM diese Woche. Drei Mark zahlen wir, den Rest du.«","Du zahlst 0,91 DM aus deiner Kasse.","Satt und ein bisschen ungeduldig gehst du wieder nach oben an deinen Schreibtisch.","(149 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-16T21:15","cmd":{"type":"adventure","text":"warte 120"},"log":["> warte 120","Sonntagabend. Der Zählerstand ist abgelesen, die Rechnung hängt wie ein Damoklesschwert über dem Telefon. Die Nummer 41973 geht dir nicht aus dem Kopf. Vielleicht liegt dort bald Post – nachts wird in den Boxen gern getuschelt, wenn niemand lauscht.","(120 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-17T06:45","cmd":{"type":"adventure","text":"schlafe"},"log":["> schlafe","Du schaltest das Licht aus und kriechst unter die Decke. Die Gedanken kreisen noch eine Weile, dann schläfst du ein.","Montag, 17.11.1986, 06:45 Uhr.\nDer Wecker rasselt. Von unten ruft deine Mutter: »Jan! Aufstehen, Schule!« Für einen schnellen Blick auf den Schreibtisch bleibt gerade noch Zeit."],"ui":[]}
+{"clock":"1986-11-17T13:30","cmd":{"type":"adventure","text":"warte 60"},"log":["> warte 60","Montag. Ab ins Ratsgymnasium. Erste Stunde Mathe, dann Deutsch, dann zwei Stunden Englisch, in denen du kein Wort mitbekommst – in Gedanken sitzt du die ganze Zeit vor deinem Monitor.","Kurz nach halb zwei bist du wieder zu Hause. Nach dem Mittagessen sitzt du endlich wieder an deinem Schreibtisch.","(405 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-17T13:32","cmd":{"type":"c64line","text":"LOAD\"LADER\",8"},"log":[],"ui":[]}
+{"clock":"1986-11-17T13:36","cmd":{"type":"c64line","text":"RUN"},"log":[],"ui":[]}
+{"clock":"1986-11-17T13:36","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-17T13:36","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-17T13:36","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-17T13:36","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-17T19:15","cmd":{"type":"adventure","text":"warte 480"},"log":["> warte 480","Montag, kurz nach der Schule. Ob im KNOTEN WEST inzwischen etwas liegt? Nach acht Uhr morgens vielleicht. Mit dem Modul kommst du hinein – ein Anruf kostet allerdings Einheiten.","Deine Mutter ruft zum Abendbrot. Dein Vater ist von der Frühschicht müde und erzählt vom Ärger mit dem neuen Zulieferer in der Möbelfabrik. Deine Mutter stellt dir die Teekanne hin und fragt, ob die Hausaufgaben fertig sind. Im Fernsehen laufen die Nachrichten.","Satt und ein bisschen ungeduldig gehst du wieder nach oben an deinen Schreibtisch.","(339 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-17T19:15","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-17T19:15","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-17T19:15","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-17T19:15","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-17T19:15","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-17T19:17","cmd":{"type":"c64key","key":"ARROW_LEFT"},"log":["Du drückst die ←-Taste. Der Bildschirm flackert, das Intro bricht ab – und statt des Spiels erscheint eine nüchterne Textseite. Das gehört ganz sicher nicht zu einem Spiel."],"ui":[{"type":"autosave","reason":"Geheimer Modus"}]}
+{"clock":"1986-11-17T19:17","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-17T19:17","cmd":{"type":"c64key","key":"J"},"log":[],"ui":[]}
+{"clock":"1986-11-17T19:17","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-17T19:18","cmd":{"type":"adventure","text":"wähle 41973"},"log":["> wähle 41973","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 4 1 9 7 3.","[Ein hoher, gleichbleibender Pfeifton.]","Es tutet zweimal, dann knackt es – und aus dem Hörer kommt ein schriller, gleichbleibender Pfeifton. Kein Mensch: ein Modem!"],"ui":[]}
+{"clock":"1986-11-17T19:19","cmd":{"type":"adventure","text":"lege hörer in den koppler"},"log":["> lege hörer in den koppler","Du drückst den Hörer fest in die Gummimuffen. Die Träger-LED am Koppler leuchtet auf. Jetzt muss der Computer übernehmen."],"ui":[]}
+{"clock":"1986-11-17T19:20","cmd":{"type":"c64key","key":"RETURN"},"log":["[Modemton – dann Stille. Zeichen für Zeichen tröpfeln über den Bildschirm.]"],"ui":[]}
+{"clock":"1986-11-17T19:21","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-17T19:22","cmd":{"type":"c64key","key":"3"},"log":["✎ Notiert: Schlüsselteil 2/3: 1958 (aus der fehlgeleiteten Systemmeldung).","✎ Notiert: Systemmeldung »SCHLUESSELWECHSEL«: eigentlich nur für K-01, aber an ALLE verteilt. Der Schlüssel besteht aus drei Teilen – einer steckt auf der Arbeitskopie, einer kommt »per Band«.","»Empfänger: K-01 – Verteiler: ALLE.« Da hat jemand den falschen Knopf erwischt. Ein Drittel des Schlüssels steht hier im Klartext – und der Rest ist auf der Arbeitskopie und auf irgendeinem Band?"],"ui":[{"type":"autosave","reason":"Rätsel P07 gelöst"}]}
+{"clock":"1986-11-17T19:22","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-17T19:22","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-17T19:23","cmd":{"type":"c64key","key":"4"},"log":["Die Gegenstelle legt auf. Aus dem Koppler tutet nur noch das Besetztzeichen – du solltest auflegen."],"ui":[]}
+{"clock":"1986-11-17T19:23","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-17T19:23","cmd":{"type":"c64key","key":"4"},"log":[],"ui":[]}
+{"clock":"1986-11-17T22:23","cmd":{"type":"adventure","text":"warte 180"},"log":["> warte 180","(180 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-17T22:24","cmd":{"type":"adventure","text":"schalte radio ein"},"log":["> schalte radio ein","Das Radio läuft schon."],"ui":[]}
+{"clock":"1986-11-17T22:25","cmd":{"type":"adventure","text":"hör radio"},"log":["> hör radio","[Radio, UKW 2 – Information] Nachrichten: In Paris ist Renault-Chef Georges Besse am Abend vor seiner Wohnung erschossen worden; die Polizei vermutet die Terrorgruppe Action Directe. Regional: Regen, kalter Westwind."],"ui":[]}
+{"clock":"1986-11-18T06:45","cmd":{"type":"adventure","text":"schlafe"},"log":["> schlafe","Du schaltest das Licht aus und kriechst unter die Decke. Die Gedanken kreisen noch eine Weile, dann schläfst du ein.","Dienstag, 18.11.1986, 06:45 Uhr.\nDer Wecker rasselt. Von unten ruft deine Mutter: »Jan! Aufstehen, Schule!« Für einen schnellen Blick auf den Schreibtisch bleibt gerade noch Zeit."],"ui":[]}
+{"clock":"1986-11-18T13:30","cmd":{"type":"adventure","text":"warte 60"},"log":["> warte 60","Schule. Sechs Stunden im Ratsgymnasium Wiedenbrück – Kreidestaub, Overheadprojektor, Pausenhof. In Gedanken bist du die ganze Zeit an deinem Schreibtisch.","Kurz nach halb zwei bist du wieder zu Hause. Nach dem Mittagessen sitzt du endlich wieder an deinem Schreibtisch.","(405 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-18T13:31","cmd":{"type":"adventure","text":"schau dich um"},"log":["> schau dich um","Der Schreibtisch ist älter als du: Pressspan, eine Furnierkante, die sich an einer Ecke löst. Brandlöcher von der Lötkolbenzeit (deine Mutter erwähnt sie noch immer), ein klebriger Colaring, der nie ganz abgehen will. Und mittendrin alles, was zählt: C64 und Monitor, die 1541, das Telefon mit dem Akustikkoppler, das Radio, der Kassettenrekorder, dein Notizblock. Rechts die Schublade. Sie klemmt. Auf dem Tisch liegen außerdem das Heimcomputer-Journal und der Rundbrief. In der 1541 steckt Ralfs Diskette. Die Schublade ist offen. Darin: die Diskette »1001«, die zweite neue Diskette, die dritte neue Diskette, die vierte neue Diskette und die fünfte neue Diskette. Auf dem Monitor der C64-Bildschirm. Zuletzt: READY."],"ui":[]}
+{"clock":"1986-11-18T16:34","cmd":{"type":"adventure","text":"warte 480"},"log":["> warte 480","[Das Telefon klingelt.]","Das Telefon auf deinem Schreibtisch klingelt.","[Das Telefon klingelt weiter.]","(von unten) »Jaaan! Telefon! Ich glaub, das ist Oma!«","(183 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-18T16:40","cmd":{"type":"adventure","text":"nimm hörer"},"log":["> nimm hörer","Du nimmst ab.","»Ja, Jan? Hier ist deine Oma. Ich störe doch nicht? Dein Vater ruft ja nie an, da muss ich eben selbst ran.«","»Kommst du mal wieder vorbei? Ich hab Hefezopf gebacken, viel zu viel für mich allein.«","»Ich schau mal, Oma. Vielleicht am Wochenende.«","»Im Radio haben sie wieder was von der Volkszählung erzählt. Ich sag dir, die kriegen mich nicht.«","»Da kommt wahrscheinlich nur ein Fragebogen, Oma.« – »Eben«, sagt sie, »genau das meine ich.«","»Dann lass ich dich mal wieder. Mach’s gut, mein Junge, und pass auf dich auf!«","Es klickt in der Leitung. Oma hat aufgelegt, und du legst den Hörer zurück auf die Gabel."],"ui":[]}
+{"clock":"1986-11-18T19:15","cmd":{"type":"adventure","text":"warte 480"},"log":["> warte 480","Deine Mutter hat Kartoffelsuppe gekocht. Dein Vater kommentiert den Wetterbericht (»Das wird nichts mehr vor Dezember«) und die Telefonrechnung vom letzten Monat gleich mit: »Nur, damit wir uns verstehen: 0,23 Mark die Einheit.«","Satt und ein bisschen ungeduldig gehst du wieder nach oben an deinen Schreibtisch.","(155 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-18T20:00","cmd":{"type":"adventure","text":"warte 150"},"log":["> warte 150","Morgen ist Buß- und Bettag, schulfrei. Ein freier Tag ohne Schule – ideal, um dem Schlüssel hinterherzujagen. Ein Teil steckt im Spiel selbst, einer im Netz. Und der dritte? Frag doch mal Ralf, ob er noch etwas vom Spiel gefunden hat.","[Das Telefon klingelt.]","Das Telefon auf deinem Schreibtisch klingelt.","(45 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-18T20:00","cmd":{"type":"adventure","text":"schlafe"},"log":["> schlafe","Schlafen? Um diese Uhrzeit? Mit dieser Diskette auf dem Tisch? Niemals. (Ab 21:00 Uhr.)"],"ui":[]}
+{"clock":"1986-11-18T20:01","cmd":{"type":"adventure","text":"nimm hörer"},"log":["> nimm hörer","Du nimmst den Hörer ab.","»Mathe war die Hölle, frag nicht.« Er seufzt. »Du, mein Alter hat heute sein Arbeitszimmer ausgemistet. Im Flur steht ein Karton für den Sperrmüll, voll mit altem Kram – Kassetten und so. Ich schau morgen mal rein, wenn ich Zeit hab. Vielleicht ist was vom Spiel dabei.«","✎ Notiert: Seidel hat sein Arbeitszimmer ausgemistet. Im Flur der Brinkmanns steht ein Karton für den Sperrmüll – mit alten Kassetten."],"ui":[]}
+{"clock":"1986-11-18T20:02","cmd":{"type":"adventure","text":"frage ralf nach den kassetten"},"log":["> frage ralf nach den kassetten","»Ein Band? Eine Kassette mit WT-07 drauf?« Ralf wird leiser. »Mein Alter fängt gerade an, sein Arbeitszimmer auszumisten. Wenn da so was auftaucht, bring ich’s dir. Spätestens am Feiertag, da hab ich frei.«"],"ui":[]}
+{"clock":"1986-11-18T20:02","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","»Alles klar. Bis dann!«","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-18T21:02","cmd":{"type":"adventure","text":"warte 60"},"log":["> warte 60","(60 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-19T09:30","cmd":{"type":"adventure","text":"schlafe"},"log":["> schlafe","Du schaltest das Licht aus und kriechst unter die Decke. Die Gedanken kreisen noch eine Weile, dann schläfst du ein.","Mittwoch, 19.11.1986, 09:30 Uhr.\nDu wachst ohne Wecker auf. Kein Unterricht heute – der Tag gehört dir."],"ui":[]}
+{"clock":"1986-11-19T11:30","cmd":{"type":"adventure","text":"warte 120"},"log":["> warte 120","(120 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-19T15:00","cmd":{"type":"adventure","text":"warte 240"},"log":["> warte 240","[Es klingelt an der Haustür.]","Schritte auf der Treppe, dann steht Ralf in der Tür, die Jacke noch an. Er sieht sich um, als könnte jemand mithören.","»Du wolltest doch alles, was mit dem Spiel zu tun hat. Mein Alter hat sein Arbeitszimmer ausgemistet, da stand ein Karton für den Sperrmüll. Die hier lag ganz unten. Steht WT-07 drauf – wie auf der Diskette. Ist ein Datenband – du hast doch noch eine Datasette, oder?«","Er drückt dir eine Kassette in die Hand.","✎ Notiert: Ralf hat dir eine Kassette aus Seidels Sperrmüllkarton gebracht: »WT-07 PRÜFBAND 3«. Ein Datenband für die Datasette.","»Und Jan – sei vorsichtig mit dem Modul-Kram, ja? Mein Alter ist komisch drauf in letzter Zeit.« Dann ist er wieder weg.","Eine Datasette? Du denkst kurz nach, dann schiebst du den Monitor ein Stück vor. Und tatsächlich: Hinter ihm, unter einer Staubschicht, steht noch deine alte Datasette – seit du die 1541 hast, hat sie niemand mehr angefasst. Du wischst sie mit dem Ärmel ab und stellst sie oben auf den Monitor. Der Stecker hängt noch lose herunter.","(210 Minuten vergehen.)"],"ui":[{"type":"autosave","reason":"Kassette erhalten"}]}
+{"clock":"1986-11-19T15:01","cmd":{"type":"adventure","text":"schließe datasette an"},"log":["> schließe datasette an","Du steckst den Stecker der Datasette, die oben auf dem Monitor steht, in den Kassettenport hinten am C64."],"ui":[]}
+{"clock":"1986-11-19T15:02","cmd":{"type":"adventure","text":"lege kassette in die datasette"},"log":["> lege kassette in die datasette","Du drückst EJECT, legst die Kassette ein und klappst das Fach zu. (Am C64: LOAD – Gerät 1 ist der Standard.)"],"ui":[]}
+{"clock":"1986-11-19T15:05","cmd":{"type":"c64line","text":"LOAD"},"log":["Du drückst PLAY. Die Datasette surrt, der Bildschirm wird kurz leer – dann ist das Programm drin."],"ui":[]}
+{"clock":"1986-11-19T15:05","cmd":{"type":"c64line","text":"LIST"},"log":[],"ui":[]}
+{"clock":"1986-11-19T15:05","cmd":{"type":"c64line","text":"RUN"},"log":["»TEIL 3/3: 4426« – noch ein Stück des Schlüssels.","✎ Notiert: Schlüsselteil 3/3: 4426 (vom Prüfband).","Drei Teile, zwölf Ziffern: 7302 1958 4426. Ohne Diskette 2 fragt das Modul nach einem »Ersatzschlüssel« – genau dafür.","✎ Notiert: Alle drei Schlüsselteile zusammen ergeben zwölf Ziffern. Das Modul fragt nach genau so einem Schlüssel (Menüpunkt 3)."],"ui":[{"type":"autosave","reason":"Rätsel P08 gelöst"}]}
+{"clock":"1986-11-19T15:07","cmd":{"type":"c64line","text":"LOAD\"LADER\",8"},"log":[],"ui":[]}
+{"clock":"1986-11-19T15:11","cmd":{"type":"c64line","text":"RUN"},"log":[],"ui":[]}
+{"clock":"1986-11-19T15:11","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-19T15:11","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-19T15:11","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-19T15:11","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-19T15:11","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-19T15:11","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-19T15:11","cmd":{"type":"c64tick"},"log":[],"ui":[]}
+{"clock":"1986-11-19T15:13","cmd":{"type":"c64key","key":"ARROW_LEFT"},"log":["Du drückst die ←-Taste. Der Bildschirm flackert, das Intro bricht ab – und statt des Spiels erscheint eine nüchterne Textseite. Das gehört ganz sicher nicht zu einem Spiel."],"ui":[{"type":"autosave","reason":"Geheimer Modus"}]}
+{"clock":"1986-11-19T15:13","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-19T15:13","cmd":{"type":"c64key","key":"J"},"log":[],"ui":[]}
+{"clock":"1986-11-19T15:13","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-19T15:14","cmd":{"type":"adventure","text":"wähle 41973"},"log":["> wähle 41973","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 4 1 9 7 3.","[Ein hoher, gleichbleibender Pfeifton.]","Es tutet zweimal, dann knackt es – und aus dem Hörer kommt ein schriller, gleichbleibender Pfeifton. Kein Mensch: ein Modem!"],"ui":[]}
+{"clock":"1986-11-19T15:15","cmd":{"type":"adventure","text":"lege hörer in den koppler"},"log":["> lege hörer in den koppler","Du drückst den Hörer fest in die Gummimuffen. Die Träger-LED am Koppler leuchtet auf. Jetzt muss der Computer übernehmen."],"ui":[]}
+{"clock":"1986-11-19T15:16","cmd":{"type":"c64key","key":"RETURN"},"log":["[Modemton – dann Stille. Zeichen für Zeichen tröpfeln über den Bildschirm.]"],"ui":[]}
+{"clock":"1986-11-19T15:17","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-19T15:17","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-19T15:18","cmd":{"type":"c64key","key":"4"},"log":["Die Gegenstelle legt auf. Aus dem Koppler tutet nur noch das Besetztzeichen – du solltest auflegen."],"ui":[]}
+{"clock":"1986-11-19T15:18","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-19T15:18","cmd":{"type":"adventure","text":"denke nach"},"log":["> denke nach","Denkanstoß (1/3): »Operation REWIND beginnt Freitag.« Allein kommst du da nicht weiter. Wer in deiner Umgebung kennt sich mit Netzen aus?","(Noch einmal DENKE NACH für eine deutlichere Hilfe.)"],"ui":[]}
+{"clock":"1986-11-19T15:18","cmd":{"type":"adventure","text":"denke nach"},"log":["> denke nach","Konkreter Hinweis (2/3): Im BIT-SCHUPPEN schreibt ein »GHOST«, und der Computerclub trifft sich diese Woche. Hör dich um.","(Noch einmal DENKE NACH für eine deutlichere Hilfe.)"],"ui":[]}
+{"clock":"1986-11-19T15:18","cmd":{"type":"c64key","key":"4"},"log":[],"ui":[]}
+{"clock":"1986-11-19T15:19","cmd":{"type":"adventure","text":"nimm diskette aus dem laufwerk"},"log":["> nimm diskette aus dem laufwerk","Du klappst den Hebel hoch und ziehst Ralfs Diskette aus der 1541."],"ui":[]}
+{"clock":"1986-11-19T15:20","cmd":{"type":"adventure","text":"lege archivdiskette ins laufwerk"},"log":["> lege archivdiskette ins laufwerk","Du schiebst deine Archivdiskette in die 1541 und legst den Verriegelungshebel um. *Klack.*"],"ui":[]}
+{"clock":"1986-11-19T18:05","cmd":{"type":"adventure","text":"warte 165"},"log":["> warte 165","(165 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-19T18:07","cmd":{"type":"c64line","text":"LOAD\"TERMINAL\",8"},"log":[],"ui":[]}
+{"clock":"1986-11-19T18:08","cmd":{"type":"c64line","text":"RUN"},"log":[],"ui":[]}
+{"clock":"1986-11-19T18:09","cmd":{"type":"adventure","text":"wähle 23586"},"log":["> wähle 23586","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 2 3 5 8 6.","[Ein hoher, gleichbleibender Pfeifton.]","Es tutet zweimal, dann knackt es – und aus dem Hörer kommt ein schriller, gleichbleibender Pfeifton. Kein Mensch: ein Modem!"],"ui":[]}
+{"clock":"1986-11-19T18:10","cmd":{"type":"adventure","text":"lege hörer in den koppler"},"log":["> lege hörer in den koppler","Du drückst den Hörer fest in die Gummimuffen. Die Träger-LED am Koppler leuchtet auf. Jetzt muss der Computer übernehmen."],"ui":[]}
+{"clock":"1986-11-19T18:11","cmd":{"type":"c64key","key":"RETURN"},"log":["[Modemton – dann baut sich zeilenweise die Begrüßung von BIT-SCHUPPEN GT auf.]"],"ui":[]}
+{"clock":"1986-11-19T18:12","cmd":{"type":"c64line","text":"JAN"},"log":[],"ui":[]}
+{"clock":"1986-11-19T18:12","cmd":{"type":"c64key","key":"2"},"log":[],"ui":[]}
+{"clock":"1986-11-19T18:12","cmd":{"type":"c64key","key":"S"},"log":[],"ui":[]}
+{"clock":"1986-11-19T18:12","cmd":{"type":"c64line","text":"GHOST"},"log":[],"ui":[]}
+{"clock":"1986-11-19T18:12","cmd":{"type":"c64line","text":"FRAGE ZU EINEM NETZ"},"log":[],"ui":[]}
+{"clock":"1986-11-19T18:12","cmd":{"type":"c64line","text":"BIN ZUFAELLIG IN EINE BOX KNOTEN WEST"},"log":[],"ui":[]}
+{"clock":"1986-11-19T18:12","cmd":{"type":"c64line","text":"GERATEN. DORT GEHT ES UM OPERATION REWIND"},"log":[],"ui":[]}
+{"clock":"1986-11-19T18:12","cmd":{"type":"c64line","text":"AM FREITAG. WEISST DU, WAS DAS IST?"},"log":[],"ui":[]}
+{"clock":"1986-11-19T18:14","cmd":{"type":"c64line","text":""},"log":["✎ Notiert: Jan hat GHOST geschrieben und ihm anvertraut, was er über das Netz weiß."],"ui":[]}
+{"clock":"1986-11-19T18:14","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-19T18:15","cmd":{"type":"c64key","key":"5"},"log":["BIT-SCHUPPEN GT verabschiedet sich und legt auf. Aus dem Koppler tutet es – Zeit aufzulegen."],"ui":[]}
+{"clock":"1986-11-19T18:15","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-19T19:15","cmd":{"type":"adventure","text":"warte 240"},"log":["> warte 240","Heute ist Buß- und Bettag, und deine Mutter hat sich Zeit genommen: Es gibt Rouladen. Dein Vater ist ungewöhnlich gesprächig und redet über die Nachrichten, deine Mutter fragt, ob du in letzter Zeit schlecht schläfst, du siehst blass aus.","Satt und ein bisschen ungeduldig gehst du wieder nach oben an deinen Schreibtisch.","(60 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-19T21:15","cmd":{"type":"adventure","text":"warte 120"},"log":["> warte 120","(120 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-19T21:16","cmd":{"type":"adventure","text":"wähle 23586"},"log":["> wähle 23586","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 2 3 5 8 6.","[Ein hoher, gleichbleibender Pfeifton.]","Es tutet zweimal, dann knackt es – und aus dem Hörer kommt ein schriller, gleichbleibender Pfeifton. Kein Mensch: ein Modem!"],"ui":[]}
+{"clock":"1986-11-19T21:17","cmd":{"type":"adventure","text":"lege hörer in den koppler"},"log":["> lege hörer in den koppler","Du drückst den Hörer fest in die Gummimuffen. Die Träger-LED am Koppler leuchtet auf. Jetzt muss der Computer übernehmen."],"ui":[]}
+{"clock":"1986-11-19T21:18","cmd":{"type":"c64key","key":"RETURN"},"log":["[Modemton – dann baut sich zeilenweise die Begrüßung von BIT-SCHUPPEN GT auf.]"],"ui":[]}
+{"clock":"1986-11-19T21:19","cmd":{"type":"c64line","text":"JAN"},"log":[],"ui":[]}
+{"clock":"1986-11-19T21:19","cmd":{"type":"c64key","key":"2"},"log":[],"ui":[]}
+{"clock":"1986-11-19T21:20","cmd":{"type":"c64key","key":"2"},"log":[],"ui":[]}
+{"clock":"1986-11-19T21:20","cmd":{"type":"c64key","key":"SPACE"},"log":[],"ui":[]}
+{"clock":"1986-11-19T21:20","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-19T21:21","cmd":{"type":"c64key","key":"5"},"log":["BIT-SCHUPPEN GT verabschiedet sich und legt auf. Aus dem Koppler tutet es – Zeit aufzulegen."],"ui":[]}
+{"clock":"1986-11-19T21:21","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-19T21:21","cmd":{"type":"adventure","text":"rufe polizei an"},"log":["> rufe polizei an","Wen möchtest du anrufen? (z. B. RUFE RALF AN oder WÄHLE 12345)"],"ui":[]}
+{"clock":"1986-11-19T21:22","cmd":{"type":"adventure","text":"wähle 110"},"log":["> wähle 110","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 1 1 0.","Mitten im Wählen hältst du inne und drückst schnell auf die Gabel. Dafür gibt es keinen Grund – noch nicht."],"ui":[]}
+{"clock":"1986-11-20T06:45","cmd":{"type":"adventure","text":"schlafe"},"log":["> schlafe","Du schaltest das Licht aus und kriechst unter die Decke. Die Gedanken kreisen noch eine Weile, dann schläfst du ein.","Donnerstag, 20.11.1986, 06:45 Uhr.\nDer Wecker rasselt. Von unten ruft deine Mutter: »Jan! Aufstehen, Schule!« Für einen schnellen Blick auf den Schreibtisch bleibt gerade noch Zeit."],"ui":[]}
+{"clock":"1986-11-20T13:30","cmd":{"type":"adventure","text":"warte 60"},"log":["> warte 60","Schule. Sechs Stunden im Ratsgymnasium Wiedenbrück – Kreidestaub, Overheadprojektor, Pausenhof. In Gedanken bist du die ganze Zeit an deinem Schreibtisch.","Kurz nach halb zwei bist du wieder zu Hause. Nach dem Mittagessen sitzt du endlich wieder an deinem Schreibtisch.","(405 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-20T18:30","cmd":{"type":"adventure","text":"warte 300"},"log":["> warte 300","(von unten) »Jan, ist heute nicht dein Computerclub? Wenn du hinwillst, musst du langsam los!«","(GEHE ZUM CLUB – bis 19:30 Uhr.)","(300 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-20T19:00","cmd":{"type":"adventure","text":"gehe zum club"},"log":["> gehe zum club","✎ Notiert: Herr Brandt, der Clubbetreuer, sagt »Fürwahr« und »Weiter so.« und trinkt schwarzen Kaffee aus einer Thermoskanne.","✎ Notiert: Verdacht: Herr Brandt, der Betreuer des Computerclubs, ist GHOST – gleiche Wendungen, gleicher schwarzer Kaffee.","Du schnappst dir deine Diskettenbox und radelst durch den Nieselregen zum Jugendzentrum. Drinnen riecht es nach Kaffee und warmen Netzteilen. Ein paar Leute tauschen Disketten, an einem Tisch wird eine Datasette justiert, und jemand schwärmt vom neuen Amiga, den sich keiner leisten kann.\n\nHerr Brandt, der Betreuer des Clubs, Strickjacke, Brille, eine Thermoskanne in der Hand, winkt dich heran. »Jan! Fürwahr, du hast es doch noch geschafft. Setz dich. Schwarzer Kaffee? Nein? Dann eben nicht.« Er stellt dir das BTX-Leihset des Clubs hin: Postmodem, Decoder-Modul, Vereinskennung. »Nimm’s ruhig ein paar Tage mit und schau dir an, was die Post da aufgebaut hat. Aber keine Dummheiten. Wer zu oft ›WarGames‹ geguckt hat, wählt sich irgendwann in die falschen Leitungen. Weiter so.«\n\nDu hörst genau hin. »Fürwahr.« »Weiter so.« Dieselben Worte, mit denen GHOST seine Beiträge im BIT-SCHUPPEN beendet. Du sagst nichts und trinkst Tee aus einem Pappbecher.","Du sitzt bei Herrn Brandt am Tisch. Worüber möchtest du reden? (z. B. FRAGE BRANDT NACH DEM CLUB · … NACH BTX · … NACH DEN MAILBOXEN · THEMEN – oder VERABSCHIEDE DICH.)"],"ui":[]}
+{"clock":"1986-11-20T19:15","cmd":{"type":"adventure","text":"frage brandt nach btx"},"log":["> frage brandt nach btx","»Das Leihset gehört dem Club, also pass darauf auf. Die Bundespost hat da ein ganzes Netz aufgebaut – Seiten, Tafeln, Mitteilungen. Fürwahr, ein wenig wie ein Telefonbuch, das zurückspricht.« Er klopft auf die Tischplatte. »Unsere Clubtafel ist auch drin. Wer genau liest, findet dort mehr als den Termin.«"],"ui":[]}
+{"clock":"1986-11-20T19:35","cmd":{"type":"adventure","text":"verabschiede dich"},"log":["> verabschiede dich","»Dann bis nächste Woche, Jan. Fürwahr, schön, dass du da warst. Weiter so.«","Du verabschiedest dich. Du holst dein Fahrrad und radelst durch den Nieselregen nach Hause.","Zu Hause tropft die Jacke auf die Fußmatte, der Kopf ist voller Fragen – und unter dem Arm steckt das BTX-Leihset. Der Betreuer des Clubs und GHOST: Du bist fast sicher, dass es derselbe Mann ist. Ob du ihm trauen kannst, weißt du nicht."],"ui":[]}
+{"clock":"1986-11-20T19:36","cmd":{"type":"adventure","text":"lege ralfs diskette in die schublade"},"log":["> lege ralfs diskette in die schublade","Du legst Ralfs Diskette in die Schublade."],"ui":[]}
+{"clock":"1986-11-20T19:36","cmd":{"type":"adventure","text":"schließe btx-set an"},"log":["> schließe btx-set an","Ein Steckmodul bei laufendem Computer einzustecken, ist der sicherste Weg, den C64 oder das Modul zu beschädigen. Schalte ihn vorher aus."],"ui":[]}
+{"clock":"1986-11-20T19:37","cmd":{"type":"adventure","text":"schalte computer aus"},"log":["> schalte computer aus","Du schaltest die Steckerleiste aus. Der Bildschirm fällt in sich zusammen. (Alles im Speicher ist weg – die Disketten natürlich nicht.)"],"ui":[]}
+{"clock":"1986-11-20T19:38","cmd":{"type":"adventure","text":"schließe btx-set an"},"log":["> schließe btx-set an","Du steckst das Modul vorsichtig in den Modulschacht hinten am C64 und das Postmodem in die Telefondose. Beim nächsten Einschalten meldet sich der Decoder von selbst.","✎ Notiert: BTX am C64: Modul in den Schacht (nur bei ausgeschaltetem Computer), einschalten, RETURN wählt 190. Seiten per *Nummer# oder Ziffer; Telefon und BTX gleichzeitig geht nicht."],"ui":[]}
+{"clock":"1986-11-20T19:39","cmd":{"type":"adventure","text":"schalte computer ein"},"log":["> schalte computer ein","Du knipst die Steckerleiste an. Der Monitor brummt, das vertraute Blau erscheint, und die 1541 rattert einmal kurz. READY.","(Die Eingabezeile gehört jetzt dem C64 – erkennbar an C64>. Mit ! vor einer Zeile oder einem Klick auf C64> sprichst du wieder mit dem Adventure.)"],"ui":[{"type":"focus","target":"c64"}]}
+{"clock":"1986-11-20T19:40","cmd":{"type":"c64key","key":"RETURN"},"log":["Das Postmodem wählt von allein und rauscht kurz. Dann baut sich auf dem Monitor eine bunte Seite auf – Zeile für Zeile, und auf 1200 Baud spürbar langsamer als alles, was du vom Textmodus kennst."],"ui":[]}
+{"clock":"1986-11-20T19:40","cmd":{"type":"c64key","key":"*"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:40","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:40","cmd":{"type":"c64key","key":"2"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:40","cmd":{"type":"c64key","key":"3"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:40","cmd":{"type":"c64key","key":"7"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:40","cmd":{"type":"c64key","key":"7"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:40","cmd":{"type":"c64key","key":"0"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:41","cmd":{"type":"c64key","key":"#"},"log":["✎ Notiert: Auf der BTX-Clubtafel steht eine Nachricht an »den Gast, der gerne fragt«: Das Wichtigste stehe nie in den Menüs. Wer schreibt so?"],"ui":[{"type":"autosave","reason":"Rätsel P17 gelöst"}]}
+{"clock":"1986-11-20T19:41","cmd":{"type":"c64key","key":"*"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:41","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:41","cmd":{"type":"c64key","key":"2"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:41","cmd":{"type":"c64key","key":"3"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:41","cmd":{"type":"c64key","key":"7"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:41","cmd":{"type":"c64key","key":"7"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:41","cmd":{"type":"c64key","key":"1"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:42","cmd":{"type":"c64key","key":"#"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:42","cmd":{"type":"adventure","text":"denke nach"},"log":["> denke nach","Denkanstoß (1/3): Herr Brandt redet genau wie GHOST. Vielleicht hat GHOST dir inzwischen etwas zu sagen.","(Noch einmal DENKE NACH für eine deutlichere Hilfe.)"],"ui":[]}
+{"clock":"1986-11-20T19:43","cmd":{"type":"c64key","key":"RUNSTOP"},"log":["Das Postmodem legt auf. Die Leitung ist wieder frei."],"ui":[]}
+{"clock":"1986-11-20T19:43","cmd":{"type":"c64line","text":"LOAD\"TERMINAL\",8"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:43","cmd":{"type":"c64line","text":"RUN"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:43","cmd":{"type":"c64key","key":"RUNSTOP"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:45","cmd":{"type":"c64line","text":"LOAD\"TERMINAL\",8"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:46","cmd":{"type":"c64line","text":"RUN"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:47","cmd":{"type":"adventure","text":"wähle 23586"},"log":["> wähle 23586","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 2 3 5 8 6.","[Ein hoher, gleichbleibender Pfeifton.]","Es tutet zweimal, dann knackt es – und aus dem Hörer kommt ein schriller, gleichbleibender Pfeifton. Kein Mensch: ein Modem!"],"ui":[]}
+{"clock":"1986-11-20T19:48","cmd":{"type":"adventure","text":"lege hörer in den koppler"},"log":["> lege hörer in den koppler","Du drückst den Hörer fest in die Gummimuffen. Die Träger-LED am Koppler leuchtet auf. Jetzt muss der Computer übernehmen."],"ui":[]}
+{"clock":"1986-11-20T19:49","cmd":{"type":"c64key","key":"RETURN"},"log":["[Modemton – dann baut sich zeilenweise die Begrüßung von BIT-SCHUPPEN GT auf.]"],"ui":[]}
+{"clock":"1986-11-20T19:50","cmd":{"type":"c64line","text":"JAN"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:50","cmd":{"type":"c64key","key":"2"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:50","cmd":{"type":"c64key","key":"RETURN"},"log":[],"ui":[]}
+{"clock":"1986-11-20T19:51","cmd":{"type":"c64key","key":"5"},"log":["BIT-SCHUPPEN GT verabschiedet sich und legt auf. Aus dem Koppler tutet es – Zeit aufzulegen."],"ui":[]}
+{"clock":"1986-11-20T19:51","cmd":{"type":"adventure","text":"lege auf"},"log":["> lege auf","Du legst den Hörer auf die Gabel."],"ui":[]}
+{"clock":"1986-11-20T21:51","cmd":{"type":"adventure","text":"warte 120"},"log":["> warte 120","(120 Minuten vergehen.)"],"ui":[]}
+{"clock":"1986-11-20T21:52","cmd":{"type":"adventure","text":"wähle 23586"},"log":["> wähle 23586","Du nimmst den Hörer ab. Das Freizeichen tutet.","Du wählst 2 3 5 8 6.","[Ein hoher, gleichbleibender Pfeifton.]","Es tutet zweimal, dann knackt es – und aus dem Hörer kommt ein schriller, gleichbleibender Pfeifton. Kein Mensch: ein Modem!"],"ui":[]}
+{"clock":"1986-11-20T21:53","cmd":{"type":"adventure","text":"lege hörer in den koppler"},"log":["> lege hörer in den koppler","Du drückst den Hörer fest in die Gummimuffen. Die Träger-LED am Koppler leuchtet auf. Jetzt muss der Computer übernehmen."],"ui":[]}
+{"clock":"1986-11-20T21:54","cmd":{"type":"c64key","key":"RETURN"},"log":["[Modemton – dann baut sich zeilenweise die Begrüßung von BIT-SCHUPPEN GT auf.]"],"ui":[]}
+{"clock":"1986-11-20T21:55","cmd":{"type":"c64line","text":"JAN"},"log":[],"ui":[]}
+{"clock":"1986-11-20T21:55","cmd":{"type":"c64key","key":"2"},"log":[],"ui":[]}
