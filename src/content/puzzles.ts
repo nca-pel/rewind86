@@ -164,8 +164,8 @@ export const PUZZLES: PuzzleDef[] = [
     stages: [
       {
         hints: [
-          'Diskette 2 hast du nicht. Aber vielleicht verrät das Netz mit der Zeit mehr darüber.',
-          'Das Netz lebt: Neue Meldungen erscheinen erst nach und nach. Schau in ein paar Tagen wieder hinein – vorsichtig, jede Anmeldung fällt auf.',
+          'Diskette 2 hast du nicht, und gleich geht auch nichts weiter: Das Geheimnisnetz und Ralf bringen erst an den nächsten Tagen Neues. Lass die Zeit vergehen (WARTE, SCHLAFE) und sieh dann wieder nach.',
+          'Das Netz lebt: Neue Meldungen erscheinen erst nach und nach. Schau ab Sonntag und Montag wieder hinein, aber nicht zu oft – jede Anmeldung fällt auf. Ralf meldet sich in der Woche von selbst.',
           'Ab Montag, 17.11., steht im Netz eine neue Systemmeldung. Wähle dich mit dem Modul ein und lies die Nachrichten.',
         ],
       },

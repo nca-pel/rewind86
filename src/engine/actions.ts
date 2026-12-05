@@ -8,7 +8,7 @@ import { isHard } from './difficulty';
 import { OBJECT_BY_ID } from '../content/objects';
 import { PUZZLES } from '../content/puzzles';
 import { STATIONS } from '../content/radio';
-import { TOPIC_BY_ID } from '../content/dialogue';
+import { DIALOGUE, TOPIC_BY_ID } from '../content/dialogue';
 import type { GameEffect } from './types';
 import type { Intent, Segment } from '../parser/adventure';
 import { normalize } from '../parser/normalize';
@@ -129,6 +129,13 @@ function obj(ctx: Ctx, intent: Verb, index: number, opts: ResolveOptions = {}): 
     }
   }
 }
+
+/** Gesprächspartner im Satz »Themen für das Gespräch mit …« */
+const TOPIC_NPC_NAME: Record<string, string> = {
+  ralf: 'Ralf',
+  brandt: 'Herrn Brandt',
+  seidel: 'Herrn Seidel',
+};
 
 function preferInventory(ctx: Ctx) {
   return (id: string) => ctx.state.itemLocations[id] === 'inventory';
@@ -477,7 +484,8 @@ function read(ctx: Ctx, id: string): number {
   switch (id) {
     case 'magazine':
       ctx.say(
-        describe(s, 'magazine', true) + ' (z. B. LIES LISTING, LIES TABELLE, LIES ARTIKEL, LIES KLEINANZEIGEN)',
+        describe(s, 'magazine', true) +
+          ' (z. B. LIES LISTING, LIES TABELLE, LIES ARTIKEL, LIES KLEINANZEIGEN)',
       );
       return DEFAULT_MINUTES;
     case 'mag_table':
@@ -689,11 +697,22 @@ function meta(ctx: Ctx, intent: Extract<Intent, { kind: 'meta' }>): number {
       return DEFAULT_MINUTES;
     case 'topics': {
       const npc = s.conversation?.npc;
-      const labels = s.knownTopics.map((t) => TOPIC_BY_ID[t]?.label).filter(Boolean);
-      if (!labels.length) ctx.say('Du kennst noch keine besonderen Gesprächsthemen.');
+      // Im Gespräch nur Themen, auf die der Gesprächspartner jetzt wirklich antworten kann
+      const known = npc
+        ? s.knownTopics.filter((t) =>
+            DIALOGUE.some((d) => d.npc === npc && d.topic === t && evalCondition(s, d.when)),
+          )
+        : s.knownTopics;
+      const labels = known.map((t) => TOPIC_BY_ID[t]?.label).filter(Boolean);
+      if (!s.knownTopics.length) ctx.say('Du kennst noch keine besonderen Gesprächsthemen.');
+      else if (npc && !labels.length)
+        ctx.say(
+          `Zu ${TOPIC_NPC_NAME[npc] ?? npc} fällt dir gerade kein bekanntes Thema ein. (Du kannst trotzdem fragen.)`,
+          'system',
+        );
       else if (npc)
         ctx.say(
-          `Themen für das Gespräch mit Ralf: ${labels.join(', ')}. (Andere Themen kannst du trotzdem ansprechen.)`,
+          `Themen für das Gespräch mit ${TOPIC_NPC_NAME[npc] ?? npc}: ${labels.join(', ')}. (Andere Themen kannst du trotzdem ansprechen.)`,
           'system',
         );
       else ctx.say(`Gerade sprichst du mit niemandem. Bekannte Themen: ${labels.join(', ')}.`, 'system');
