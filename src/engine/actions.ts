@@ -720,7 +720,14 @@ function meta(ctx: Ctx, intent: Extract<Intent, { kind: 'meta' }>): number {
     }
     case 'wait': {
       const elapsed = advanceTime(ctx, intent.minutes ?? 15, true);
-      ctx.say(`(${elapsed} ${elapsed === 1 ? 'Minute vergeht' : 'Minuten vergehen'}.)`, 'system');
+      const h = Math.floor(elapsed / 60);
+      const m = elapsed % 60;
+      ctx.say(
+        elapsed < 90
+          ? `(${elapsed} ${elapsed === 1 ? 'Minute vergeht' : 'Minuten vergehen'}.)`
+          : `(${h} Stunden${m ? ` und ${m} Minuten` : ''} vergehen. Es ist jetzt ${formatClock(s.gameClock)}.)`,
+        'system',
+      );
       return 0;
     }
     case 'sleep': {

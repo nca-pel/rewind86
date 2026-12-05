@@ -1,4 +1,5 @@
 import { FH_CITIES, FH_TELEX } from '../content/fernhandel';
+import { MAILBOXES } from '../content/networks';
 import { GAME_CONFIG } from '../content/config';
 import { Session } from './helpers';
 
@@ -93,5 +94,25 @@ describe('Denkhilfe kennt den Stand', () => {
 describe('Telex-Auftrag zeigt eine Nummer', () => {
   test('Jeder Auftrag nennt die Telex-Nummer des Handelspartners', () => {
     expect(FH_TELEX).toHaveLength(FH_CITIES.length);
+  });
+});
+
+describe('Clubtermin und Warten', () => {
+  test('Die Termin-Hinweise im Netz (Ghost, Andi) verbuchen den Clubabend als Wissen', () => {
+    const msgs = MAILBOXES.bitschuppen.boards.flatMap((b) => b.messages);
+    for (const id of ['gh_1', 'bs_andi_club'])
+      expect(JSON.stringify(msgs.find((m) => m.id === id)?.effects)).toContain('club_evening');
+  });
+
+  test('WARTE hält zur Abfahrtszeit an, auch wenn man lange wartet', () => {
+    const s = new Session();
+    s.a('nimm hörer');
+    s.a('lege auf');
+    s.a('warte');
+    dev(s, 'fakt club_evening');
+    dev(s, `zeit ${GAME_CONFIG.club.eveningDate}T18:00`);
+    const out = s.a('warte 120');
+    expect(out).toMatch(/Computerclub/);
+    expect(s.state.gameClock.slice(11, 16)).toBe(GAME_CONFIG.club.leaveFrom);
   });
 });

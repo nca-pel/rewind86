@@ -1287,6 +1287,7 @@ export const EVENTS: EventDef[] = [
   {
     id: 'ev_club_reminder',
     at: `${GAME_CONFIG.club.eveningDate}T${GAME_CONFIG.club.leaveFrom}`,
+    interrupts: true,
     variants: [
       {
         when: { all: [{ fact: 'club_evening' }, { notFlag: 'away' }] },

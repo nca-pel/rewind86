@@ -251,7 +251,9 @@ function dialRalf(ctx: Ctx, number: string): number {
     if (s.flags.ralfMissedCall) {
       const missed = s.flags.ralfMissedCall;
       s.flags.ralfMissedCall = false;
-      if (typeof missed === 'string' && RALF_NEWS[missed]) {
+      // Die Sonntags-Vorankündigung (»Gegen Viertel vor vier bin ich da«) ist am Tag danach überholt.
+      const stale = missed === 'sunday' && s.gameClock.slice(0, 10) > '1986-11-16';
+      if (typeof missed === 'string' && RALF_NEWS[missed] && !stale) {
         ctx.say('»Ah, da bist du ja. Ich hatte dich vorhin angeklingelt.«', 'dialog', 'RALF');
         ralfNews(ctx, missed);
       } else

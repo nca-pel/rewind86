@@ -502,7 +502,7 @@ export const BITSCHUPPEN: MailboxSystem = {
             '',
             'GRUSS ANDI',
           ],
-          effects: [],
+          effects: [{ type: 'discoverFact', id: 'club_evening' }],
         },
         {
           id: 'bs_andi_wartung',
@@ -546,6 +546,7 @@ export const BITSCHUPPEN: MailboxSystem = {
           effects: [
             { type: 'discoverFact', id: 'ghost_poster' },
             { type: 'discoverFact', id: 'ghost_word' },
+            { type: 'discoverFact', id: 'club_evening' },
           ],
         },
         {
