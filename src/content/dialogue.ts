@@ -604,6 +604,13 @@ export const DIALOGUE: DialogueEntry[] = [
   },
 ];
 
+/** Antwort, wenn dasselbe Thema im selben Zusammenhang noch einmal angesprochen wird */
+export const DIALOGUE_AGAIN: Record<string, string> = {
+  brandt: '»Fürwahr, das sagte ich bereits.« Herr Brandt lächelt. »Gibt es noch etwas anderes, Jan?«',
+  ralf: '»Hab ich dir doch eben schon gesagt, Jan. Frag was anderes – oder lass mich mal in Ruhe zocken.«',
+  seidel: '»Das habe ich schon gesagt. Ich habe nicht viel Zeit.«',
+};
+
 export const DIALOGUE_FALLBACK: Record<string, string> = {
   brandt: '»Fürwahr, eine gute Frage.« Herr Brandt lächelt. »Was meinst du denn damit, Jan?«',
   ralf: '»Hä? Keine Ahnung, wovon du redest. Ich muss gleich los!«',

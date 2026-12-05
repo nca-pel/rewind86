@@ -134,3 +134,16 @@ describe('Notruf im Finale', () => {
     expect(s.state.flags.gameOver).toBeTruthy();
   });
 });
+
+describe('Gesprächsthemen wiederholen sich nicht', () => {
+  test('Dieselbe Frage an Ralf bekommt beim zweiten Mal eine Rückverweis-Antwort ohne neue Wirkung', () => {
+    const s = new Session();
+    s.a('nimm hörer');
+    const first = s.a('frage ralf nach der diskette');
+    const trust = s.state.relationships.ralfTrust;
+    const second = s.a('frage ralf nach der diskette');
+    expect(second).not.toBe(first);
+    expect(second).toMatch(/schon gesagt/);
+    expect(s.state.relationships.ralfTrust).toBe(trust);
+  });
+});

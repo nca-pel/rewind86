@@ -211,7 +211,7 @@ export interface GameState {
   schemaVersion: number;
   gameClock: string;
   mode: GameMode;
-  conversation: { npc: string; turns: number } | null;
+  conversation: { npc: string; turns: number; said?: number[] } | null;
   itemLocations: Record<ItemId, ItemLocation>;
   objectStates: Record<string, Record<string, FlagValue>>;
   flags: Record<FlagId, FlagValue>;

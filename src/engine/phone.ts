@@ -2,7 +2,7 @@
  * Telefon, Hausleitung und Akustikkoppler. Es wird nie eine echte Verbindung hergestellt;
  * alle Nummern werden ausschließlich gegen das fiktive Telefonbuch aufgelöst.
  */
-import { DIALOGUE, DIALOGUE_FALLBACK, TOPIC_BY_ID } from '../content/dialogue';
+import { DIALOGUE, DIALOGUE_AGAIN, DIALOGUE_FALLBACK, TOPIC_BY_ID } from '../content/dialogue';
 import { MAILBOXES, PHONEBOOK } from '../content/networks';
 import { modkDropCarrier } from '../sim/apps/modk';
 import { btxDropCarrier } from '../sim/apps/btx';
@@ -467,8 +467,17 @@ export function talkAbout(ctx: Ctx, npc: string, topic: string | null, rawTopic:
       npc.toUpperCase(),
     );
   } else {
-    ctx.say(entry.text, 'dialog', entry.speaker);
-    applyEffects(ctx, entry.effects);
+    // Dieselbe Antwort zum selben Thema gibt es pro Gespräch nur einmal; danach verweist der Gesprächspartner darauf. Die Wirkung
+    // (Vertrauen, Verdacht, Fakten) tritt dabei nicht noch einmal ein.
+    const key = DIALOGUE.indexOf(entry);
+    const said = s.conversation ? (s.conversation.said ??= []) : [];
+    if (said.includes(key)) {
+      ctx.say(DIALOGUE_AGAIN[npc] ?? '»Das habe ich dir doch schon gesagt.«', 'dialog', entry.speaker);
+    } else {
+      said.push(key);
+      ctx.say(entry.text, 'dialog', entry.speaker);
+      applyEffects(ctx, entry.effects);
+    }
   }
   if (s.conversation && npc === 'ralf' && s.flags.ralfVisit) {
     s.conversation.turns++;

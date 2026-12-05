@@ -104,7 +104,9 @@ export const gameStateSchema = z.object({
   schemaVersion: z.literal(SCHEMA_VERSION),
   gameClock: clock,
   mode: z.enum(['title', 'desk', 'conversation']),
-  conversation: z.object({ npc: z.string(), turns: z.number().int() }).nullable(),
+  conversation: z
+    .object({ npc: z.string(), turns: z.number().int(), said: z.array(z.number().int()).optional() })
+    .nullable(),
   itemLocations: z.record(location),
   objectStates: z.record(z.record(flagValue)),
   flags: z.record(flagValue),
