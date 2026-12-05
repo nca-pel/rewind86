@@ -2,7 +2,8 @@
 
 Spielerführung vom Start (Fr 14.11.1986, 16:00) bis zum Finale (Fr 21.11., 23:30). Stand: abgeleitet aus den Rätsel-Hinweisen
 (`src/content/puzzles.ts`), den Ereignissen (`events.ts`) und einem Durchlauf über die Oberfläche (Playwright). Zeilen mit
-**[geprüft]** wurden im Durchlauf bestätigt, **[geprüft]** sind noch nicht über die UI nachgespielt.
+**[geprüft]** wurden im Durchlauf bestätigt, Zeilen ohne Markierung sind noch nicht über die UI nachgespielt. Der Hauptweg bis
+»Enttarnt« läuft zusätzlich als Test ohne Entwicklerbefehle (`src/tests/goldenpath.test.ts`, mit und ohne Clubabend).
 
 Bedienung: Adventure-Zeile (Verben) und C64-Zeile werden mit dem `>`-Knopf bzw. `Alt+C` umgeschaltet. Im C64-Modus schickt `!` eine
 Zeile ans Adventure. Programme im »Tastenmodus« bekommen jede Taste einzeln (Escape = RUN/STOP, Backspace = ←).
@@ -25,7 +26,7 @@ Zeile ans Adventure. Programme im »Tastenmodus« bekommen jede Taste einzeln (E
 
 ## Samstag 15.11.
 
-- Schule bis 12 Uhr läuft automatisch (Physik, Deutsch, Erdkunde, Kunst; Tobias in der Pause: Demos aus den Boxen, Disketten müssen formatiert sein). 10:30 Post (Rundbrief des Computerclubs: Clubabend Do 20.11. 19 Uhr, BTX-Seite `*123770#`). 12:30 Taschengeld 10 DM. **[geprüft]**
+- Schule bis 12 Uhr läuft automatisch (Physik, Deutsch, Erdkunde, Kunst; Tobias in der Pause: Demos aus den Boxen, Disketten müssen formatiert sein). 10:30 Post (Rundbrief des Computerclubs: Clubabend Do 20.11. 19 Uhr, BTX-Seite `*123770#`). **`LIES RUNDBRIEF`** – erst danach kennt Jan den Clubabend, sonst geht `GEHE ZUM CLUB` am Donnerstag nicht. 12:30 Taschengeld 10 DM. **[geprüft]**
 - **Disketten:** In der Schublade liegt ein Fünferpack (`ÖFFNE SCHUBLADE`, `NIMM ZWEITE NEUE DISKETTE`). Fabrikneu = unformatiert. Zuerst im Journal `LIES DISKETTENARTIKEL` / `LIES MAILBOX-ARTIKEL` / `LIES GEBÜHREN-LISTING`.
 - **Formatieren:** neue Diskette ins Laufwerk (`LEGE ZWEITE NEUE DISKETTE INS LAUFWERK`), am C64 `OPEN 15,8,15,"N0:MEINE DISK,01":CLOSE 15`. Danach gehen `SAVE`, `LOAD"$",8` und Downloads.
 - **Downloads:** FLUX-HQ (ab 17 Uhr, Mitglied nach 20 Min.): STERNE, BALKEN, FLUX-INTRO. STARDUST (ab 19 Uhr): FARBREGEN, PULSAR. Im Terminal Menü 3 (Dateien), Nummer wählen; je nach Größe dauert es mehrere Minuten. Dann `LOAD"NAME",8`, `RUN`.
