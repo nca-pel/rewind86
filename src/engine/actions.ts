@@ -679,7 +679,7 @@ function meta(ctx: Ctx, intent: Extract<Intent, { kind: 'meta' }>): number {
       return 0;
     case 'time':
       ctx.say(
-        `${formatClock(s.gameClock)}. Du hast ${formatDm(s.moneyDm)}; Telefonkosten bisher: ${formatDm(s.phoneCostsDm)}.`,
+        `${formatClock(s.gameClock)}. Du hast ${formatDm(s.moneyDm)}; Telefonkosten seit der letzten Ablesung: ${formatDm(Math.max(0, Math.round((s.phoneCostsDm - s.telecom.costsAtLastReading) * 100) / 100))}.`,
         'system',
       );
       return 0;

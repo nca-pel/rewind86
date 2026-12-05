@@ -502,7 +502,7 @@ function keyPartsOnScreen(ctx: Ctx): void {
     const hard = isHard(s);
     ctx.say(
       n === 1
-        ? `Da steht ja doch etwas in Zeile 70! Blau auf Blau geschrieben – auf Seidels schwarzem Hintergrund wäre es ihm nie aufgefallen. ${hard ? 'Vier Ziffern hinter »K-SCHLUESSEL« – nur ein Stück davon, aber welches?' : 'Ein Schlüsselteil.'}`
+        ? `Da steht ja doch etwas in Zeile 70! Blau auf Blau geschrieben, im Standardblau des C64 unsichtbar. ${hard ? 'Vier Ziffern hinter »K-SCHLUESSEL« – nur ein Stück davon, aber welches?' : 'Ein Schlüsselteil.'}`
         : hard
           ? `»K-SCHLUESSEL: ${m[1]}« – noch ein Stück des Schlüssels. Eine Teilnummer steht nicht dabei.`
           : `»TEIL ${n}/3: ${m[1]}« – noch ein Stück des Schlüssels.`,

@@ -20,7 +20,7 @@ export const archiveApp: AppDef<ArchiveState> = {
   start(ctx) {
     if (!ctx.state.flags.archiveOpened) {
       ctx.say(
-        'Dein Archivprogramm. Selbst geschrieben, zwei Wochenenden Arbeit – und du bist immer noch stolz darauf.',
+        'Dein Archivprogramm. Selbst geschrieben, drei Wochenenden Arbeit – und du bist immer noch stolz darauf.',
         'thought',
       );
       ctx.state.flags.archiveOpened = true;

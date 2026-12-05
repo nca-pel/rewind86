@@ -434,7 +434,7 @@ Versteckter Befehl (nirgends erklärt): `HEBE DAS MAGAZIN HOCH` (auch `…AN`, `
 | `e2e/parserlog.spec.ts`           | Nicht verstandene Eingaben im Dev-Tab „Parser“, Leeren, Abschalten im Menü                                                                                                                                                        |
 | `e2e/gameover.spec.ts`            | Spielende-Fenster, gesperrte Eingabe, „Letzten Schritt zurücknehmen“ lädt den Stand davor                                                                                                                                         |
 | `e2e/dev.spec.ts`                 | Konsole nur mit `?dev=1`, Befehle, Meilenstein laden, Graph/Ereignisse, Abschalten mit `?dev=0`                                                                                                                                   |
-| `e2e/prolog.spec.ts`              | Kompletter Prolog über die echte UI bis „Fortsetzung folgt“; Demo (Desktop Chrome + Pixel 7)                                                                                                                                      |
+| `e2e/prolog.spec.ts`              | Kompletter Prolog über die echte UI bis zum Ende des ersten Abends; Demo (Desktop Chrome + Pixel 7)                                                                                                                                      |
 | `e2e/save.spec.ts`                | Reload/Fortsetzen, Slot-Speichern, Export/Import, Fehlerfall, LADEN per Parser; Eingabetrennung, kein horizontales Scrollen                                                                                                       |
 
 ## Inhalte erweitern

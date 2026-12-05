@@ -5,7 +5,7 @@ seinem Freund Ralf die heimlich kopierte Arbeitsdiskette eines unveröffentlicht
 verstecktes Kommunikationsmodul.
 
 **Stand:** technisch belastbare Grundlage plus **spielbarer vertikaler Ausschnitt (ca. 15–30 Minuten)**. Das
-8–12-Stunden-Vollspiel ist _nicht_ implementiert; der Ausschnitt endet mit „Fortsetzung folgt“.
+8–12-Stunden-Vollspiel ist _nicht_ implementiert; der Ausschnitt endet nach dem ersten Abend, danach läuft die Woche weiter.
 
 ## C64-Bildschirm und Startmeldung
 

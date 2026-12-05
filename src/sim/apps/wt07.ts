@@ -7,6 +7,7 @@
 import { GAME_CONFIG } from '../../content/config';
 import {
   FH_CITIES,
+  FH_TELEX,
   FH_DAYS,
   FH_GOODS,
   FH_MAX_HOLD,
@@ -184,6 +185,7 @@ function renderGame(g: FhState): { lines: string[]; border: number; colors: Reco
     const o = g.order;
     L[11] = `TELEX: ${o.qty} ${FH_GOODS[o.good]} NACH ${FH_CITIES[o.city]}`;
     L[12] = `BIS TAG ${o.deadline}, PRAEMIE ${o.reward}`;
+    L[13] = `TELEX-NR. ${FH_TELEX[o.city]}`;
     colors[11] = 7;
   }
   wrap(g.msg, 14);

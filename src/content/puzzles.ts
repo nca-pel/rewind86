@@ -163,6 +163,14 @@ export const PUZZLES: PuzzleDef[] = [
     historicalStatus: 'fictional',
     stages: [
       {
+        when: { fact: 'key_part_1' },
+        hints: [
+          'Ein Stück des Schlüssels hast du schon, aus Zeile 70 im LADER. Mehr gibt es noch nicht: Das Geheimnisnetz und Ralf bringen erst an den nächsten Tagen Neues. Lass die Zeit vergehen (WARTE, SCHLAFE) und sieh dann wieder nach.',
+          'Der Schlüssel besteht aus mehreren Teilen. Die übrigen kommen aus dem Netz und von Ralf, aber erst nach und nach. Schau ab Montag wieder hinein, aber nicht zu oft – jede Anmeldung fällt auf.',
+          'Ab Montag, 17.11., steht im Netz eine neue Systemmeldung. Wähle dich mit dem Modul ein und lies die Nachrichten.',
+        ],
+      },
+      {
         hints: [
           'Diskette 2 hast du nicht, und gleich geht auch nichts weiter: Das Geheimnisnetz und Ralf bringen erst an den nächsten Tagen Neues. Lass die Zeit vergehen (WARTE, SCHLAFE) und sieh dann wieder nach.',
           'Das Netz lebt: Neue Meldungen erscheinen erst nach und nach. Schau ab Sonntag und Montag wieder hinein, aber nicht zu oft – jede Anmeldung fällt auf. Ralf meldet sich in der Woche von selbst.',

@@ -202,7 +202,7 @@ function keyFromWords(words: string[], raw: string): C64Key | null {
 }
 
 /** Ein einzelner Befehl (ohne Satztrennung) → Intent */
-export function parseAdventure(raw: string): Intent {
+export function parseAdventure(raw: string, corrected = false): Intent {
   const norm = normalize(raw);
   const tokens = norm ? norm.split(' ') : [];
   if (tokens.length === 0) return raw.trim() === '?' ? { kind: 'meta', meta: 'help' } : { kind: 'empty' };
@@ -216,14 +216,14 @@ export function parseAdventure(raw: string): Intent {
   const found = findVerb(tokens);
   if (!found) {
     // Tippfehler-Toleranz für das Verb – nur bei eindeutigem Treffer.
-    const tol = typoTolerance(tokens[0]);
+    const tol = corrected ? 0 : typoTolerance(tokens[0]);
     if (tol > 0) {
       const scored = ALL_VERB_WORDS.map((w) => ({ w, d: editDistance(w, tokens[0], tol) })).filter(
         (x) => x.d <= tol,
       );
       const best = Math.min(...scored.map((x) => x.d));
       const near = scored.filter((x) => x.d === best).map((x) => x.w);
-      if (near.length === 1) return parseAdventure([near[0], ...tokens.slice(1)].join(' '));
+      if (near.length === 1) return parseAdventure([near[0], ...tokens.slice(1)].join(' '), true);
       if (near.length > 1)
         return { kind: 'unknownVerb', word: tokens[0], suggestion: near.slice(0, 3).join(' / ') };
     }

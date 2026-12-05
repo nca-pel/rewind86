@@ -7,6 +7,8 @@
 
 export const FH_DAYS = 30;
 export const FH_CITIES = ['HAMBURG', 'KOELN', 'FRANKFURT', 'MUENCHEN', 'BREMEN'] as const;
+/** Erfundene Telex-Anschlüsse der Handelspartner (die Kölner Nummer kennt Ralf von Seidels Zettel am Telefon) */
+export const FH_TELEX = ['21 40113', '88 22071', '41 18806', '52 30422', '24 49150'] as const;
 export const FH_GOODS = ['KAFFEE', 'STAHL', 'TUCH', 'WEIN', 'OEL'] as const;
 const BASE = [120, 60, 90, 70, 40];
 /** Preisfaktor je Stadt und Ware (kleiner = dort billig, größer = dort gefragt) */

@@ -107,12 +107,12 @@ export function GameScreen({ game }: { game: GameUi }) {
         </Modal>
       )}
       {game.sliceEnd && (
-        <div className="slice-end" role="dialog" aria-label="Ende des Ausschnitts">
+        <div className="slice-end" role="dialog" aria-label="Ende des ersten Abends">
           <h2>
-            <span>Fortsetzung folgt …</span>
+            <span>Die Woche beginnt …</span>
           </h2>
           <p>
-            Das war der Prolog von REWIND 1986. Die Geschichte geht weiter: Die nächsten Tage laufen als
+            Das war der erste Abend von REWIND 1986. Das Spiel geht weiter: Die nächsten Tage laufen als
             Alltag, und irgendwo muss sich finden lassen, was auf Diskette 2 steht.
           </p>
           <button type="button" onClick={game.dismissSliceEnd}>

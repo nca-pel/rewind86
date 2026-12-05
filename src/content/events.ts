@@ -297,7 +297,7 @@ export const EVENTS: EventDef[] = [
           {
             type: 'say',
             kind: 'system',
-            text: '— Ende des Prologs. Fortsetzung folgt … —\nDie nächsten Tage laufen weiter: Schule, Ralf, Mailboxen, BASIC. Behalte das Netz im Auge – vorsichtig. Was auf Diskette 2 steht, findet sich vielleicht auch auf anderem Weg.',
+            text: '— Ende des ersten Abends. Die Woche beginnt … —\nDie nächsten Tage laufen weiter: Schule, Ralf, Mailboxen, BASIC. Behalte das Netz im Auge – vorsichtig. Was auf Diskette 2 steht, findet sich vielleicht auch auf anderem Weg.',
           },
           { type: 'setFlag', id: 'sliceEnded', value: true },
           { type: 'puzzle', id: 'P07', status: 'discovered' },

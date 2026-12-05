@@ -43,7 +43,11 @@ export function StatusBar({ game }: { game: GameUi }) {
         </div>
         <div>
           <dt>Telefon</dt>
-          <dd>{formatDm(state.phoneCostsDm)}</dd>
+          <dd title="Telefonkosten seit der letzten Ablesung des Gebührenzählers">
+            {formatDm(
+              Math.max(0, Math.round((state.phoneCostsDm - state.telecom.costsAtLastReading) * 100) / 100),
+            )}
+          </dd>
         </div>
         <div>
           <dt>Leitung</dt>

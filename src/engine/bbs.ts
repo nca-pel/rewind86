@@ -187,7 +187,13 @@ export function sendMail(ctx: Ctx, sysId: string, to: string, subject: string, b
   acc.posts.push(msg);
   s.telecom.messagePostedIds.push(msg.id);
   s.telecom.messageReadIds.push(msg.id);
-  const reply = sys.replies.find((r) => r.to === target && evalCondition(s, r.when));
+  const sent = `${subject} ${body.join(' ')}`.toUpperCase();
+  const reply = sys.replies.find(
+    (r) =>
+      r.to === target &&
+      evalCondition(s, r.when) &&
+      (!r.keywords || r.keywords.some((k) => sent.includes(k))),
+  );
   const replyId = `${sysId}-reply-${reply?.id ?? target}`;
   if (reply && !acc.inbox.some((m) => m.id === replyId)) {
     applyEffects(ctx, reply.onSend);

@@ -44,6 +44,8 @@ export interface AutoReply {
   id?: string;
   /** Antwort gilt nur, solange die Bedingung erfüllt ist; die erste passende gewinnt */
   when?: Condition;
+  /** Antwort nur, wenn Betreff oder Text der gesendeten Post eines der Stichwörter enthalten (Großschreibung egal) */
+  keywords?: string[];
   to: string;
   afterMinutes: number;
   from: string;
@@ -697,6 +699,9 @@ export const BITSCHUPPEN: MailboxSystem = {
       ],
     },
     {
+      id: 'friday',
+      when: { timeAfter: '1986-11-21T00:00' },
+      keywords: ['FREITAG', 'HEUTE', 'TREFF', 'RAST', 'OPERATION', 'REWIND'],
       to: GH,
       afterMinutes: 12,
       from: GH,
@@ -710,6 +715,27 @@ export const BITSCHUPPEN: MailboxSystem = {
         'HAST. ICH MELDE MICH. FUERWAHR.',
         '',
         'WEITER SO.  ' + GH,
+      ],
+      onSend: [
+        { type: 'setFlag', id: 'toldGhost', value: true },
+        { type: 'changeRelationship', id: 'seidelSuspicion', delta: -10 },
+        { type: 'discoverFact', id: 'ghost_trusted' },
+      ],
+    },
+    {
+      to: GH,
+      afterMinutes: 12,
+      from: GH,
+      subject: 'RE: DEINE NACHRICHT',
+      body: [
+        'DANKE FUER DEIN VERTRAUEN.',
+        'ICH LESE ALLES, ABER ICH ANTWORTE',
+        'NICHT AUF JEDE FRAGE. HALT DICH',
+        'AN DIE REGELN: NICHT ZU OFT',
+        'EINWAEHLEN, NICHTS AUFHEBEN,',
+        'KEINE NAMEN. ICH MELDE MICH.',
+        '',
+        'FUERWAHR.  ' + GH,
       ],
       onSend: [
         { type: 'setFlag', id: 'toldGhost', value: true },

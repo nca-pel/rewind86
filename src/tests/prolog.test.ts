@@ -153,7 +153,7 @@ describe('Prolog (GDD §19.4, §18.1)', () => {
     expect(s.state.telecom.connectedSystemId).toBeNull();
     s.a('lege auf');
     expect(s.state.flags.sliceEnded).toBe(true);
-    expect(s.log.some((l) => l.text.includes('Fortsetzung folgt'))).toBe(true);
+    expect(s.log.some((l) => l.text.includes('Die Woche beginnt'))).toBe(true);
     expect(s.state.phoneCostsDm).toBeGreaterThan(0);
     // Verdacht steigt intern, wird aber nirgends als Zahl ausgegeben
     expect(s.state.relationships.seidelSuspicion).toBeGreaterThan(0);

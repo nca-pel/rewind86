@@ -1,3 +1,4 @@
+import { FH_CITIES, FH_TELEX } from '../content/fernhandel';
 import { GAME_CONFIG } from '../content/config';
 import { Session } from './helpers';
 
@@ -43,5 +44,54 @@ describe('THEMEN zeigt nur, worauf der Gesprächspartner antworten kann', () => 
       .join('\n');
     expect(out).toMatch(/Denkanstoß \(1\/3\)/);
     expect(out).toMatch(/Lass die Zeit vergehen \(WARTE, SCHLAFE\)/);
+  });
+});
+
+describe('Zustimmung auf Ralfs Angebot (Diskette 2)', () => {
+  test.each(['ja', 'ja bitte', 'sage ralf ja', 'bitte guck nach', 'mach das mal'])(
+    '»%s« wird beantwortet, nicht als Verständnisfehler',
+    (text) => {
+      const s = new Session();
+      s.state.flags.ralfKnowsModule = true;
+      s.a('nimm hörer');
+      expect(s.state.conversation?.npc).toBe('ralf');
+      const out = s.a(text);
+      expect(out).toMatch(/ich guck mal nach/);
+    },
+  );
+
+  test('Ohne Angebot bleibt es bei der ratlosen Antwort', () => {
+    const s = new Session();
+    s.a('nimm hörer');
+    expect(s.a('ja')).not.toMatch(/ich guck mal nach/);
+  });
+});
+
+describe('Journal-Text nach Wochentag', () => {
+  test('Freitag: »heute mit der Post gekommen«, danach nicht mehr', () => {
+    const s = new Session();
+    expect(s.a('untersuche journal')).toMatch(/heute mit der Post gekommen/);
+    dev(s, 'zeit 1986-11-15T13:00');
+    const out = s.a('untersuche journal');
+    expect(out).not.toMatch(/heute mit der Post/);
+    expect(out).toMatch(/seit Freitag da/);
+  });
+});
+
+describe('Denkhilfe kennt den Stand', () => {
+  test('Mit Schlüsselteil 1 sagt P07 das nicht mehr, was schon da ist', () => {
+    const s = new Session();
+    s.state.knownFacts.push('key_part_1');
+    const out = s
+      .do({ type: 'hint', puzzleId: 'P07' })
+      .map((l) => l.text)
+      .join('\n');
+    expect(out).toMatch(/Ein Stück des Schlüssels hast du schon/);
+  });
+});
+
+describe('Telex-Auftrag zeigt eine Nummer', () => {
+  test('Jeder Auftrag nennt die Telex-Nummer des Handelspartners', () => {
+    expect(FH_TELEX).toHaveLength(FH_CITIES.length);
   });
 });

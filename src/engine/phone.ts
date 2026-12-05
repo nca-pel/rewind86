@@ -431,8 +431,27 @@ const VISIT_MAX_TURNS = 6;
 const VISIT_TURN_MINUTES = 15;
 const CLUB_TURN_MINUTES = 15;
 
+/** Zustimmung auf Ralfs Angebot »Soll ich mal gucken …?« (ja, ja bitte, guck mal nach, mach das ...) */
+const AGREE_WORDS = new Set(
+  'ja jo jawohl klar gern gerne bitte ok okay mach mache das mal doch gucken guck gucke schau schaue schauen nach sehr nett danke genau'.split(
+    ' ',
+  ),
+);
+const isAgreement = (raw: string): boolean => {
+  const w = raw.toLowerCase().split(/\s+/).filter(Boolean);
+  return w.length > 0 && w.length <= 5 && w.every((x) => AGREE_WORDS.has(x));
+};
+
 export function talkAbout(ctx: Ctx, npc: string, topic: string | null, rawTopic: string): number {
   const s = ctx.state;
+  if (!topic && npc === 'ralf' && s.flags.ralfKnowsModule && isAgreement(rawTopic)) {
+    ctx.say(
+      '»Okay, ich guck mal nach, ob bei uns irgendwo noch eine zweite Diskette rumliegt. Aber versprech dir nicht zu viel – der Schrank im Arbeitszimmer ist meistens abgeschlossen.«',
+      'dialog',
+      'RALF',
+    );
+    return 1;
+  }
   if (!topic) {
     ctx.say(DIALOGUE_FALLBACK[npc] ?? `Darüber weiß ${npc} nichts.`, 'dialog', npc.toUpperCase());
     return 1;

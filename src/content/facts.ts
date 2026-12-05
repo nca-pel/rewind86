@@ -119,7 +119,7 @@ export const FACTS: FactDef[] = [
   {
     id: 'wt07_trace',
     category: 'verdacht',
-    text: `Eine Systemmeldung erwähnt die Arbeitskopie ${C.unreleasedGame.buildCode}. Das Netz hängt mit dem Spiel aus Seidels Umfeld zusammen!`,
+    text: `Eine Systemmeldung erwähnt die Arbeitskopie ${C.unreleasedGame.buildCode}. Das Netz hängt mit dem Spiel aus dem Umfeld von Ralfs Stiefvater zusammen!`,
   },
   {
     id: 'never_logged_in',

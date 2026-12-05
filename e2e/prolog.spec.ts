@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
   await page.reload();
 });
 
-test('kompletter Prolog bis zur Mailbox und „Fortsetzung folgt“', async ({ page }) => {
+test('kompletter Prolog bis zur Mailbox und dem Ende des ersten Abends', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.getByTestId('new-game').click();
@@ -81,8 +81,8 @@ test('kompletter Prolog bis zur Mailbox und „Fortsetzung folgt“', async ({ p
   await typeKey(page, '4');
   await expect(screen(page)).toContainText('VERBINDUNG BEENDET');
   await adv(page, 'lege auf');
-  await expect(page.getByRole('dialog', { name: 'Ende des Ausschnitts' })).toBeVisible();
-  await expect(log(page)).toContainText('Fortsetzung folgt');
+  await expect(page.getByRole('dialog', { name: 'Ende des ersten Abends' })).toBeVisible();
+  await expect(log(page)).toContainText('Die Woche beginnt');
   await page.getByRole('button', { name: 'Weiterspielen' }).click();
 
   // Notizblock: Fakten, eigene Notiz, Denkhilfe

@@ -98,49 +98,56 @@ describe('Akt 2: Clubabend und GHOST', () => {
     expect(text(s)).toContain(snippet);
   });
 
-  test('Mail an GHOST legt sich fest, senkt den Verdacht und wird beantwortet', () => {
-    const s = new Session();
-    s.a('nimm hörer');
-    s.a('lege auf');
-    s.a('warte');
-    s.a('öffne schublade');
-    s.a('nimm archivdiskette');
-    s.a('lege archivdiskette ins laufwerk');
-    s.a('schalte computer ein');
-    dev(s, 'zeit 18:05');
-    s.c('LOAD"TERMINAL",8');
-    s.c('RUN');
-    const connect = () => {
-      s.a(`wähle ${BS.phoneNumber}`);
-      s.a('lege hörer in den koppler');
+  test.each([
+    ['am Freitag der Operation, mit Stichwort', '1986-11-21T19:00', 'Freitag', 'RE: FREITAG'],
+    ['vor dem Freitag, mit Stichwort', undefined, 'Freitag', 'RE: DEINE NACHRICHT'],
+    ['am Freitag der Operation, ohne Stichwort', '1986-11-21T19:00', 'Hallo', 'RE: DEINE NACHRICHT'],
+  ])(
+    'Mail an GHOST legt sich fest, senkt den Verdacht und wird beantwortet (%s)',
+    (_l, when, subj, reply) => {
+      const s = new Session();
+      s.a('nimm hörer');
+      s.a('lege auf');
+      s.a('warte');
+      s.a('öffne schublade');
+      s.a('nimm archivdiskette');
+      s.a('lege archivdiskette ins laufwerk');
+      s.a('schalte computer ein');
+      dev(s, 'zeit 18:05');
+      s.c('LOAD"TERMINAL",8');
+      s.c('RUN');
+      const connect = () => {
+        s.a(`wähle ${BS.phoneNumber}`);
+        s.a('lege hörer in den koppler');
+        s.key('RETURN');
+      };
+      connect();
+      s.c('JAN');
+      s.key('J');
+      s.key('5');
+      s.a('lege auf');
+      dev(s, when ? `zeit ${when}` : 'zeit 19:00');
+      connect();
+      s.c('JAN');
+      dev(s, 'bez seidelSuspicion 30');
+      // Club-Brett: GHOSTs erster Beitrag ist ohne Mitgliedschaft lesbar
+      s.key('1');
+      const boards = s.screen();
+      expect(boards).toContain('CLUB');
       s.key('RETURN');
-    };
-    connect();
-    s.c('JAN');
-    s.key('J');
-    s.key('5');
-    s.a('lege auf');
-    dev(s, 'zeit 19:00');
-    connect();
-    s.c('JAN');
-    dev(s, 'bez seidelSuspicion 30');
-    // Club-Brett: GHOSTs erster Beitrag ist ohne Mitgliedschaft lesbar
-    s.key('1');
-    const boards = s.screen();
-    expect(boards).toContain('CLUB');
-    s.key('RETURN');
-    // Private Post an GHOST
-    s.key('2');
-    s.key('S');
-    s.c(G.handle);
-    s.c('Freitag');
-    s.c('Ich vertraue dir.');
-    s.c('');
-    expect(s.state.flags.toldGhost).toBe(true);
-    expect(s.has('ghost_trusted')).toBe(true);
-    expect(s.state.relationships.seidelSuspicion).toBeLessThan(30);
-    expect(s.state.telecom.bbs.bitschuppen.inbox.some((m) => m.subject === 'RE: FREITAG')).toBe(true);
-  });
+      // Private Post an GHOST
+      s.key('2');
+      s.key('S');
+      s.c(G.handle);
+      s.c(subj);
+      s.c('Ich vertraue dir.');
+      s.c('');
+      expect(s.state.flags.toldGhost).toBe(true);
+      expect(s.has('ghost_trusted')).toBe(true);
+      expect(s.state.relationships.seidelSuspicion).toBeLessThan(30);
+      expect(s.state.telecom.bbs.bitschuppen.inbox.some((m) => m.subject === reply)).toBe(true);
+    },
+  );
 
   test('CLUB-Brett: Beiträge erscheinen nach Datum und Clubbesuch, genau eine Variante von gh_3', () => {
     const s = new Session();
