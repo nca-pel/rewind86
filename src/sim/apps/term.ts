@@ -230,10 +230,13 @@ function onLine(ctx: Ctx, app: TermState, raw: string): AppResult {
       const line = cleanLine(raw, 38);
       if (line && draft.body.length < MAX_BODY_LINES) {
         draft.body.push(line);
-        if (draft.body.length < MAX_BODY_LINES) return {};
+        if (draft.body.length < MAX_BODY_LINES) {
+          app.note = `ZEILE ${draft.body.length}/${MAX_BODY_LINES}. NUR RETURN = SENDEN`;
+          return {};
+        }
       }
       if (draft.body.length === 0) {
-        app.note = 'TEXT FEHLT (LEERE ZEILE = SENDEN)';
+        app.note = 'TEXT FEHLT. ERST SCHREIBEN, DANN NUR RETURN';
         return {};
       }
       const ok = draft.to
@@ -537,7 +540,8 @@ export const termApp: AppDef<TermState> = {
         L.push(
           head,
           `BETR: ${app.draft?.subject ?? ''}`.slice(0, 40),
-          `TEXT (MAX. ${MAX_BODY_LINES} ZEILEN, LEERE ZEILE = SENDEN)`.slice(0, 40),
+          `TEXT: MAX. ${MAX_BODY_LINES} ZEILEN, 38 ZEICHEN`,
+          'ZUM SENDEN: NUR RETURN (LEERE ZEILE)',
           '----------------------------------------',
           ...(app.draft?.body ?? []),
         );
