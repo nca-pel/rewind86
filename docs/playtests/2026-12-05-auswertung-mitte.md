@@ -31,3 +31,17 @@ Gesamt Note 3+ (2,7). Vorher (Lauf 3) Mitte als zäh empfunden; jetzt »durchwac
 - FERNHANDEL: Telex-Auftrag erscheint zufällig, kein klarer Weg dorthin.
 - BTX-Clubtafel: »mehr als den Termin« ohne erkennbare versteckte Seite; FLUX-HQ/STARDUST (Freischaltung, RASTAR) führen nirgendwohin.
 - Mailbox-Post: `k RETURN` sendet nicht, nur die leere Zeile (Hinweis seit Commit 8ee62e4 im Editor).
+
+## Lauf 5: Persona Sachbearbeiterin (Modell Haiku, unvollständig)
+
+Der Lauf blieb am Samstag 22:33 stecken (kein Ende, Finale nicht beurteilbar, Note 4 vorläufig, 5 × Hilfe). Das Modell fand die
+Archivdiskette mit TERMINAL nicht wieder und folgte dem Intro-Hinweis nicht; das ist teils Modellschwäche, teils Spielproblem.
+Aus dem Lauf übernommen:
+
+- `WARTE BIS ZUM NÄCHSTEN EREIGNIS` sprang an freien Abenden still 3 Stunden (Samstag 19:15 bis 22:15) und verpasste FLUX-HQ
+  (17:00) und STARDUST (19:00). Jetzt: Hinweis auf Samstagsplan bei Öffnung der Boxen (nur mit Notiz `plan_saturday`) und ein
+  Verweis auf den NOTIZBLOCK, wenn nichts geschah.
+- »Hab ich dir doch eben schon gesagt« bei einer anders formulierten Frage zum selben Thema wirkt hart; die Antwort war vorher
+  gegeben, die Persona hatte sie nur überlesen. Kein Fehler, aber beobachten.
+- Offen: Der Weg zum Terminalprogramm (Archivdiskette) wird nicht deutlich genug vermittelt, wenn man die Diskette aus der
+  Schublade vergessen hat.

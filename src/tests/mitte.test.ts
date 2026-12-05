@@ -194,3 +194,21 @@ describe('Zeitraffer hält an Meilensteinen', () => {
     expect(s.state.parser.choice).toBe('ralf_plan');
   });
 });
+
+describe('Samstagabend: Hinweise auf die Mailboxen', () => {
+  test('Mit Notiz zum Samstagsplan erinnert das Spiel an die Öffnung von FLUX-HQ (17:00)', () => {
+    const s = at('1986-11-15T16:50', ['ev_sat_flux_open', '1986-11-15T17:00']);
+    s.state.knownFacts.push('plan_saturday');
+    expect(s.a('warte 15')).toMatch(/FLUX-HQ hat jetzt geöffnet/);
+  });
+
+  test('Ohne Notiz kein Hinweis', () => {
+    const s = at('1986-11-15T16:50', ['ev_sat_flux_open', '1986-11-15T17:00']);
+    expect(s.a('warte 15')).not.toMatch(/FLUX-HQ/);
+  });
+
+  test('Ein ereignisloser Zeitraffer verweist auf den Notizblock', () => {
+    const s = at('1986-11-15T19:30');
+    expect(s.a('warte bis zum nächsten ereignis')).toMatch(/NOTIZBLOCK/);
+  });
+});

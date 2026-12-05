@@ -1205,10 +1205,7 @@ export const EVENTS: EventDef[] = [
     variants: [
       {
         when: {
-          any: [
-            { not: { flag: 'ralfVisited' } },
-            { timeAfter: '1986-11-18T19:30' },
-          ],
+          any: [{ not: { flag: 'ralfVisited' } }, { timeAfter: '1986-11-18T19:30' }],
         },
         effects: [],
       },
@@ -1229,6 +1226,34 @@ export const EVENTS: EventDef[] = [
       },
     ],
   },
+  // Samstagabend: Die Mailboxen aus dem Notizblock öffnen; ein Hinweis, damit der Abend nicht verstreicht
+  ...(
+    [
+      ['ev_sat_flux_open', '1986-11-15T17:00', 'FLUX-HQ'],
+      ['ev_sat_stardust_open', '1986-11-15T19:00', 'STARDUST BBS'],
+    ] as const
+  ).map(
+    ([id, at, name]): EventDef => ({
+      id,
+      at,
+      interrupts: true,
+      variants: [
+        {
+          when: {
+            all: [{ fact: 'plan_saturday' }, { not: { flag: 'away' } }, { not: { online: true as const } }],
+          },
+          effects: [
+            {
+              type: 'say' as const,
+              kind: 'thought' as const,
+              text: `Ein Blick auf den Notizblock: Die Box ${name} hat jetzt geöffnet. Wenn du sie heute noch ausprobieren willst, ist jetzt die Zeit.`,
+            },
+          ],
+        },
+        { effects: [] },
+      ],
+    }),
+  ),
   {
     id: 'ev_tue_ralf_call',
     at: '1986-11-18T20:00',

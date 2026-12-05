@@ -733,6 +733,7 @@ function meta(ctx: Ctx, intent: Extract<Intent, { kind: 'meta' }>): number {
       const wanted = intent.arg ? minutesUntil(s.gameClock, intent.arg) : (intent.minutes ?? 15);
       const minutes = capAtMilestone(s.gameClock, wanted);
       const elapsed = advanceTime(ctx, minutes, true);
+      const quiet = ctx.log.length === logBefore; // nichts Erzählbares ist geschehen
       if (minutes < wanted && !ctx.interrupted)
         ctx.say('(Du hörst auf zu warten: Gleich wird es ernst. Du solltest wach sein.)', 'system');
       const h = Math.floor(elapsed / 60);
@@ -743,8 +744,13 @@ function meta(ctx: Ctx, intent: Extract<Intent, { kind: 'meta' }>): number {
           : `(${h} Stunden${m ? ` und ${m} Minuten` : ''} vergehen. Es ist jetzt ${formatClock(s.gameClock)}.)`,
         'system',
       );
+      if (quiet && intent.arg === 'ereignis')
+        ctx.say(
+          '(Es blieb ruhig. Einen Überblick über Termine gibt der NOTIZBLOCK; ZEIT zeigt Uhrzeit und Kosten.)',
+          'system',
+        );
       // Mehrmals hintereinander ohne jedes Ereignis gewartet: auf den Zeitraffer hinweisen (einmal)
-      s.flags.waitStreak = ctx.log.length === logBefore + 1 ? Number(s.flags.waitStreak ?? 0) + 1 : 0;
+      s.flags.waitStreak = quiet ? Number(s.flags.waitStreak ?? 0) + 1 : 0;
       if (Number(s.flags.waitStreak) >= 3 && !s.flags.waitTipShown) {
         s.flags.waitTipShown = true;
         ctx.say(
