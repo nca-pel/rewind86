@@ -45,3 +45,14 @@ Aus dem Lauf übernommen:
   gegeben, die Persona hatte sie nur überlesen. Kein Fehler, aber beobachten.
 - Offen: Der Weg zum Terminalprogramm (Archivdiskette) wird nicht deutlich genug vermittelt, wenn man die Diskette aus der
   Schublade vergessen hat.
+
+## Lauf 6: Persona Sachbearbeiterin (Sonnet)
+
+Ende »Der Freitag vergeht« (passiv), Note 3, 3 × DENKE NACH. Langeweile: Fr 2, Sa 3, So 2, Mo 4, Di 3, Mi 3, Do 2, Fr 2.
+Entscheidungen (Tobias, Mutter, Ralf) waren klar zu beantworten, ihre Folgen blieben aber unsichtbar (Ralf lieferte am Freitag keinen
+Bericht). Das Finale wurde wieder verschlafen: `WARTE BIS ZUM NÄCHSTEN EREIGNIS` um 21:35 lief bis 23:30. Meine Sperre an
+Meilensteinen hielt dort nicht, weil der Halt bei 23:30 selbst das Ende auslöst.
+
+Behoben: Im offenen Finale höchstens 30 Minuten je Warten, kein Schlaf, und kurz vor 23:15 hält jedes Warten an.
+Offen: Mo–Mi bleiben zäh (Mo 4); »Modul« ist doppelt belegt (BTX-Decoder / MODUL K) und lenkte die Denkhilfe fehl;
+Folgen der Entscheidungen sichtbarer machen.

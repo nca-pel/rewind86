@@ -731,7 +731,16 @@ function meta(ctx: Ctx, intent: Extract<Intent, { kind: 'meta' }>): number {
       if (s.flags.ralfVisit) return visitIdleTurn(ctx);
       const logBefore = ctx.log.length;
       const wanted = intent.arg ? minutesUntil(s.gameClock, intent.arg) : (intent.minutes ?? 15);
-      const minutes = capAtMilestone(s.gameClock, wanted);
+      // Im offenen Finale läuft die Zeit nur in kleinen Schritten, und kurz vor Schluss hält jedes Warten an.
+      const finaleLive = Boolean(s.flags.finaleOpen) && !s.flags.gameOver;
+      const minutes = Math.max(
+        1,
+        Math.min(
+          capAtMilestone(s.gameClock, wanted),
+          finaleLive ? 30 : Infinity,
+          finaleLive ? toMinutes(GAME_CONFIG.finale.closesAt) - 15 - toMinutes(s.gameClock) : Infinity,
+        ),
+      );
       const elapsed = advanceTime(ctx, minutes, true);
       const quiet = ctx.log.length === logBefore; // nichts Erzählbares ist geschehen
       if (minutes < wanted && !ctx.interrupted)
@@ -766,6 +775,10 @@ function meta(ctx: Ctx, intent: Extract<Intent, { kind: 'meta' }>): number {
         ctx.say(
           `Schlafen? Um diese Uhrzeit? Mit dieser Diskette auf dem Tisch? Niemals. (Ab ${GAME_CONFIG.calendar.sleepFrom} Uhr.)`,
         );
+        return 0;
+      }
+      if (s.flags.finaleOpen && !s.flags.gameOver) {
+        ctx.say('Schlafen? Jetzt? Die Nacht hat gerade erst begonnen – und alles hängt an ihr.');
         return 0;
       }
       sleep(ctx);

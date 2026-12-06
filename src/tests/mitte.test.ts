@@ -212,3 +212,23 @@ describe('Samstagabend: Hinweise auf die Mailboxen', () => {
     expect(s.a('warte bis zum nächsten ereignis')).toMatch(/NOTIZBLOCK/);
   });
 });
+
+describe('Offenes Finale lässt sich nicht verschlafen', () => {
+  test('Zeitraffer im Finale: höchstens 30 Minuten pro Eingabe, kein Schlaf', () => {
+    const s = at('1986-11-21T21:35');
+    s.state.flags.finaleOpen = true;
+    s.a('warte bis zum nächsten ereignis');
+    expect(s.state.gameClock <= '1986-11-21T22:05').toBe(true);
+    expect(s.a('schlafe')).toMatch(/Schlafen\? Jetzt\?/);
+    expect(s.state.flags.gameOver).toBeFalsy();
+  });
+
+  test('Kurz vor Schluss hält das Warten vor 23:30 an', () => {
+    const s = at('1986-11-21T23:10');
+    s.state.flags.finaleOpen = true;
+    s.a('warte 30');
+    s.a('warte 30');
+    expect(s.state.gameClock <= '1986-11-21T23:20').toBe(true);
+    expect(s.state.flags.gameOver).toBeFalsy();
+  });
+});
